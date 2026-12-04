@@ -26,7 +26,7 @@ main {
                 content: "";
                 position: absolute;
                 inset: 0;
-                background: rgba($bloo, .5); // colour + opacity
+                background: rgba($bloo, .5);
                 z-index: 1;
                 pointer-events: none;
             }
@@ -52,103 +52,97 @@ main {
     }
 
     .section-wrapper {
+        h2 {
+            text-align: left;
+            font-size: 2em;
+        }
 
-        section.socio-wrapper {
-            h2 {
-                font-size: 2em;
-                text-align: center;
+        h3 {
+            text-align: left;
+            margin-bottom: 30px;
+        }
 
-                @include mediumScreen {
-                    font-size: 3em;
+        &.socio-wrapper h2 {
+            font-size: 2em;
+            text-align: center;
+
+            @include mediumScreen {
+                font-size: 3em;
+            }
+        }
+
+        .beneficios-wrapper,
+        .loja-item-wrapper {
+            display: grid;
+            grid-gap: 20px;
+            grid-template-columns: repeat(1, 1fr);
+
+            @include mediumScreen {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @include largeScreen {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .beneficio-single {
+                display: flex;
+                flex-flow: column;
+                justify-content: center;
+                align-items: center;
+
+                img {
+                    margin-top: 20px;
+                    max-height: 200px;
+                    width: auto;
                 }
             }
         }
 
-        >section {
-            h2 {
-                text-align: left;
-                font-size: 2em;
-            }
-
-            h3 {
-                text-align: left;
-                margin-bottom: 30px;
-            }
-
-
-            .beneficios-wrapper,
-            .loja-item-wrapper {
-                display: grid;
-                grid-gap: 20px;
-                grid-template-columns: repeat(1, 1fr);
-
-                @include mediumScreen {
-                    grid-template-columns: repeat(2, 1fr);
-                }
+        .loja-item-wrapper {
+            .item-single {
+                display: flex;
+                flex-flow: column;
+                justify-content: center;
+                align-items: center;
 
                 @include largeScreen {
-                    grid-template-columns: repeat(4, 1fr);
-                }
 
-                .beneficio-single {
-                    display: flex;
-                    flex-flow: column;
-                    justify-content: center;
-                    align-items: center;
-
-                    img {
-                        margin-top: 20px;
-                        max-height: 200px;
-                        width: auto;
+                    &:nth-child(5) {
+                        grid-column: 2;
                     }
                 }
-            }
 
-            .loja-item-wrapper {
-                .item-single {
-                    display: flex;
-                    flex-flow: column;
-                    justify-content: center;
-                    align-items: center;
+                .item-single-inner {
+                    width: 100%;
 
-                    @include largeScreen {
+                    .item-single-image-wrapper {
+                        background-color: #eaeaea;
+                        border-radius: 5px;
+                        padding: 10px;
+                        height: 150px;
 
-                        &:nth-child(5) {
-                            grid-column: 2;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+
+                        @include mediumScreen {
+                            height: 200px;
                         }
-                    }
 
-                    .item-single-inner {
-                        width: 100%;
-
-                        .item-single-image-wrapper {
-                            background-color: #eaeaea;
-                            border-radius: 5px;
-                            padding: 10px;
-                            height: 150px;
-
-                            display: flex;
-                            justify-content: center;
-                            align-items: center;
+                        img {
+                            max-height: 150px;
+                            width: auto;
 
                             @include mediumScreen {
-                                height: 200px;
-                            }
-
-                            img {
-                                max-height: 150px;
-                                width: auto;
-
-                                @include mediumScreen {
-                                    max-height: 200px;
-                                }
+                                max-height: 200px;
                             }
                         }
+                    }
 
-                        h4 {
-                            margin-top: 10px;
-                            text-align: left;
-                        }
+                    h4 {
+                        margin-top: 10px;
+                        text-align: left;
                     }
                 }
             }
