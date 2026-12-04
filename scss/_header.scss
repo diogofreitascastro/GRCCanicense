@@ -111,7 +111,7 @@ header {
 		position: fixed;
 		top: 80px;
 		right: 0;
-		z-index: 1;
+		z-index: 3;
 
 		background-color: rgba( $bg-color, .70 );
 		transition: .2s ease;
@@ -148,6 +148,7 @@ header {
 
 		&.open {
 			display: block;
+			z-index: 3;
 		}
 	}
 }
