@@ -255,7 +255,7 @@ main {
   position: absolute;
   left: 0;
   bottom: -8px;
-  background: #2c272f;
+  background: #1D2756;
   height: 5px;
   width: 50px;
 }
@@ -341,7 +341,7 @@ header .main-menu {
           justify-content: space-between;
   padding: 0 50px;
   z-index: 2;
-  background-color: #2c272f;
+  background-color: #1D2756;
   width: 100%;
   height: 80px;
   z-index: 3;
@@ -361,8 +361,8 @@ header .main-menu {
   }
 }
 header .main-menu.scrolled {
-  -webkit-filter: drop-shadow(0 0 5px rgb(37.476744186, 33.2180232558, 40.0319767442));
-          filter: drop-shadow(0 0 5px rgb(37.476744186, 33.2180232558, 40.0319767442));
+  -webkit-filter: drop-shadow(0 0 5px rgb(25.7847826087, 34.6760869565, 76.4652173913));
+          filter: drop-shadow(0 0 5px rgb(25.7847826087, 34.6760869565, 76.4652173913));
   height: 60px;
   opacity: 0.9;
   /*background: darken( $bg-color, 2.5%);*/
@@ -661,13 +661,13 @@ main .carousel-wrapper .carousel {
   width: 100%;
   height: 30vh;
   overflow: hidden;
-  background: #2c272f;
+  background: #1D2756;
 }
 main .carousel-wrapper .carousel::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(44, 39, 47, 0.5);
+  background: rgba(29, 39, 86, 0.5);
   z-index: 1;
   pointer-events: none;
 }
@@ -810,7 +810,7 @@ main .section-wrapper .loja-item-wrapper .item-single .item-single-inner h4 {
 }
 
 footer {
-  background-color: #2c272f;
+  background-color: #1D2756;
 }
 footer h3 {
   text-align: left;
@@ -995,7 +995,7 @@ footer .sponsors-wrapper img {
 
 .classificacao tr.destaque td {
   font-weight: 700;
-  background: rgba(44, 39, 47, 0.5);
+  background: rgba(29, 39, 86, 0.5);
   color: #fff;
 }
 
@@ -1004,7 +1004,7 @@ table.classificacao {
   overflow: hidden;
 }
 table.classificacao thead {
-  background: #2c272f;
+  background: #1D2756;
 }
 table.classificacao thead * {
   color: #f1f1f1;
@@ -1031,7 +1031,7 @@ table.classificacao thead * {
 .contact .contacts-wrapper .location,
 .contact .contacts-wrapper .phone {
   padding-left: 20px;
-  border-left: 2px solid #2c272f;
+  border-left: 2px solid #1D2756;
 }
 .contact .contacts-wrapper .email-now h3,
 .contact .contacts-wrapper .location h3,
@@ -1103,7 +1103,7 @@ table.classificacao thead * {
   -ms-grid-row: 7;
   -ms-grid-column: 1;
   padding: 20px;
-  background: #2c272f;
+  background: #1D2756;
   grid-area: submit;
   cursor: pointer;
 }
@@ -1128,7 +1128,7 @@ table.classificacao thead * {
   }
 }
 .contact .form-wrapper .button-wrapper:hover {
-  background: rgb(70.0930232558, 62.1279069767, 74.8720930233);
+  background: rgb(41.8608695652, 56.2956521739, 124.1391304348);
 }
 .contact .form-wrapper .button-wrapper button {
   color: #f1f1f1;
