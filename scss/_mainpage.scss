@@ -70,7 +70,7 @@ main {
             margin-bottom: 10px;
         }
 
-        &.socio-wrapper h2 {
+        &.socio-wrapper h2#socios {
             font-size: 2em;
             text-align: center;
 
@@ -79,7 +79,45 @@ main {
             }
         }
 
-        .beneficios-wrapper,
+        .beneficios-wrapper {
+            display: grid;
+            grid-gap: 20px;
+            grid-template-columns: repeat(1, 1fr);
+            align-items: flex-start;
+            text-justify: none;
+
+            @include mediumScreen {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @include largeScreen {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .beneficio-single {
+                display: flex;
+                flex-flow: column;
+                justify-content: flex-start;
+                align-items: center;
+
+                background-color: #eaeaea;
+                padding: 10px;
+                border-radius: 5px;
+                height: 100%;
+
+                img {
+                    margin: 10px 0;
+                    max-height: 50px;
+                    width: auto;
+                }
+
+                p {
+                    text-align: center;
+                }
+            }
+
+        }
+
         .loja-item-wrapper {
             display: grid;
             grid-gap: 20px;
@@ -93,21 +131,6 @@ main {
                 grid-template-columns: repeat(4, 1fr);
             }
 
-            .beneficio-single {
-                display: flex;
-                flex-flow: column;
-                justify-content: center;
-                align-items: center;
-
-                img {
-                    margin-top: 20px;
-                    max-height: 200px;
-                    width: auto;
-                }
-            }
-        }
-
-        .loja-item-wrapper {
             .item-single {
                 display: flex;
                 flex-flow: column;
@@ -116,9 +139,9 @@ main {
 
                 @include largeScreen {
 
-                    &:nth-child(5) {
+                    /*&:nth-child(5) {
                         grid-column: 2;
-                    }
+                    }*/
                 }
 
                 .item-single-inner {

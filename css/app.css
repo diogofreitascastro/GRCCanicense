@@ -699,16 +699,65 @@ main .section-wrapper h3 {
   text-align: left;
   margin-bottom: 10px;
 }
-main .section-wrapper.socio-wrapper h2 {
+main .section-wrapper.socio-wrapper h2#socios {
   font-size: 2em;
   text-align: center;
 }
 @media (min-width: 768px) {
-  main .section-wrapper.socio-wrapper h2 {
+  main .section-wrapper.socio-wrapper h2#socios {
     font-size: 3em;
   }
 }
-main .section-wrapper .beneficios-wrapper,
+main .section-wrapper .beneficios-wrapper {
+  display: -ms-grid;
+  display: grid;
+  grid-gap: 20px;
+  -ms-grid-columns: 1fr;
+  grid-template-columns: repeat(1, 1fr);
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  text-justify: none;
+}
+@media (min-width: 768px) {
+  main .section-wrapper .beneficios-wrapper {
+    -ms-grid-columns: 1fr 20px 1fr;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 992px) {
+  main .section-wrapper .beneficios-wrapper {
+    -ms-grid-columns: 1fr 20px 1fr 20px 1fr;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+main .section-wrapper .beneficios-wrapper .beneficio-single {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-flow: column;
+          flex-flow: column;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  background-color: #eaeaea;
+  padding: 10px;
+  border-radius: 5px;
+  height: 100%;
+}
+main .section-wrapper .beneficios-wrapper .beneficio-single img {
+  margin: 10px 0;
+  max-height: 50px;
+  width: auto;
+}
+main .section-wrapper .beneficios-wrapper .beneficio-single p {
+  text-align: center;
+}
 main .section-wrapper .loja-item-wrapper {
   display: -ms-grid;
   display: grid;
@@ -717,40 +766,16 @@ main .section-wrapper .loja-item-wrapper {
   grid-template-columns: repeat(1, 1fr);
 }
 @media (min-width: 768px) {
-  main .section-wrapper .beneficios-wrapper,
   main .section-wrapper .loja-item-wrapper {
     -ms-grid-columns: 1fr 20px 1fr;
     grid-template-columns: repeat(2, 1fr);
   }
 }
 @media (min-width: 992px) {
-  main .section-wrapper .beneficios-wrapper,
   main .section-wrapper .loja-item-wrapper {
     -ms-grid-columns: 1fr 20px 1fr 20px 1fr 20px 1fr;
     grid-template-columns: repeat(4, 1fr);
   }
-}
-main .section-wrapper .beneficios-wrapper .beneficio-single,
-main .section-wrapper .loja-item-wrapper .beneficio-single {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-flow: column;
-          flex-flow: column;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-}
-main .section-wrapper .beneficios-wrapper .beneficio-single img,
-main .section-wrapper .loja-item-wrapper .beneficio-single img {
-  margin-top: 20px;
-  max-height: 200px;
-  width: auto;
 }
 main .section-wrapper .loja-item-wrapper .item-single {
   display: -webkit-box;
@@ -768,9 +793,10 @@ main .section-wrapper .loja-item-wrapper .item-single {
           align-items: center;
 }
 @media (min-width: 992px) {
-  main .section-wrapper .loja-item-wrapper .item-single:nth-child(5) {
-    -ms-grid-column: 2;
-    grid-column: 2;
+  main .section-wrapper .loja-item-wrapper .item-single {
+    /*&:nth-child(5) {
+        grid-column: 2;
+    }*/
   }
 }
 main .section-wrapper .loja-item-wrapper .item-single .item-single-inner {
