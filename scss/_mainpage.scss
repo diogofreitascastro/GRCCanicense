@@ -15,6 +15,14 @@ main {
             color: $bg-color;
         }
 
+        #my-text {
+            transition: opacity 0.4s ease;
+
+            &.fade-out {
+                opacity: 0;
+            }
+        }
+
         .carousel {
             position: relative;
             width: 100%;

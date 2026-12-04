@@ -2,14 +2,23 @@ $(document).ready(function () {
 
 	// carousel
 	const slides = document.querySelectorAll('.carousel .slide');
+	const title = document.getElementById('my-text');
 	let current = 0;
+
+	title.style.transition = 'opacity 0.4s ease';
 
 	setInterval(() => {
 		slides[current].classList.remove('active');
+		title.style.opacity = 0;
+
 		current = (current + 1) % slides.length;
 		slides[current].classList.add('active');
-	}, 5000); // 5 seconds
 
+		setTimeout(() => {
+			title.textContent = slides[current].dataset.text;
+			title.style.opacity = 1;
+		}, 400);
+	}, 5000);
 	/* favicon */
 
 	function addHTML() {
