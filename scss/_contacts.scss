@@ -40,11 +40,16 @@
         display: grid;
         grid-gap: 20px;
         grid-template-columns: repeat(1, 1fr);
-        grid-template-areas: "name email"
-            "message message";
+        grid-template-areas: "name"
+            "email"
+            "message"
+            "submit";
 
         @include mediumScreen {
             grid-template-columns: repeat(2, 1fr);
+            grid-template-areas: "name email"
+                "message message"
+                "submit submit";
         }
 
         h1,
@@ -52,13 +57,15 @@
         h3,
         h4 {
             text-align: left;
+            margin-bottom: 10px;
         }
 
         .your-name-wrapper {
             grid-area: name;
 
             input {
-                border-radius: 5px;;
+                border-radius: 5px;
+                margin-bottom: 0;
             }
         }
 
@@ -67,6 +74,7 @@
 
             input {
                 border-radius: 5px;
+                margin-bottom: 0;
             }
         }
 
@@ -76,16 +84,24 @@
             #message {
                 padding-bottom: 110px;
                 border-radius: 5px;
+                margin-bottom: 0;
             }
         }
 
         .button-wrapper {
             padding: 20px;
             background: $bloo;
+            grid-area: submit;
+            cursor: pointer;
+
+            &:hover {
+                background: lighten($bloo, 10%);
+            }
 
             button {
                 color: $bg-color;
                 font-weight: bold;
+                cursor: pointer;
             }
         }
     }
