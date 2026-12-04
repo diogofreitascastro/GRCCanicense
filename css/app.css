@@ -693,7 +693,12 @@ main .carousel-wrapper .carousel .slide.active {
 }
 main .section-wrapper h2 {
   text-align: left;
-  font-size: 2em;
+  font-size: 1.5em;
+}
+@media (min-width: 768px) {
+  main .section-wrapper h2 {
+    font-size: 2em;
+  }
 }
 main .section-wrapper h3 {
   text-align: left;
