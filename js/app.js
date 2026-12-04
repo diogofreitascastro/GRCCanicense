@@ -14,22 +14,25 @@ $(document).ready(function () {
 	// carousel
 	const slides = document.querySelectorAll('.carousel .slide');
 	const title = document.getElementById('my-text');
-	let current = 0;
 
-	title.style.transition = 'opacity 0.4s ease';
+	if (slides.length > 0 && title) {
+		let current = 0;
 
-	setInterval(() => {
-		slides[current].classList.remove('active');
-		title.style.opacity = 0;
+		title.style.transition = 'opacity 0.4s ease';
 
-		current = (current + 1) % slides.length;
-		slides[current].classList.add('active');
+		setInterval(() => {
+			slides[current].classList.remove('active');
+			title.style.opacity = 0;
 
-		setTimeout(() => {
-			title.textContent = slides[current].dataset.text;
-			title.style.opacity = 1;
-		}, 400);
-	}, 5000);
+			current = (current + 1) % slides.length;
+			slides[current].classList.add('active');
+
+			setTimeout(() => {
+				title.textContent = slides[current].dataset.text;
+				title.style.opacity = 1;
+			}, 400);
+		}, 5000);
+	}
 
 	/* make header smaller on scroll */
 
