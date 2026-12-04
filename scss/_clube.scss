@@ -1,0 +1,36 @@
+@use "variables" as *;
+
+.about {
+    max-width: 1000px;
+    margin: auto;
+
+    h2 {
+        text-align: center !important;
+    }
+
+    .about-wrapper {
+        display: flex;
+        grid-gap: 20px;
+        flex-direction: column;
+        align-items: center;
+
+        img {
+            max-width: 100px;
+        }
+
+        p {
+            grid-area: text;
+
+            &.quote {
+                font-style: italic;
+                opacity: 0.5;
+            }
+
+            &.assinatura {
+                font-style: italic;
+                opacity: 0.5;
+                text-align: right;
+            }
+        }
+    }
+}
