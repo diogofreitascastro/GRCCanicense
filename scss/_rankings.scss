@@ -17,4 +17,12 @@ table.classificacao {
             color: $bg-color;
         }
     }
+
+    tbody {
+        background-color: #eaeaea;
+
+        tr:nth-child(even) {
+            background-color: $bg-color;
+        }
+    }
 }

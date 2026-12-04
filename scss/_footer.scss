@@ -1,0 +1,30 @@
+@use "variables" as *;
+
+footer {
+    background-color: $bloo;
+
+    h3 {
+        text-align: left;
+        margin-bottom: 20px;
+        color: $bg-color;
+    }
+
+    .sponsors-wrapper {
+        ul {
+            display: flex;
+            grid-gap: 20px;
+            flex-flow: wrap;
+            justify-content: center;
+
+            li {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+
+        img {
+            height: 40px;
+        }
+    }
+}
