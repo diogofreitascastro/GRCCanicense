@@ -1,0 +1,13 @@
+@use "variables" as *;
+@use "resets";
+@use "header";
+@use "hamburguer";
+@use "mouse-scroll";
+@use "mainpage";
+@use "next-games";
+@use "rankings";
+@use "contacts";
+
+html {
+    scroll-padding-top: 80px;
+}

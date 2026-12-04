@@ -1,0 +1,20 @@
+@use "variables" as *;
+
+.classificacao tr.destaque td {
+    font-weight: 700;
+    background: rgba($bloo, 0.5);
+    color: #fff;
+}
+
+table.classificacao {
+    border-radius: 5px;
+    overflow: hidden;
+
+    thead {
+        background: $bloo;
+
+        * {
+            color: $bg-color;
+        }
+    }
+}

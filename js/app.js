@@ -1,0 +1,283 @@
+$(document).ready(function () {
+
+	// carousel
+	const slides = document.querySelectorAll('.carousel .slide');
+	let current = 0;
+
+	setInterval(() => {
+		slides[current].classList.remove('active');
+		current = (current + 1) % slides.length;
+		slides[current].classList.add('active');
+	}, 5000); // 5 seconds
+
+	/* favicon */
+
+	function addHTML() {
+		var el, i, domEl, fileName, xmlHttp;
+
+		/*Iterate all DOM*/
+		el = document.getElementsByTagName("*");
+		for (i = 0; i < el.length; i++) {
+			domEl = el[i];
+
+			/*find the element having w3-include-html attribute*/
+			fileName = domEl.getAttribute("w3-include-html");
+			if (fileName) {
+
+				/*http request with attribute value as file name*/
+				xmlHttp = new XMLHttpRequest();
+				xmlHttp.onreadystatechange = function () {
+					if (this.readyState == 4) {
+						if (this.status == 200) {
+							domEl.innerHTML = this.responseText;
+						}
+						if (this.status == 404) {
+							domEl.innerHTML = "Page not found.";
+						}
+
+						/* Remove the attribute and invoke the function again*/
+						domEl.removeAttribute("w3-include-html");
+						addHTML();
+					}
+				}
+				xmlHttp.open("GET", fileName, true);
+				xmlHttp.send();
+
+				/*function ends*/
+				return;
+			}
+		}
+	}
+	addHTML();
+
+	/* dropdown menu */
+
+	$('.hamburger').click(function () {
+		$(this).toggleClass('open');
+		$('.drop-down-menu').toggleClass('open');
+	});
+	$('.drop-down-menu').click(function () {
+		$(this).removeClass('open');
+		$('.hamburger').removeClass('open');
+	});
+
+
+	/* make header smaller on scroll */
+
+	$(window).scroll(function () {
+		var scroll = $(window).scrollTop();
+
+		if (scroll >= 30) {
+			$(".main-menu, .drop-down-menu").addClass("scrolled");
+		} else {
+			$(".main-menu, .drop-down-menu").removeClass("scrolled");
+		}
+	});
+
+	// Arrow scroll
+	(function () {
+		const arrow = document.querySelector('.ca3-scroll-down-link');
+		if (!arrow) return;
+
+		arrow.classList.add('arrow-visible');
+		const threshold = 50;
+		let ticking = false;
+
+		function update() {
+			const y = window.scrollY || window.pageYOffset;
+			if (y > threshold) {
+				arrow.classList.add('arrow-hidden');
+				arrow.classList.remove('arrow-visible');
+			} else {
+				arrow.classList.remove('arrow-hidden');
+				arrow.classList.add('arrow-visible');
+			}
+			ticking = false;
+		}
+
+		function onScroll() {
+			if (!ticking) {
+				window.requestAnimationFrame(update);
+				ticking = true;
+			}
+		}
+
+		window.addEventListener('scroll', onScroll, { passive: true });
+	})();
+
+	// JOGOS SEGUINTES
+	// Needs PapaParse loaded before this file:
+	// <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+	const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQA3W7Vi8lHHH5PReOu1PS7Je4woCBdBrrtFPM3u874amH9pbHcveTLx9TpYohU0Bk0m1rnDTgedsNk/pub?output=csv';
+	const container = document.getElementById('jogos');
+
+	// Small helper: creates <tag class="..."> with optional text
+	function el(tag, className, text) {
+		const node = document.createElement(tag);
+		if (className) node.className = className;
+		if (text) node.textContent = text; // textContent: sheet content never runs as code
+		return node;
+	}
+
+	// <div class="div-class"><span>text</span></div>
+	function spanBox(divClass, text) {
+		const div = el('div', divClass);
+		div.appendChild(el('span', '', text));
+		return div;
+	}
+
+	// Club block: title + image (same structure as your HTML)
+	function clubBlock(n, name, logo) {
+		const wrapper = el('div', `club-wrapper-${n}`);
+
+		wrapper.appendChild(spanBox(`club-title-${n}`, name));
+
+		const imgBox = el('div', `club-image-${n}`);
+		const img = document.createElement('img');
+		img.src = logo;
+		img.alt = name;
+		imgBox.appendChild(img);
+		wrapper.appendChild(imgBox);
+
+		return wrapper;
+	}
+
+	function buildGame(row) {
+		const game = el('div', 'wrapper-single-game');
+
+		game.appendChild(clubBlock(1, row.clube1, row.logo1));
+		game.appendChild(spanBox('VS', 'VS'));
+		game.appendChild(clubBlock(2, row.clube2, row.logo2));
+		game.appendChild(spanBox('escalao', row.escalao));
+		game.appendChild(spanBox('data-jogo', row.data));
+		game.appendChild(spanBox('pavilhao', row.pavilhao));
+
+		return game;
+	}
+
+	Papa.parse(SHEET_URL, {
+		download: true,
+		header: true,
+		skipEmptyLines: true,
+		complete: (results) => {
+			container.innerHTML = '';
+			results.data.forEach((row) => container.appendChild(buildGame(row)));
+		},
+		error: () => {
+			container.textContent = 'Jogos indisponíveis de momento.';
+		}
+	});
+
+	//classificação
+	/*
+  classificacao.js
+  Reads the published Google Sheet (CSV) and fills <table id="classificacao">.
+
+  Sheet columns (row 1 = headers): Pos | Equipa | Pontos | Nota
+  "Nota" is optional (e.g. "menos 1 jogo").
+
+  Needs PapaParse loaded BEFORE this file:
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+*/
+	(function () {
+		const CONFIG = {
+			csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRjImbPiEfWvutHhctLTSjf3uAM9A_HX61AK0V6YZymughSpwdMjZXP3jo4IoBQ6rfORSDdTACBjYxa/pub?output=csv',
+			tabela: '#classificacao',
+			// Highlight any team whose name contains a word close to this (typo-tolerant)
+			palavraDestaque: 'canicense',
+			maxErros: 2
+		};
+
+		function normalizar(txt) {
+			return String(txt)
+				.toLowerCase()
+				.normalize('NFD').replace(/[\u0300-\u036f]/g, '') // remove accents
+				.replace(/[^a-z0-9\s]/g, ' ')                      // remove punctuation
+				.replace(/\s+/g, ' ')
+				.trim();
+		}
+
+		function distancia(a, b) { // Levenshtein distance
+			const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+			for (let j = 1; j <= b.length; j++) d[0][j] = j;
+			for (let i = 1; i <= a.length; i++) {
+				for (let j = 1; j <= b.length; j++) {
+					d[i][j] = Math.min(
+						d[i - 1][j] + 1,
+						d[i][j - 1] + 1,
+						d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+					);
+				}
+			}
+			return d[a.length][b.length];
+		}
+
+		function eNossaEquipa(nome) {
+			const n = normalizar(nome);
+			const alvo = CONFIG.palavraDestaque;
+			if (n.includes(alvo)) return true;
+			if (n.replace(/ /g, '').includes(alvo)) return true;
+			return n.split(' ').some(w => w.length >= 6 && distancia(w, alvo) <= CONFIG.maxErros);
+		}
+
+		function criarLinha(row) {
+			const tr = document.createElement('tr');
+			if (eNossaEquipa(row.Equipa)) {
+				tr.className = 'destaque';
+			}
+
+			const tdPos = document.createElement('td');
+			tdPos.textContent = row.Pos + '.º';
+
+			const tdEquipa = document.createElement('td');
+			tdEquipa.textContent = row.Equipa;
+			if (row.Nota && row.Nota.trim()) {
+				const em = document.createElement('em');
+				em.textContent = ' (' + row.Nota.trim() + ')';
+				tdEquipa.appendChild(em);
+			}
+
+			const tdPontos = document.createElement('td');
+			tdPontos.textContent = row.Pontos;
+
+			tr.append(tdPos, tdEquipa, tdPontos);
+			return tr;
+		}
+
+		function carregar() {
+			if (typeof Papa === 'undefined') {
+				console.error('classificacao.js: PapaParse não está carregado (verifique a ordem dos <script>).');
+				return;
+			}
+			const tabela = document.querySelector(CONFIG.tabela);
+			if (!tabela) {
+				console.error('classificacao.js: não encontrei a tabela ' + CONFIG.tabela + ' (falta id="classificacao"?).');
+				return;
+			}
+			const tbody = tabela.tBodies[0] || tabela.createTBody();
+
+			Papa.parse(CONFIG.csvUrl, {
+				download: true,
+				header: true,
+				skipEmptyLines: true,
+				complete: function (res) {
+					const linhas = res.data
+						.filter(r => r.Equipa && r.Equipa.trim())
+						.sort((a, b) => (parseInt(a.Pos, 10) || 999) - (parseInt(b.Pos, 10) || 999));
+					tbody.replaceChildren(...linhas.map(criarLinha));
+				},
+				error: function (err) {
+					console.error('Erro ao carregar a classificação:', err);
+					tbody.innerHTML = '<tr><td colspan="3">Não foi possível carregar a classificação.</td></tr>';
+				}
+			});
+		}
+
+		if (document.readyState === 'loading') {
+			document.addEventListener('DOMContentLoaded', carregar);
+		} else {
+			carregar();
+		}
+	})();
+});

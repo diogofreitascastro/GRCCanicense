@@ -1,0 +1,92 @@
+@use "variables" as *;
+
+.contact {
+    max-width: 1000px;
+    margin: auto;
+
+    .contacts-wrapper {
+        display: grid;
+        grid-gap: 20px;
+        grid-template-columns: repeat(1, 1fr);
+
+        @include mediumScreen {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .email-now,
+        .location,
+        .phone {
+            padding-left: 20px;
+            border-left: 2px solid $bloo;
+
+            h3 {
+                text-align: left;
+            }
+        }
+    }
+
+    .map-wrapper {
+        iframe {
+            width: 100%;
+            height: 300px;
+
+            @include mediumScreen {
+                height: 500px;
+            }
+        }
+    }
+
+    .form-wrapper {
+        display: grid;
+        grid-gap: 20px;
+        grid-template-columns: repeat(1, 1fr);
+        grid-template-areas: "name email"
+            "message message";
+
+        @include mediumScreen {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            text-align: left;
+        }
+
+        .your-name-wrapper {
+            grid-area: name;
+
+            input {
+                border-radius: 5px;;
+            }
+        }
+
+        .email-wrapper {
+            grid-area: email;
+
+            input {
+                border-radius: 5px;
+            }
+        }
+
+        .message-wrapper {
+            grid-area: message;
+
+            #message {
+                padding-bottom: 110px;
+                border-radius: 5px;
+            }
+        }
+
+        .button-wrapper {
+            padding: 20px;
+            background: $bloo;
+
+            button {
+                color: $bg-color;
+                font-weight: bold;
+            }
+        }
+    }
+}

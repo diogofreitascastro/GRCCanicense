@@ -1,0 +1,112 @@
+@use 'variables' as *;
+
+.wrapper-next-games {
+    display: grid;
+    grid-gap: 20px;
+    grid-template-columns: repeat(1, 1fr);
+
+    @include mediumScreen {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include largeScreen {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .wrapper-single-game {
+        border-radius: 5px;
+        padding: 10px;
+        display: grid;
+        height: 200px;
+        background-color: #eaeaea;
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-areas: "clubtitle1 clubtitle1 vs clubtitle2 clubtitle2"
+            "clubimg1 clubimg1 vs clubimg2 clubimg2"
+            "clubimg1 clubimg1 vs clubimg2 clubimg2"
+            "escalao escalao escalao escalao escalao"
+            "data data data data data"
+            "pavilhao pavilhao pavilhao pavilhao pavilhao";
+
+        .club-wrapper-1 {
+            display: contents;
+            text-align: center;
+
+            .club-title-1 {
+                grid-area: clubtitle1;
+                font-weight: bold;
+
+                span {
+                    font-weight: bold;
+                }
+            }
+
+            .club-image-1 {
+                grid-area: clubimg1;
+            }
+        }
+
+        .club-wrapper-2 {
+            display: contents;
+            text-align: center;
+
+            .club-title-2 {
+                grid-area: clubtitle2;
+                font-weight: bold;
+
+                span {
+                    font-weight: bold;
+                }
+            }
+
+            .club-image-2 {
+                grid-area: clubimg2;
+            }
+        }
+
+        img {
+            margin-top: 10px;
+            max-width: 70px;
+            height: auto;
+
+            @include mediumScreen {
+                max-width: 100px;
+                max-height: 100px;
+            }
+        }
+
+        .VS {
+            grid-area: vs;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            span {
+                font-size: 1.5em;
+
+                @include mediumScreen {
+                    font-size: 2em;
+                }
+            }
+        }
+
+        .escalao,
+        .data-jogo,
+        .pavilhao {
+            text-align: center;
+            opacity: 0.5;
+        }
+
+        .escalao {
+            grid-area: escalao;
+        }
+
+        .data-jogo {
+            grid-area: data;
+            font-weight: bold;
+        }
+
+        .pavilhao {
+            grid-area: pavilhao;
+        }
+    }
+}
