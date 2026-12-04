@@ -16,7 +16,7 @@ if ($name === "" || $message === "" || !filter_var($email, FILTER_VALIDATE_EMAIL
     exit;
 }
 
-$recipient = "design@concorencia.pt";
+$recipient = "diogofreitascastro@gmail.com";
 $subject = "Nova mensagem de $name";
 
 $body = "Nome: $name\n";

@@ -93,6 +93,7 @@
             background: $bloo;
             grid-area: submit;
             cursor: pointer;
+            max-width: fit-content;
 
             &:hover {
                 background: lighten($bloo, 10%);
