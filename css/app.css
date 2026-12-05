@@ -219,7 +219,7 @@ main {
 }
 
 .section-wrapper {
-  padding: 15px 30px;
+  padding: 15px 15px;
   max-width: 500px;
   margin: auto;
 }
@@ -773,14 +773,25 @@ main .section-wrapper .beneficios-wrapper .beneficio-single p {
 }
 @media (min-width: 768px) {
   .wrapper-next-games {
-    -ms-grid-columns: 1fr 20px 1fr;
-    grid-template-columns: repeat(2, 1fr);
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: nowrap;
+        flex-wrap: nowrap;
+    gap: 1rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -ms-scroll-snap-type: x mandatory;
+        scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.5rem;
   }
-}
-@media (min-width: 992px) {
-  .wrapper-next-games {
-    -ms-grid-columns: 1fr 20px 1fr 20px 1fr;
-    grid-template-columns: repeat(3, 1fr);
+  .wrapper-next-games > .wrapper-single-game {
+    -webkit-box-flex: 0;
+        -ms-flex: 0 0 auto;
+            flex: 0 0 auto;
+    width: min(85vw, 380px);
+    scroll-snap-align: start;
   }
 }
 .wrapper-next-games .wrapper-single-game {

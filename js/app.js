@@ -141,6 +141,89 @@ $(document).ready(function () {
 		}
 	});
 
+	//Scroll sideways
+	document.addEventListener('DOMContentLoaded', () => {
+  const slider = document.querySelector('.wrapper-next-game');
+  if (!slider) {
+    console.warn('.wrapper-next-game not found');
+    return;
+  }
+
+  let isDown = false;
+  let startX = 0;
+  let startScroll = 0;
+  let moved = false;
+  let wheelTimeout;
+
+  slider.style.cursor = 'grab';
+
+  /* ---------- Drag with the mouse ---------- */
+  slider.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    isDown = true;
+    moved = false;
+    startX = e.pageX;
+    startScroll = slider.scrollLeft;
+    slider.style.cursor = 'grabbing';
+    slider.style.scrollSnapType = 'none';
+    e.preventDefault();
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    const dx = e.pageX - startX;
+    if (Math.abs(dx) > 5) moved = true;
+    slider.scrollLeft = startScroll - dx;
+  });
+
+  const stopDrag = () => {
+    if (!isDown) return;
+    isDown = false;
+    slider.style.cursor = 'grab';
+    slider.style.scrollSnapType = '';
+  };
+  window.addEventListener('mouseup', stopDrag);
+  window.addEventListener('blur', stopDrag);
+
+  /* ---------- Mouse wheel scrolls sideways ---------- */
+  slider.addEventListener('wheel', (e) => {
+    // Trackpads that already scroll horizontally: leave them alone
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+    const maxScroll = slider.scrollWidth - slider.clientWidth;
+    const atStart = slider.scrollLeft <= 0 && e.deltaY < 0;
+    const atEnd = slider.scrollLeft >= maxScroll - 1 && e.deltaY > 0;
+
+    // At either end, let the page scroll vertically as normal
+    if (atStart || atEnd) return;
+
+    e.preventDefault();
+
+    // Firefox can report the wheel in lines instead of pixels
+    const delta = e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY;
+
+    // Snap fights small wheel steps, so turn it off while scrolling
+    slider.style.scrollSnapType = 'none';
+    slider.scrollLeft += delta;
+
+    clearTimeout(wheelTimeout);
+    wheelTimeout = setTimeout(() => {
+      slider.style.scrollSnapType = '';
+    }, 150);
+  }, { passive: false });
+
+  /* ---------- Misc ---------- */
+  slider.addEventListener('selectstart', (e) => e.preventDefault());
+  slider.addEventListener('dragstart', (e) => e.preventDefault());
+
+  slider.addEventListener('click', (e) => {
+    if (moved) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+});
+
 	//classificação
 	/*
   classificacao.js
