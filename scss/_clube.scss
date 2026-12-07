@@ -18,6 +18,15 @@
             max-width: 100px;
         }
 
+        h3 {
+            align-self: flex-start;
+        }
+
+        ul {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
         p {
             grid-area: text;
 

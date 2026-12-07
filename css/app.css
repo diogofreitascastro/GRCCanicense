@@ -1371,6 +1371,14 @@ table.classificacao tbody tr:nth-child(even) {
 .about .about-wrapper img {
   max-width: 100px;
 }
+.about .about-wrapper h3 {
+  -ms-flex-item-align: start;
+      align-self: flex-start;
+}
+.about .about-wrapper ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
 .about .about-wrapper p {
   grid-area: text;
 }
