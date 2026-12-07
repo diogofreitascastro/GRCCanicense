@@ -12,20 +12,18 @@ $(document).ready(function () {
 	});
 
 	// carousel
-	const MAX_CHARS_SMALL = 40;  // small screens
-	const MAX_CHARS_MEDIUM = 60; // medium screens
-	const MAX_CHARS_LARGE = 80;  // large screens
-
-	// same values as your mediumScreen / largeScreen mixins
-	const MEDIUM_SCREEN = window.matchMedia('(min-width: 768px)');
-	const LARGE_SCREEN = window.matchMedia('(min-width: 1024px)');
+	// Character limit per screen width, from widest to narrowest.
+	// Match the min-width values to your mixins (mediumScreen, largeScreen, ...).
+	const TITLE_LIMITS = [
+		{ query: window.matchMedia('(min-width: 1200px)'), max: 120 }, // xlarge
+		{ query: window.matchMedia('(min-width: 1024px)'), max: 80 },  // large
+		{ query: window.matchMedia('(min-width: 768px)'), max: 60 },   // medium
+	];
+	const MAX_CHARS_SMALL = 40; // below the smallest breakpoint
 
 	const truncate = (text) => {
-		const max = LARGE_SCREEN.matches
-			? MAX_CHARS_LARGE
-			: MEDIUM_SCREEN.matches
-				? MAX_CHARS_MEDIUM
-				: MAX_CHARS_SMALL;
+		const match = TITLE_LIMITS.find(({ query }) => query.matches);
+		const max = match ? match.max : MAX_CHARS_SMALL;
 
 		return text.length > max ? text.slice(0, max).trimEnd() + '…' : text;
 	};
@@ -93,12 +91,11 @@ $(document).ready(function () {
 			autoplay = setInterval(() => goTo((current + 1) % slides.length), 5000);
 		}
 
-		// re-cut the current title when the screen crosses either breakpoint
+		// re-cut the current title when the screen crosses any breakpoint
 		const recut = () => {
 			title.textContent = truncate(slides[current].dataset.text);
 		};
-		MEDIUM_SCREEN.addEventListener('change', recut);
-		LARGE_SCREEN.addEventListener('change', recut);
+		TITLE_LIMITS.forEach(({ query }) => query.addEventListener('change', recut));
 
 		// initial state
 		title.textContent = truncate(slides[0].dataset.text);
