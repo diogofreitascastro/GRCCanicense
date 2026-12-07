@@ -199,7 +199,7 @@ $(document).ready(function () {
 
 	const middleVS = () => spanBox('VS', 'VS');
 	const middleScore = (row) =>
-		spanBox('resultado', `${row.golos1.trim()}-${row.golos2.trim()}`);
+		spanBox('resultado', `${row.golos1.trim()} - ${row.golos2.trim()}`);
 
 	function render(containerId, rows, middle, emptyMsg) {
 		const container = document.getElementById(containerId);
