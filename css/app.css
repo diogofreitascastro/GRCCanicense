@@ -274,6 +274,9 @@ main {
     font-size: 1.3rem;
   }
 }
+.section-wrapper h2 {
+  text-transform: uppercase;
+}
 .section-wrapper.first-section {
   padding-top: 10px;
   /* mobile */
@@ -426,7 +429,7 @@ header .main-menu .main-menu-left .main-menu-left-2 ul {
   font-size: 0.9rem;
 }
 header .main-menu .main-menu-left .main-menu-left-2 ul li.active-page {
-  border-top: 10px solid #f1f1f1;
+  border-top: 10px solid #0f8fc6;
   margin-top: -10px;
 }
 header .main-menu .main-menu-left .main-menu-left-2 ul li a {
@@ -438,7 +441,7 @@ header .main-menu .main-menu-left .main-menu-left-2 ul li a:focus {
   font-weight: bold;
 }
 header .main-menu .main-menu-left .main-menu-left-2 ul li:hover {
-  border-top: 10px solid #f1f1f1;
+  border-top: 10px solid #0f8fc6;
   margin-top: -10px;
 }
 header .drop-down-menu {
@@ -691,6 +694,73 @@ main .carousel-wrapper .carousel .slide {
 main .carousel-wrapper .carousel .slide.active {
   opacity: 1;
 }
+main .carousel-wrapper .carousel-btn {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 3;
+  padding: 0.4rem 1rem;
+  border: 2px solid #f1f1f1;
+  background: transparent;
+  color: #f1f1f1;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-decoration: none;
+  -webkit-transition: background 0.3s ease, color 0.3s ease, opacity 0.4s ease;
+  transition: background 0.3s ease, color 0.3s ease, opacity 0.4s ease;
+}
+main .carousel-wrapper .carousel-btn:hover {
+  background: #f1f1f1;
+  color: #1D2756;
+}
+main .carousel-wrapper .carousel-btn[hidden] {
+  display: none;
+}
+@media (min-width: 992px) {
+  main .carousel-wrapper .carousel-btn {
+    left: 2rem;
+    bottom: 2rem;
+    padding: 0.6rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+main .carousel-wrapper .carousel-dots {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 3;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 0.6rem;
+}
+main .carousel-wrapper .carousel-dots .dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  background: #f1f1f1;
+  opacity: 0.5;
+  cursor: pointer;
+  -webkit-transition: background 0.3s ease, -webkit-transform 0.3s ease;
+  transition: background 0.3s ease, -webkit-transform 0.3s ease;
+  transition: background 0.3s ease, transform 0.3s ease;
+  transition: background 0.3s ease, transform 0.3s ease, -webkit-transform 0.3s ease;
+}
+main .carousel-wrapper .carousel-dots .dot:hover {
+  -webkit-transform: scale(1.2);
+          transform: scale(1.2);
+}
+main .carousel-wrapper .carousel-dots .dot.active {
+  background: #f1f1f1;
+  opacity: 1;
+}
+@media (min-width: 992px) {
+  main .carousel-wrapper .carousel-dots {
+    right: 2rem;
+    bottom: 2rem;
+  }
+}
 main .section-wrapper h2 {
   text-align: left;
   font-size: 1.5em;
@@ -764,7 +834,8 @@ main .section-wrapper .beneficios-wrapper .beneficio-single p {
   text-align: center;
 }
 
-.wrapper-next-games {
+.wrapper-next-games,
+.wrapper-last-results {
   display: -ms-grid;
   display: grid;
   grid-gap: 20px;
@@ -772,7 +843,8 @@ main .section-wrapper .beneficios-wrapper .beneficio-single p {
   grid-template-columns: repeat(1, 1fr);
 }
 @media (min-width: 768px) {
-  .wrapper-next-games {
+  .wrapper-next-games,
+  .wrapper-last-results {
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -786,27 +858,33 @@ main .section-wrapper .beneficios-wrapper .beneficio-single p {
     -webkit-overflow-scrolling: touch;
     padding-bottom: 0.75rem;
   }
-  .wrapper-next-games::-webkit-scrollbar {
+  .wrapper-next-games::-webkit-scrollbar,
+  .wrapper-last-results::-webkit-scrollbar {
     height: 10px;
   }
-  .wrapper-next-games::-webkit-scrollbar-track {
+  .wrapper-next-games::-webkit-scrollbar-track,
+  .wrapper-last-results::-webkit-scrollbar-track {
     background: #e5e5e5;
     border-radius: 5px;
   }
-  .wrapper-next-games::-webkit-scrollbar-thumb {
+  .wrapper-next-games::-webkit-scrollbar-thumb,
+  .wrapper-last-results::-webkit-scrollbar-thumb {
     background: #888;
     border-radius: 5px;
   }
-  .wrapper-next-games::-webkit-scrollbar-thumb:hover {
+  .wrapper-next-games::-webkit-scrollbar-thumb:hover,
+  .wrapper-last-results::-webkit-scrollbar-thumb:hover {
     background: #555;
   }
   @supports not selector(::-webkit-scrollbar) {
-    .wrapper-next-games {
+    .wrapper-next-games,
+    .wrapper-last-results {
       scrollbar-width: auto;
       scrollbar-color: #888 #e5e5e5;
     }
   }
-  .wrapper-next-games > .wrapper-single-game {
+  .wrapper-next-games > .wrapper-single-game,
+  .wrapper-last-results > .wrapper-single-game {
     -webkit-box-flex: 0;
         -ms-flex: 0 0 auto;
             flex: 0 0 auto;
@@ -814,7 +892,8 @@ main .section-wrapper .beneficios-wrapper .beneficio-single p {
     scroll-snap-align: start;
   }
 }
-.wrapper-next-games .wrapper-single-game {
+.wrapper-next-games .wrapper-single-game,
+.wrapper-last-results .wrapper-single-game {
   border-radius: 5px;
   padding: 10px;
   display: -ms-grid;
@@ -825,21 +904,25 @@ main .section-wrapper .beneficios-wrapper .beneficio-single p {
   grid-template-columns: repeat(5, 1fr);
       grid-template-areas: "clubtitle1 clubtitle1 vs clubtitle2 clubtitle2" "clubimg1 clubimg1 vs clubimg2 clubimg2" "clubimg1 clubimg1 vs clubimg2 clubimg2" "escalao escalao escalao escalao escalao" "data data data data data" "pavilhao pavilhao pavilhao pavilhao pavilhao";
 }
-.wrapper-next-games .wrapper-single-game .club-wrapper-1 {
+.wrapper-next-games .wrapper-single-game .club-wrapper-1,
+.wrapper-last-results .wrapper-single-game .club-wrapper-1 {
   display: contents;
   text-align: center;
 }
-.wrapper-next-games .wrapper-single-game .club-wrapper-1 .club-title-1 {
+.wrapper-next-games .wrapper-single-game .club-wrapper-1 .club-title-1,
+.wrapper-last-results .wrapper-single-game .club-wrapper-1 .club-title-1 {
   -ms-grid-row: 1;
   -ms-grid-column: 1;
   -ms-grid-column-span: 2;
   grid-area: clubtitle1;
   font-weight: bold;
 }
-.wrapper-next-games .wrapper-single-game .club-wrapper-1 .club-title-1 span {
+.wrapper-next-games .wrapper-single-game .club-wrapper-1 .club-title-1 span,
+.wrapper-last-results .wrapper-single-game .club-wrapper-1 .club-title-1 span {
   font-weight: bold;
 }
-.wrapper-next-games .wrapper-single-game .club-wrapper-1 .club-image-1 {
+.wrapper-next-games .wrapper-single-game .club-wrapper-1 .club-image-1,
+.wrapper-last-results .wrapper-single-game .club-wrapper-1 .club-image-1 {
   -ms-grid-row: 2;
   -ms-grid-row-span: 2;
   -ms-grid-column: 1;
@@ -855,21 +938,25 @@ main .section-wrapper .beneficios-wrapper .beneficio-single p {
   display: -ms-flexbox;
   display: flex;
 }
-.wrapper-next-games .wrapper-single-game .club-wrapper-2 {
+.wrapper-next-games .wrapper-single-game .club-wrapper-2,
+.wrapper-last-results .wrapper-single-game .club-wrapper-2 {
   display: contents;
   text-align: center;
 }
-.wrapper-next-games .wrapper-single-game .club-wrapper-2 .club-title-2 {
+.wrapper-next-games .wrapper-single-game .club-wrapper-2 .club-title-2,
+.wrapper-last-results .wrapper-single-game .club-wrapper-2 .club-title-2 {
   -ms-grid-row: 1;
   -ms-grid-column: 4;
   -ms-grid-column-span: 2;
   grid-area: clubtitle2;
   font-weight: bold;
 }
-.wrapper-next-games .wrapper-single-game .club-wrapper-2 .club-title-2 span {
+.wrapper-next-games .wrapper-single-game .club-wrapper-2 .club-title-2 span,
+.wrapper-last-results .wrapper-single-game .club-wrapper-2 .club-title-2 span {
   font-weight: bold;
 }
-.wrapper-next-games .wrapper-single-game .club-wrapper-2 .club-image-2 {
+.wrapper-next-games .wrapper-single-game .club-wrapper-2 .club-image-2,
+.wrapper-last-results .wrapper-single-game .club-wrapper-2 .club-image-2 {
   -ms-grid-row: 2;
   -ms-grid-row-span: 2;
   -ms-grid-column: 4;
@@ -885,18 +972,23 @@ main .section-wrapper .beneficios-wrapper .beneficio-single p {
   display: -ms-flexbox;
   display: flex;
 }
-.wrapper-next-games .wrapper-single-game img {
+.wrapper-next-games .wrapper-single-game img,
+.wrapper-last-results .wrapper-single-game img {
   margin-top: 10px;
   max-width: 70px;
   height: auto;
 }
 @media (min-width: 768px) {
-  .wrapper-next-games .wrapper-single-game img {
+  .wrapper-next-games .wrapper-single-game img,
+  .wrapper-last-results .wrapper-single-game img {
     max-width: 100px;
     max-height: 100px;
   }
 }
-.wrapper-next-games .wrapper-single-game .VS {
+.wrapper-next-games .wrapper-single-game .VS,
+.wrapper-next-games .wrapper-single-game .resultado,
+.wrapper-last-results .wrapper-single-game .VS,
+.wrapper-last-results .wrapper-single-game .resultado {
   -ms-grid-row: 1;
   -ms-grid-row-span: 3;
   -ms-grid-column: 3;
@@ -911,34 +1003,47 @@ main .section-wrapper .beneficios-wrapper .beneficio-single p {
       -ms-flex-align: center;
           align-items: center;
 }
-.wrapper-next-games .wrapper-single-game .VS span {
+.wrapper-next-games .wrapper-single-game .VS span,
+.wrapper-next-games .wrapper-single-game .resultado span,
+.wrapper-last-results .wrapper-single-game .VS span,
+.wrapper-last-results .wrapper-single-game .resultado span {
   font-size: 1.5em;
+  font-weight: bold;
 }
 @media (min-width: 768px) {
-  .wrapper-next-games .wrapper-single-game .VS span {
+  .wrapper-next-games .wrapper-single-game .VS span,
+  .wrapper-next-games .wrapper-single-game .resultado span,
+  .wrapper-last-results .wrapper-single-game .VS span,
+  .wrapper-last-results .wrapper-single-game .resultado span {
     font-size: 2em;
   }
 }
 .wrapper-next-games .wrapper-single-game .escalao,
 .wrapper-next-games .wrapper-single-game .data-jogo,
-.wrapper-next-games .wrapper-single-game .pavilhao {
+.wrapper-next-games .wrapper-single-game .pavilhao,
+.wrapper-last-results .wrapper-single-game .escalao,
+.wrapper-last-results .wrapper-single-game .data-jogo,
+.wrapper-last-results .wrapper-single-game .pavilhao {
   text-align: center;
   opacity: 0.5;
 }
-.wrapper-next-games .wrapper-single-game .escalao {
+.wrapper-next-games .wrapper-single-game .escalao,
+.wrapper-last-results .wrapper-single-game .escalao {
   -ms-grid-row: 4;
   -ms-grid-column: 1;
   -ms-grid-column-span: 5;
   grid-area: escalao;
 }
-.wrapper-next-games .wrapper-single-game .data-jogo {
+.wrapper-next-games .wrapper-single-game .data-jogo,
+.wrapper-last-results .wrapper-single-game .data-jogo {
   -ms-grid-row: 5;
   -ms-grid-column: 1;
   -ms-grid-column-span: 5;
   grid-area: data;
   font-weight: bold;
 }
-.wrapper-next-games .wrapper-single-game .pavilhao {
+.wrapper-next-games .wrapper-single-game .pavilhao,
+.wrapper-last-results .wrapper-single-game .pavilhao {
   -ms-grid-row: 6;
   -ms-grid-column: 1;
   -ms-grid-column-span: 5;

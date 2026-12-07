@@ -14,24 +14,69 @@ $(document).ready(function () {
 	// carousel
 	const slides = document.querySelectorAll('.carousel .slide');
 	const title = document.getElementById('my-text');
+	const dotsWrap = document.querySelector('.carousel-dots');
+	const btn = document.querySelector('.carousel-btn');
 
-	if (slides.length > 0 && title) {
+	if (slides.length > 0 && title && dotsWrap) {
 		let current = 0;
+		let autoplay;
+		let textTimeout;
 
 		title.style.transition = 'opacity 0.4s ease';
 
-		setInterval(() => {
+		const dots = [...slides].map((_, i) => {
+			const dot = document.createElement('button');
+			dot.type = 'button';
+			dot.className = 'dot';
+			dot.setAttribute('aria-label', `Ir para o slide ${i + 1}`);
+			dot.addEventListener('click', () => {
+				if (i === current) return;
+				goTo(i);
+				startAutoplay();
+			});
+			dotsWrap.appendChild(dot);
+			return dot;
+		});
+
+		// updates the "Ver Notícia" link for the active slide
+		function updateButton() {
+			if (!btn) return;
+			const link = slides[current].dataset.link;
+			if (link) {
+				btn.href = link;
+				btn.hidden = false;
+				btn.style.opacity = 1;
+			} else {
+				btn.hidden = true;
+			}
+		}
+
+		function goTo(index) {
 			slides[current].classList.remove('active');
+			dots[current].classList.remove('active');
 			title.style.opacity = 0;
+			if (btn) btn.style.opacity = 0; // fades out together with the title
 
-			current = (current + 1) % slides.length;
+			current = index;
 			slides[current].classList.add('active');
+			dots[current].classList.add('active');
 
-			setTimeout(() => {
+			clearTimeout(textTimeout);
+			textTimeout = setTimeout(() => {
 				title.textContent = slides[current].dataset.text;
 				title.style.opacity = 1;
+				updateButton(); // text and link change at the same moment
 			}, 400);
-		}, 5000);
+		}
+
+		function startAutoplay() {
+			clearInterval(autoplay);
+			autoplay = setInterval(() => goTo((current + 1) % slides.length), 5000);
+		}
+
+		dots[0].classList.add('active');
+		updateButton();
+		startAutoplay();
 	}
 
 	/* make header smaller on scroll */
@@ -77,29 +122,24 @@ $(document).ready(function () {
 		window.addEventListener('scroll', onScroll, { passive: true });
 	})();
 
-	// JOGOS SEGUINTES
-	// Needs PapaParse loaded before this file:
-	// <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+	// JOGOS SEGUINTES + ÚLTIMOS RESULTADOS
+	// Needs PapaParse loaded before this file
 
 	const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQA3W7Vi8lHHH5PReOu1PS7Je4woCBdBrrtFPM3u874amH9pbHcveTLx9TpYohU0Bk0m1rnDTgedsNk/pub?output=csv';
-	const container = document.getElementById('jogos');
 
-	// Small helper: creates <tag class="..."> with optional text
 	function el(tag, className, text) {
 		const node = document.createElement(tag);
 		if (className) node.className = className;
-		if (text) node.textContent = text; // textContent: sheet content never runs as code
+		if (text) node.textContent = text;
 		return node;
 	}
 
-	// <div class="div-class"><span>text</span></div>
 	function spanBox(divClass, text) {
 		const div = el('div', divClass);
 		div.appendChild(el('span', '', text));
 		return div;
 	}
 
-	// Club block: title + image (same structure as your HTML)
 	function clubBlock(n, name, logo) {
 		const wrapper = el('div', `club-wrapper-${n}`);
 
@@ -115,11 +155,12 @@ $(document).ready(function () {
 		return wrapper;
 	}
 
-	function buildGame(row) {
+	// `middle` = what goes in the centre: "VS" or the score
+	function buildGame(row, middle) {
 		const game = el('div', 'wrapper-single-game');
 
 		game.appendChild(clubBlock(1, row.clube1, row.logo1));
-		game.appendChild(spanBox('VS', 'VS'));
+		game.appendChild(middle(row));
 		game.appendChild(clubBlock(2, row.clube2, row.logo2));
 		game.appendChild(spanBox('escalao', row.escalao));
 		game.appendChild(spanBox('data-jogo', row.data));
@@ -128,101 +169,134 @@ $(document).ready(function () {
 		return game;
 	}
 
+	const hasScore = (row) =>
+		(row.golos1 ?? '').trim() !== '' && (row.golos2 ?? '').trim() !== '';
+
+	const middleVS = () => spanBox('VS', 'VS');
+	const middleScore = (row) =>
+		spanBox('resultado', `${row.golos1.trim()}-${row.golos2.trim()}`);
+
+	function render(containerId, rows, middle, emptyMsg) {
+		const container = document.getElementById(containerId);
+		if (!container) return;
+
+		container.innerHTML = '';
+		if (rows.length === 0) {
+			container.textContent = emptyMsg;
+			return;
+		}
+		rows.forEach((row) => container.appendChild(buildGame(row, middle)));
+	}
+
 	Papa.parse(SHEET_URL, {
 		download: true,
 		header: true,
 		skipEmptyLines: true,
 		complete: (results) => {
-			container.innerHTML = '';
-			results.data.forEach((row) => container.appendChild(buildGame(row)));
+			try {
+				console.log('Sheet columns:', results.meta.fields); // temporary, for debugging
+
+				const games = results.data.filter((row) => (row.clube1 ?? '').trim() !== '');
+				const upcoming = games.filter((row) => !hasScore(row));
+				const played = games.filter(hasScore).reverse();
+
+				render('jogos', upcoming, middleVS, 'Sem jogos agendados.');
+				render('resultados', played, middleScore, 'Ainda sem resultados.');
+			} catch (err) {
+				console.error('Error building games:', err);
+			}
 		},
-		error: () => {
-			container.textContent = 'Jogos indisponíveis de momento.';
+		error: (err) => {
+			console.error('Could not load the sheet:', err);
+			['jogos', 'resultados'].forEach((id) => {
+				const c = document.getElementById(id);
+				if (c) c.textContent = 'Indisponível de momento.';
+			});
 		}
 	});
 
 	//Scroll sideways
 	document.addEventListener('DOMContentLoaded', () => {
-  const slider = document.querySelector('.wrapper-next-game');
-  if (!slider) {
-    console.warn('.wrapper-next-game not found');
-    return;
-  }
+		const slider = document.querySelector('.wrapper-next-game');
+		if (!slider) {
+			console.warn('.wrapper-next-game not found');
+			return;
+		}
 
-  let isDown = false;
-  let startX = 0;
-  let startScroll = 0;
-  let moved = false;
-  let wheelTimeout;
+		let isDown = false;
+		let startX = 0;
+		let startScroll = 0;
+		let moved = false;
+		let wheelTimeout;
 
-  slider.style.cursor = 'grab';
+		slider.style.cursor = 'grab';
 
-  /* ---------- Drag with the mouse ---------- */
-  slider.addEventListener('mousedown', (e) => {
-    if (e.button !== 0) return;
-    isDown = true;
-    moved = false;
-    startX = e.pageX;
-    startScroll = slider.scrollLeft;
-    slider.style.cursor = 'grabbing';
-    slider.style.scrollSnapType = 'none';
-    e.preventDefault();
-  });
+		/* ---------- Drag with the mouse ---------- */
+		slider.addEventListener('mousedown', (e) => {
+			if (e.button !== 0) return;
+			isDown = true;
+			moved = false;
+			startX = e.pageX;
+			startScroll = slider.scrollLeft;
+			slider.style.cursor = 'grabbing';
+			slider.style.scrollSnapType = 'none';
+			e.preventDefault();
+		});
 
-  window.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    const dx = e.pageX - startX;
-    if (Math.abs(dx) > 5) moved = true;
-    slider.scrollLeft = startScroll - dx;
-  });
+		window.addEventListener('mousemove', (e) => {
+			if (!isDown) return;
+			const dx = e.pageX - startX;
+			if (Math.abs(dx) > 5) moved = true;
+			slider.scrollLeft = startScroll - dx;
+		});
 
-  const stopDrag = () => {
-    if (!isDown) return;
-    isDown = false;
-    slider.style.cursor = 'grab';
-    slider.style.scrollSnapType = '';
-  };
-  window.addEventListener('mouseup', stopDrag);
-  window.addEventListener('blur', stopDrag);
+		const stopDrag = () => {
+			if (!isDown) return;
+			isDown = false;
+			slider.style.cursor = 'grab';
+			slider.style.scrollSnapType = '';
+		};
+		window.addEventListener('mouseup', stopDrag);
+		window.addEventListener('blur', stopDrag);
 
-  /* ---------- Mouse wheel scrolls sideways ---------- */
-  slider.addEventListener('wheel', (e) => {
-    // Trackpads that already scroll horizontally: leave them alone
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+		/* ---------- Mouse wheel scrolls sideways ---------- */
+		slider.addEventListener('wheel', (e) => {
+			// Trackpads that already scroll horizontally: leave them alone
+			if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
 
-    const maxScroll = slider.scrollWidth - slider.clientWidth;
-    const atStart = slider.scrollLeft <= 0 && e.deltaY < 0;
-    const atEnd = slider.scrollLeft >= maxScroll - 1 && e.deltaY > 0;
+			const maxScroll = slider.scrollWidth - slider.clientWidth;
+			const atStart = slider.scrollLeft <= 0 && e.deltaY < 0;
+			const atEnd = slider.scrollLeft >= maxScroll - 1 && e.deltaY > 0;
 
-    // At either end, let the page scroll vertically as normal
-    if (atStart || atEnd) return;
+			// At either end, let the page scroll vertically as normal
+			if (atStart || atEnd) return;
 
-    e.preventDefault();
+			e.preventDefault();
 
-    // Firefox can report the wheel in lines instead of pixels
-    const delta = e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY;
+			// Firefox can report the wheel in lines instead of pixels
+			const delta = e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY;
 
-    // Snap fights small wheel steps, so turn it off while scrolling
-    slider.style.scrollSnapType = 'none';
-    slider.scrollLeft += delta;
+			// Snap fights small wheel steps, so turn it off while scrolling
+			slider.style.scrollSnapType = 'none';
+			slider.scrollLeft += delta;
 
-    clearTimeout(wheelTimeout);
-    wheelTimeout = setTimeout(() => {
-      slider.style.scrollSnapType = '';
-    }, 150);
-  }, { passive: false });
+			clearTimeout(wheelTimeout);
+			wheelTimeout = setTimeout(() => {
+				slider.style.scrollSnapType = '';
+			}, 150);
+		}, { passive: false });
 
-  /* ---------- Misc ---------- */
-  slider.addEventListener('selectstart', (e) => e.preventDefault());
-  slider.addEventListener('dragstart', (e) => e.preventDefault());
+		/* ---------- Misc ---------- */
+		slider.addEventListener('selectstart', (e) => e.preventDefault());
+		slider.addEventListener('dragstart', (e) => e.preventDefault());
 
-  slider.addEventListener('click', (e) => {
-    if (moved) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  }, true);
-});
+		slider.addEventListener('click', (e) => {
+			if (moved) {
+				e.preventDefault();
+				e.stopPropagation();
+			}
+		}, true);
+	});
 
 	//classificação
 	/*

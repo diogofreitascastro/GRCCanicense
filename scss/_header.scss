@@ -80,7 +80,7 @@ header {
 
 					li {
 						&.active-page {
-							border-top: 10px solid $bg-color;
+							border-top: 10px solid $lightbloo;
 							margin-top: -10px;
 						}
 
@@ -95,7 +95,7 @@ header {
 					}
 
 					li:hover {
-						border-top: 10px solid $bg-color;
+						border-top: 10px solid $lightbloo;
 						margin-top: -10px;
 					}
 				}

@@ -215,6 +215,7 @@ main {
 
 	h2 {
 		@include h2;
+		text-transform: uppercase;
 	}
 
 	&.first-section {
