@@ -645,13 +645,29 @@ main .carousel-wrapper {
 main .carousel-wrapper h1 {
   position: absolute;
   z-index: 2;
-  top: 50%;
-  left: 50%;
-  -webkit-transform: translate(-50%, -50%);
-          transform: translate(-50%, -50%);
-  width: 80%;
-  font-size: 7vw;
+  width: 70%;
   color: #f1f1f1;
+  text-align: left;
+  font-size: 2rem;
+  bottom: 3.5rem;
+  left: 1rem;
+  line-height: 2rem;
+}
+@media (min-width: 768px) {
+  main .carousel-wrapper h1 {
+    font-size: 2rem;
+    bottom: 4rem;
+    left: 1rem;
+    line-height: 2rem;
+  }
+}
+@media (min-width: 992px) {
+  main .carousel-wrapper h1 {
+    font-size: 5rem;
+    bottom: 6rem;
+    left: 2rem;
+    line-height: 5rem;
+  }
 }
 main .carousel-wrapper #my-text {
   -webkit-transition: opacity 0.4s ease;
@@ -700,9 +716,8 @@ main .carousel-wrapper .carousel-btn {
   bottom: 1rem;
   z-index: 3;
   padding: 0.4rem 1rem;
-  border: 2px solid #f1f1f1;
-  background: transparent;
-  color: #f1f1f1;
+  background: #f1f1f1;
+  color: #010101;
   font-size: 0.85rem;
   font-weight: bold;
   text-decoration: none;
@@ -710,8 +725,8 @@ main .carousel-wrapper .carousel-btn {
   transition: background 0.3s ease, color 0.3s ease, opacity 0.4s ease;
 }
 main .carousel-wrapper .carousel-btn:hover {
-  background: #f1f1f1;
-  color: #1D2756;
+  background: #0f8fc6;
+  color: #f1f1f1;
 }
 main .carousel-wrapper .carousel-btn[hidden] {
   display: none;

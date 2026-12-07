@@ -7,184 +7,200 @@ main {
         h1 {
             position: absolute;
             z-index: 2;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 80%;
-            font-size: 7vw;
+            width: 50%;
             color: $bg-color;
+            text-align: left;
+
+            font-size: 2rem;
+            bottom: 3.5rem;
+            left: 1rem;
+            line-height: 2rem;
+
+            @include mediumScreen {
+                font-size: 2rem;
+                bottom: 4rem;
+                left: 1rem;
+                line-height: 2rem;
+            }
+
+            @include largeScreen {
+                font-size: 5rem;
+                bottom: 6rem;
+                left: 2rem;
+                line-height: 5rem;
+            }
         }
 
         #my-text {
             transition: opacity 0.4s ease;
-
-            &.fade-out {
-                opacity: 0;
-            }
         }
 
-        .carousel {
-            position: relative;
-            width: 100%;
-            height: 30vh;
-            overflow: hidden;
-            background: $bloo;
-
-            &::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                background: rgba($bloo, .5);
-                z-index: 1;
-                pointer-events: none;
-            }
-
-            @include largeScreen {
-                height: calc(100vh - 80px);
-            }
+        &.fade-out {
+            opacity: 0;
         }
+    }
 
-        .carousel .slide {
+    .carousel {
+        position: relative;
+        width: 100%;
+        height: 30vh;
+        overflow: hidden;
+        background: $bloo;
+
+        &::after {
+            content: "";
             position: absolute;
             inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
+            background: rgba($bloo, .5);
+            z-index: 1;
+            pointer-events: none;
         }
 
-        .carousel .slide.active {
-            opacity: 1;
+        @include largeScreen {
+            height: calc(100vh - 80px);
         }
+    }
 
-        .carousel-btn {
-            position: absolute;
-            left: 1rem;
-            bottom: 1rem;
-            z-index: 3; // above the overlay (1) and the title (2)
-            padding: 0.4rem 1rem;
-            border: 2px solid $bg-color;
-            background: transparent;
+    .carousel .slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+    }
+
+    .carousel .slide.active {
+        opacity: 1;
+    }
+
+    .carousel-btn {
+        position: absolute;
+        left: 1rem;
+        bottom: 1rem;
+        z-index: 3; // above the overlay (1) and the title (2)
+        padding: 0.4rem 1rem;
+        background: $bg-color;
+        color: $text-color;
+        font-size: 0.85rem;
+        font-weight: bold;
+        text-decoration: none;
+        transition: background 0.3s ease, color 0.3s ease, opacity 0.4s ease;
+
+        &:hover {
+            background: $lightbloo;
             color: $bg-color;
-            font-size: 0.85rem;
-            font-weight: bold;
-            text-decoration: none;
-            transition: background 0.3s ease, color 0.3s ease, opacity 0.4s ease;
+        }
+
+        &[hidden] {
+            display: none;
+        }
+
+        @include largeScreen {
+            left: 2rem;
+            bottom: 2rem;
+            padding: 0.6rem 1.5rem;
+            font-size: 1rem;
+        }
+    }
+
+    .carousel-dots {
+        position: absolute;
+        right: 1rem;
+        bottom: 1rem;
+        z-index: 3; // acima do overlay (z-index: 1) e do título (2)
+        display: flex;
+        gap: 0.6rem;
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border-radius: 50%;
+            background: $bg-color;
+            opacity: 0.5;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
 
             &:hover {
+                transform: scale(1.2);
+            }
+
+            &.active {
                 background: $bg-color;
-                color: $bloo;
-            }
-
-            &[hidden] {
-                display: none;
-            }
-
-            @include largeScreen {
-                left: 2rem;
-                bottom: 2rem;
-                padding: 0.6rem 1.5rem;
-                font-size: 1rem;
+                opacity: 1;
             }
         }
 
-        .carousel-dots {
-            position: absolute;
-            right: 1rem;
-            bottom: 1rem;
-            z-index: 3; // acima do overlay (z-index: 1) e do título (2)
-            display: flex;
-            gap: 0.6rem;
-
-            .dot {
-                width: 10px;
-                height: 10px;
-                padding: 0;
-                border-radius: 50%;
-                background: $bg-color;
-                opacity: 0.5;
-                cursor: pointer;
-                transition: background 0.3s ease, transform 0.3s ease;
-
-                &:hover {
-                    transform: scale(1.2);
-                }
-
-                &.active {
-                    background: $bg-color;
-                    opacity: 1;
-                }
-            }
-
-            @include largeScreen {
-                right: 2rem;
-                bottom: 2rem;
-            }
+        @include largeScreen {
+            right: 2rem;
+            bottom: 2rem;
         }
     }
+}
 
-    .section-wrapper {
-        h2 {
-            text-align: left;
-            font-size: 1.5em;
+.section-wrapper {
+    h2 {
+        text-align: left;
+        font-size: 1.5em;
 
-            @include mediumScreen {
-                font-size: 2em;
-            }
-        }
-
-        h3 {
-            text-align: left;
-            margin-bottom: 10px;
-        }
-
-        &.socio-wrapper h2#socios {
+        @include mediumScreen {
             font-size: 2em;
-            text-align: center;
-
-            @include mediumScreen {
-                font-size: 3em;
-            }
-        }
-
-        .beneficios-wrapper {
-            display: grid;
-            grid-gap: 20px;
-            grid-template-columns: repeat(1, 1fr);
-            align-items: flex-start;
-            text-justify: none;
-
-            @include mediumScreen {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            @include largeScreen {
-                grid-template-columns: repeat(3, 1fr);
-            }
-
-            .beneficio-single {
-                display: flex;
-                flex-flow: column;
-                justify-content: flex-start;
-                align-items: center;
-
-                background-color: #eaeaea;
-                padding: 10px;
-                border-radius: 5px;
-                height: 100%;
-
-                img {
-                    margin: 10px 0;
-                    max-height: 50px;
-                    width: auto;
-                }
-
-                p {
-                    text-align: center;
-                }
-            }
-
         }
     }
+
+    h3 {
+        text-align: left;
+        margin-bottom: 10px;
+    }
+
+    &.socio-wrapper h2#socios {
+        font-size: 2em;
+        text-align: center;
+
+        @include mediumScreen {
+            font-size: 3em;
+        }
+    }
+
+    .beneficios-wrapper {
+        display: grid;
+        grid-gap: 20px;
+        grid-template-columns: repeat(1, 1fr);
+        align-items: flex-start;
+        text-justify: none;
+
+        @include mediumScreen {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include largeScreen {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .beneficio-single {
+            display: flex;
+            flex-flow: column;
+            justify-content: flex-start;
+            align-items: center;
+
+            background-color: #eaeaea;
+            padding: 10px;
+            border-radius: 5px;
+            height: 100%;
+
+            img {
+                margin: 10px 0;
+                max-height: 50px;
+                width: auto;
+            }
+
+            p {
+                text-align: center;
+            }
+        }
+
+    }
+}
 }

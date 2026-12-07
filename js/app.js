@@ -12,6 +12,15 @@ $(document).ready(function () {
 	});
 
 	// carousel
+	const MAX_CHARS_SMALL = 60; // small screens
+	const MAX_CHARS_LARGE = 120; // large screens
+	const LARGE_SCREEN = window.matchMedia('(min-width: 1024px)'); // same value as your largeScreen mixin
+
+	const truncate = (text) => {
+		const max = LARGE_SCREEN.matches ? MAX_CHARS_LARGE : MAX_CHARS_SMALL;
+		return text.length > max ? text.slice(0, max).trimEnd() + '…' : text;
+	};
+
 	const slides = document.querySelectorAll('.carousel .slide');
 	const title = document.getElementById('my-text');
 	const dotsWrap = document.querySelector('.carousel-dots');
@@ -24,6 +33,7 @@ $(document).ready(function () {
 
 		title.style.transition = 'opacity 0.4s ease';
 
+		// one dot per slide
 		const dots = [...slides].map((_, i) => {
 			const dot = document.createElement('button');
 			dot.type = 'button';
@@ -32,7 +42,7 @@ $(document).ready(function () {
 			dot.addEventListener('click', () => {
 				if (i === current) return;
 				goTo(i);
-				startAutoplay();
+				startAutoplay(); // restarts the 5s countdown
 			});
 			dotsWrap.appendChild(dot);
 			return dot;
@@ -61,9 +71,9 @@ $(document).ready(function () {
 			slides[current].classList.add('active');
 			dots[current].classList.add('active');
 
-			clearTimeout(textTimeout);
+			clearTimeout(textTimeout); // avoids mixed texts on fast clicks
 			textTimeout = setTimeout(() => {
-				title.textContent = slides[current].dataset.text;
+				title.textContent = truncate(slides[current].dataset.text);
 				title.style.opacity = 1;
 				updateButton(); // text and link change at the same moment
 			}, 400);
@@ -74,6 +84,13 @@ $(document).ready(function () {
 			autoplay = setInterval(() => goTo((current + 1) % slides.length), 5000);
 		}
 
+		// re-cut the current title when the screen crosses the breakpoint
+		LARGE_SCREEN.addEventListener('change', () => {
+			title.textContent = truncate(slides[current].dataset.text);
+		});
+
+		// initial state
+		title.textContent = truncate(slides[0].dataset.text);
 		dots[0].classList.add('active');
 		updateButton();
 		startAutoplay();
