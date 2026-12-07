@@ -7,27 +7,27 @@ main {
         h1 {
             position: absolute;
             z-index: 2;
-            width: 50%;
+            width: 70%;
             color: $bg-color;
             text-align: left;
 
             font-size: 2rem;
             bottom: 3.5rem;
             left: 1rem;
-            line-height: 2rem;
+            line-height: 2.5rem;
 
             @include mediumScreen {
                 font-size: 2rem;
                 bottom: 4rem;
                 left: 1rem;
-                line-height: 2rem;
+                line-height: 2.5rem;
             }
 
             @include largeScreen {
                 font-size: 5rem;
                 bottom: 6rem;
                 left: 2rem;
-                line-height: 5rem;
+                line-height: 5.5rem;
             }
         }
 
@@ -202,5 +202,4 @@ main {
         }
 
     }
-}
 }

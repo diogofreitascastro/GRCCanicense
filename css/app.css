@@ -651,14 +651,14 @@ main .carousel-wrapper h1 {
   font-size: 2rem;
   bottom: 3.5rem;
   left: 1rem;
-  line-height: 2rem;
+  line-height: 2.5rem;
 }
 @media (min-width: 768px) {
   main .carousel-wrapper h1 {
     font-size: 2rem;
     bottom: 4rem;
     left: 1rem;
-    line-height: 2rem;
+    line-height: 2.5rem;
   }
 }
 @media (min-width: 992px) {
@@ -666,24 +666,24 @@ main .carousel-wrapper h1 {
     font-size: 5rem;
     bottom: 6rem;
     left: 2rem;
-    line-height: 5rem;
+    line-height: 5.5rem;
   }
 }
 main .carousel-wrapper #my-text {
   -webkit-transition: opacity 0.4s ease;
   transition: opacity 0.4s ease;
 }
-main .carousel-wrapper #my-text.fade-out {
+main .carousel-wrapper.fade-out {
   opacity: 0;
 }
-main .carousel-wrapper .carousel {
+main .carousel {
   position: relative;
   width: 100%;
   height: 30vh;
   overflow: hidden;
   background: #1D2756;
 }
-main .carousel-wrapper .carousel::after {
+main .carousel::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -692,11 +692,11 @@ main .carousel-wrapper .carousel::after {
   pointer-events: none;
 }
 @media (min-width: 992px) {
-  main .carousel-wrapper .carousel {
+  main .carousel {
     height: calc(100vh - 80px);
   }
 }
-main .carousel-wrapper .carousel .slide {
+main .carousel .slide {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -707,10 +707,10 @@ main .carousel-wrapper .carousel .slide {
   -webkit-transition: opacity 1s ease-in-out;
   transition: opacity 1s ease-in-out;
 }
-main .carousel-wrapper .carousel .slide.active {
+main .carousel .slide.active {
   opacity: 1;
 }
-main .carousel-wrapper .carousel-btn {
+main .carousel-btn {
   position: absolute;
   left: 1rem;
   bottom: 1rem;
@@ -724,22 +724,22 @@ main .carousel-wrapper .carousel-btn {
   -webkit-transition: background 0.3s ease, color 0.3s ease, opacity 0.4s ease;
   transition: background 0.3s ease, color 0.3s ease, opacity 0.4s ease;
 }
-main .carousel-wrapper .carousel-btn:hover {
+main .carousel-btn:hover {
   background: #0f8fc6;
   color: #f1f1f1;
 }
-main .carousel-wrapper .carousel-btn[hidden] {
+main .carousel-btn[hidden] {
   display: none;
 }
 @media (min-width: 992px) {
-  main .carousel-wrapper .carousel-btn {
+  main .carousel-btn {
     left: 2rem;
     bottom: 2rem;
     padding: 0.6rem 1.5rem;
     font-size: 1rem;
   }
 }
-main .carousel-wrapper .carousel-dots {
+main .carousel-dots {
   position: absolute;
   right: 1rem;
   bottom: 1rem;
@@ -749,7 +749,7 @@ main .carousel-wrapper .carousel-dots {
   display: flex;
   gap: 0.6rem;
 }
-main .carousel-wrapper .carousel-dots .dot {
+main .carousel-dots .dot {
   width: 10px;
   height: 10px;
   padding: 0;
@@ -762,43 +762,44 @@ main .carousel-wrapper .carousel-dots .dot {
   transition: background 0.3s ease, transform 0.3s ease;
   transition: background 0.3s ease, transform 0.3s ease, -webkit-transform 0.3s ease;
 }
-main .carousel-wrapper .carousel-dots .dot:hover {
+main .carousel-dots .dot:hover {
   -webkit-transform: scale(1.2);
           transform: scale(1.2);
 }
-main .carousel-wrapper .carousel-dots .dot.active {
+main .carousel-dots .dot.active {
   background: #f1f1f1;
   opacity: 1;
 }
 @media (min-width: 992px) {
-  main .carousel-wrapper .carousel-dots {
+  main .carousel-dots {
     right: 2rem;
     bottom: 2rem;
   }
 }
-main .section-wrapper h2 {
+
+.section-wrapper h2 {
   text-align: left;
   font-size: 1.5em;
 }
 @media (min-width: 768px) {
-  main .section-wrapper h2 {
+  .section-wrapper h2 {
     font-size: 2em;
   }
 }
-main .section-wrapper h3 {
+.section-wrapper h3 {
   text-align: left;
   margin-bottom: 10px;
 }
-main .section-wrapper.socio-wrapper h2#socios {
+.section-wrapper.socio-wrapper h2#socios {
   font-size: 2em;
   text-align: center;
 }
 @media (min-width: 768px) {
-  main .section-wrapper.socio-wrapper h2#socios {
+  .section-wrapper.socio-wrapper h2#socios {
     font-size: 3em;
   }
 }
-main .section-wrapper .beneficios-wrapper {
+.section-wrapper .beneficios-wrapper {
   display: -ms-grid;
   display: grid;
   grid-gap: 20px;
@@ -810,18 +811,18 @@ main .section-wrapper .beneficios-wrapper {
   text-justify: none;
 }
 @media (min-width: 768px) {
-  main .section-wrapper .beneficios-wrapper {
+  .section-wrapper .beneficios-wrapper {
     -ms-grid-columns: 1fr 20px 1fr;
     grid-template-columns: repeat(2, 1fr);
   }
 }
 @media (min-width: 992px) {
-  main .section-wrapper .beneficios-wrapper {
+  .section-wrapper .beneficios-wrapper {
     -ms-grid-columns: 1fr 20px 1fr 20px 1fr;
     grid-template-columns: repeat(3, 1fr);
   }
 }
-main .section-wrapper .beneficios-wrapper .beneficio-single {
+.section-wrapper .beneficios-wrapper .beneficio-single {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -840,12 +841,12 @@ main .section-wrapper .beneficios-wrapper .beneficio-single {
   border-radius: 5px;
   height: 100%;
 }
-main .section-wrapper .beneficios-wrapper .beneficio-single img {
+.section-wrapper .beneficios-wrapper .beneficio-single img {
   margin: 10px 0;
   max-height: 50px;
   width: auto;
 }
-main .section-wrapper .beneficios-wrapper .beneficio-single p {
+.section-wrapper .beneficios-wrapper .beneficio-single p {
   text-align: center;
 }
 

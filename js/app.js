@@ -12,12 +12,21 @@ $(document).ready(function () {
 	});
 
 	// carousel
-	const MAX_CHARS_SMALL = 60; // small screens
-	const MAX_CHARS_LARGE = 120; // large screens
-	const LARGE_SCREEN = window.matchMedia('(min-width: 1024px)'); // same value as your largeScreen mixin
+	const MAX_CHARS_SMALL = 40;  // small screens
+	const MAX_CHARS_MEDIUM = 60; // medium screens
+	const MAX_CHARS_LARGE = 80;  // large screens
+
+	// same values as your mediumScreen / largeScreen mixins
+	const MEDIUM_SCREEN = window.matchMedia('(min-width: 768px)');
+	const LARGE_SCREEN = window.matchMedia('(min-width: 1024px)');
 
 	const truncate = (text) => {
-		const max = LARGE_SCREEN.matches ? MAX_CHARS_LARGE : MAX_CHARS_SMALL;
+		const max = LARGE_SCREEN.matches
+			? MAX_CHARS_LARGE
+			: MEDIUM_SCREEN.matches
+				? MAX_CHARS_MEDIUM
+				: MAX_CHARS_SMALL;
+
 		return text.length > max ? text.slice(0, max).trimEnd() + '…' : text;
 	};
 
@@ -84,10 +93,12 @@ $(document).ready(function () {
 			autoplay = setInterval(() => goTo((current + 1) % slides.length), 5000);
 		}
 
-		// re-cut the current title when the screen crosses the breakpoint
-		LARGE_SCREEN.addEventListener('change', () => {
+		// re-cut the current title when the screen crosses either breakpoint
+		const recut = () => {
 			title.textContent = truncate(slides[current].dataset.text);
-		});
+		};
+		MEDIUM_SCREEN.addEventListener('change', recut);
+		LARGE_SCREEN.addEventListener('change', recut);
 
 		// initial state
 		title.textContent = truncate(slides[0].dataset.text);
