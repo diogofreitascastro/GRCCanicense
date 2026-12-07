@@ -1,5 +1,13 @@
 @use 'variables' as *;
 
+.section-wrapper.next-games {
+    padding-top: 30px;
+
+    @include mediumScreen {
+        padding-top: 50px;
+    }
+}
+
 .wrapper-next-games,
 .wrapper-last-results {
     display: grid;

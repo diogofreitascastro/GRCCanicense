@@ -209,7 +209,7 @@ main {
 		padding: 20px 80px;
 	}
 
-	&:not(.first-section)>h1 {
+	&:not(:first-child)>h1 {
 		@include title-with-bar;
 	}
 
@@ -218,12 +218,11 @@ main {
 		text-transform: uppercase;
 	}
 
-	&.first-section {
-		padding-top: 10px;
-		/* mobile */
+	&:first-child {
+		padding-top: 30px;
 
 		@include mediumScreen {
-			padding-top: 30px;
+			padding-top: 50px;
 		}
 
 		>h1 {
