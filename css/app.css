@@ -1239,7 +1239,7 @@ table.classificacao tbody tr:nth-child(even) {
 .contact .contacts-wrapper .location,
 .contact .contacts-wrapper .phone {
   padding-left: 20px;
-  border-left: 2px solid #1D2756;
+  border-left: 5px solid #0f8fc6;
 }
 .contact .contacts-wrapper .email-now h3,
 .contact .contacts-wrapper .location h3,

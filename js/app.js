@@ -150,7 +150,7 @@ $(document).ready(function () {
 	// JOGOS SEGUINTES + ÚLTIMOS RESULTADOS
 	// Needs PapaParse loaded before this file
 
-	const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQA3W7Vi8lHHH5PReOu1PS7Je4woCBdBrrtFPM3u874amH9pbHcveTLx9TpYohU0Bk0m1rnDTgedsNk/pub?output=csv';
+	const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQA3W7Vi8lHHH5PReOu1PS7Je4woCBdBrrtFPM3u874amH9pbHcveTLx9TpYohU0Bk0m1rnDTgedsNk/pub?gid=188427682&single=true&output=csv';
 
 	function el(tag, className, text) {
 		const node = document.createElement(tag);
