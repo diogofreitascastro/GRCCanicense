@@ -79,7 +79,7 @@ main {
         position: absolute;
         left: 1rem;
         bottom: 1rem;
-        z-index: 3; // above the overlay (1) and the title (2)
+        z-index: 2; // above the overlay (1) and the title (2)
         padding: 0.4rem 1rem;
         background: $bg-color;
         color: $text-color;
@@ -109,7 +109,7 @@ main {
         position: absolute;
         right: 1rem;
         bottom: 1rem;
-        z-index: 3; // acima do overlay (z-index: 1) e do título (2)
+        z-index: 2; // acima do overlay (z-index: 1) e do título (2)
         display: flex;
         gap: 0.6rem;
 

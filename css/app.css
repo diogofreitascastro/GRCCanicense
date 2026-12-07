@@ -714,7 +714,7 @@ main .carousel-btn {
   position: absolute;
   left: 1rem;
   bottom: 1rem;
-  z-index: 3;
+  z-index: 2;
   padding: 0.4rem 1rem;
   background: #f1f1f1;
   color: #010101;
@@ -743,7 +743,7 @@ main .carousel-dots {
   position: absolute;
   right: 1rem;
   bottom: 1rem;
-  z-index: 3;
+  z-index: 2;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
