@@ -1,8 +1,7 @@
 @use "variables" as *;
 
 .section-wrapper.about {
-    max-width: 850px;
-    margin: auto;
+    @include small-wrapper;
 
     h2 {
         text-align: center !important;
@@ -28,8 +27,6 @@
             }
 
             p {
-                grid-area: text;
-
                 &.quote {
                     font-style: italic;
                     opacity: 0.5;

@@ -1,8 +1,7 @@
 @use "variables" as *;
 
 .section-wrapper.contact {
-    max-width: 850px;
-    margin: auto;
+    @include small-wrapper;
 
     .contacts-wrapper {
         display: grid;

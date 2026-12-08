@@ -9,22 +9,85 @@ footer {
         color: $bg-color;
     }
 
-    .sponsors-wrapper {
-        ul {
+    .sponsors-grid {
+        display: grid;
+        grid-gap: 20px;
+        grid-template-columns: repeat(1, 1fr);
+        grid-template-areas: "fixed"
+            "sponsors";
+
+        @include largeScreen {
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-areas: "fixed sponsors sponsors sponsors";
+        }
+
+        .fixed-sponsors {
             display: flex;
             grid-gap: 20px;
             flex-flow: wrap;
             justify-content: center;
+            grid-area: fixed;
+            align-content: flex-start;
+
+            img {
+                height: 40px;
+            }
+        }
+    }
+
+    .sponsors-wrapper {
+        grid-area: sponsors;
+        overflow: hidden;
+
+        ul {
+            display: flex;
+            flex-wrap: nowrap;
+            width: max-content; // the row is as wide as all the logos together
+            margin: 0;
+            padding: 0;
+            list-style: none;
 
             li {
+                flex: 0 0 auto;
                 display: flex;
-                justify-content: center;
                 align-items: center;
+                padding: 0 15px; // spacing via padding (not gap) so the loop is seamless
             }
         }
 
         img {
+            display: block;
             height: 40px;
+            width: auto;
+        }
+
+        // scrolling is only enabled by JS when the logos don't fit
+        &.is-scrolling ul {
+            animation: sponsors-scroll var(--duration, 30s) linear infinite;
+        }
+
+        &.is-scrolling:hover ul {
+            animation-play-state: paused;
+        }
+
+        // few logos: no scrolling, just centered
+        &.is-static ul {
+            width: auto;
+            justify-content: center;
+        }
+    }
+
+    @keyframes sponsors-scroll {
+        to {
+            transform: translateX(-50%);
+        }
+
+        // the list is duplicated, so half = one full loop
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .sponsors-wrapper.is-scrolling ul {
+            animation: none;
         }
     }
 }
