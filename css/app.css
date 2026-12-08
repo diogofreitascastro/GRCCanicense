@@ -377,7 +377,7 @@ header .main-menu .main-menu-left .main-menu-left-1 a {
   grid-gap: 10px;
 }
 header .main-menu .main-menu-left .main-menu-left-1 a img {
-  padding: 10px;
+  padding: 10px 10px 10px 0;
 }
 header .main-menu .main-menu-left .main-menu-left-2 {
   display: -webkit-box;
