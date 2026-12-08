@@ -1,6 +1,6 @@
 const list = document.querySelector('#sponsors');
 const wrapper = list.parentElement;
-const api = 'https://api.github.com/repos/diogofreitascastro/GRCCanicense/contents/images/sponsors';
+const api = 'https://api.github.com/repos/diogofreitascastro/GRCCanicense/contents/images/sponsors/scroll';
 
 const SPEED = 40; // pixels per second, raise it to scroll faster
 
