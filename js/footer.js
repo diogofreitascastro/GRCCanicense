@@ -41,7 +41,7 @@ async function loadSponsors() {
         .map(n => {
             const li = document.createElement('li');
             const img = document.createElement('img');
-            img.src = `images/sponsors/${encodeURIComponent(n)}`;
+            img.src = `images/sponsors/scroll/${encodeURIComponent(n)}`;
             img.alt = n.replace(/\.[^.]+$/, '');
             li.append(img);
             list.append(li);
