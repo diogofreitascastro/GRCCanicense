@@ -179,8 +179,7 @@ body {
 
 a,
 a:link,
-a:visited
-a:hover,
+a:visited a:hover,
 a:focus {
 	color: $text-color;
 }
@@ -195,22 +194,15 @@ main {
 	min-height: calc(100vh - 90px - 60px);
 }
 
-.section-wrapper {
+.section-container {
 	padding: 15px 15px;
-	max-width: 500px;
-	margin: auto;
 
 	@include mediumScreen {
-		max-width: 1500px;
 		padding: 20px 50px;
 	}
 
 	@include largeScreen {
 		padding: 20px 80px;
-	}
-
-	&:not(:first-child)>h1 {
-		@include title-with-bar;
 	}
 
 	h2 {
@@ -223,10 +215,6 @@ main {
 
 		@include mediumScreen {
 			padding-top: 50px;
-		}
-
-		>h1 {
-			@include first-title;
 		}
 	}
 
@@ -241,9 +229,18 @@ main {
 			padding-bottom: 80px;
 		}
 	}
-}
 
-.grid {
-	display: grid;
-	@include grid-gap;
+	.section-wrapper {
+		max-width: 500px;
+		margin: auto;
+
+		@include mediumScreen {
+			max-width: 1400px;
+		}
+	}
+
+	.grid {
+		display: grid;
+		@include grid-gap;
+	}
 }

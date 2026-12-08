@@ -108,59 +108,69 @@
     </header>
     <main>
         <!-- contact Info Section Start -->
-        <section class="section-wrapper contact">
-            <h2>Contactos</h2>
-            <div class="contacts-wrapper">
-                <div class="email-now">
-                    <h3>Envie-nos um email</h3>
-                    <a href="mailto:grccanicense@gmail.com">grccanicense@gmail.com</a>
+        <div class="section-container">
+            <section class="section-wrapper contact">
+                <h2>Contactos</h2>
+                <div class="contacts-wrapper">
+                    <div class="email-now">
+                        <h3>Envie-nos um email</h3>
+                        <a href="mailto:grccanicense@gmail.com">grccanicense@gmail.com</a>
+                    </div>
+                    <div class="location">
+                        <h3>Localização</h3>
+                        <span>Rua Padre Agostinho Freitas, nº 7 <br>9125-020 Caniço</span>
+                    </div>
+                    <div class="phone">
+                        <h3>Ligue-nos</h3>
+                        <a href="tel:291611594">291 611 594</a>
+                    </div>
                 </div>
-                <div class="location">
-                    <h3>Localização</h3>
-                    <span>Rua Padre Agostinho Freitas, nº 7 <br>9125-020 Caniço</span>
+            </section>
+        </div>
+
+        <div class="section-container">
+            <section class="section-wrapper contact">
+                <div class="map-wrapper">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5243.990024057787!2d-16.838580423100872!3d32.66070168991918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xc6061df520e7be7%3A0xec6a805f7cf06bac!2sEst%C3%A1dio%20do%20G.R.%20Cruzado%20Canicense!5e1!3m2!1spt-PT!2spt!4v1796302645209!5m2!1spt-PT!2spt"
+                        allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 </div>
-                <div class="phone">
-                    <h3>Ligue-nos</h3>
-                    <a href="tel:291611594">291 611 594</a>
+            </section>
+        </div>
+
+        <div class="section-container">
+            <section class="section-wrapper contact">
+                <div class="form-megawrapper">
+                    <h2>Envia-nos uma mensagem!</h2>
                 </div>
-            </div>
-        </section>
-        <section class="section-wrapper contact">
-            <div class="map-wrapper">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5243.990024057787!2d-16.838580423100872!3d32.66070168991918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xc6061df520e7be7%3A0xec6a805f7cf06bac!2sEst%C3%A1dio%20do%20G.R.%20Cruzado%20Canicense!5e1!3m2!1spt-PT!2spt!4v1796302645209!5m2!1spt-PT!2spt"
-                    allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </div>
-        </section>
-        <section class="section-wrapper contact">
-            <div class="form-megawrapper">
-                <h2>Envia-nos uma mensagem!</h2>
-            </div>
-            <form action="contact.php" method="post" id="contact-form" class="form-wrapper">
-                <div class="your-name-wrapper">
-                    <h3>Nome</h3>
-                    <input type="text" name="name" id="name" placeholder="Nome" required>
-                </div>
-                <div class="email-wrapper">
-                    <h3>E-mail</h3>
-                    <input type="email" name="email" id="email" placeholder="E-mail" required>
-                </div>
-                <div class="message-wrapper">
-                    <h3>Mensagem</h3>
-                    <textarea name="message" id="message" placeholder="Escreva a sua mensagem" required></textarea>
-                </div>
-                <div class="button-wrapper">
-                    <button type="submit" class="button-inner">ENVIAR MENSAGEM</button>
-                </div>
-            </form>
-        </section>
+                <form action="contact.php" method="post" id="contact-form" class="form-wrapper">
+                    <div class="your-name-wrapper">
+                        <h3>Nome</h3>
+                        <input type="text" name="name" id="name" placeholder="Nome" required>
+                    </div>
+                    <div class="email-wrapper">
+                        <h3>E-mail</h3>
+                        <input type="email" name="email" id="email" placeholder="E-mail" required>
+                    </div>
+                    <div class="message-wrapper">
+                        <h3>Mensagem</h3>
+                        <textarea name="message" id="message" placeholder="Escreva a sua mensagem" required></textarea>
+                    </div>
+                    <div class="button-wrapper">
+                        <button type="submit" class="button-inner">ENVIAR MENSAGEM</button>
+                    </div>
+                </form>
+            </section>
+        </div>
     </main>
     <footer>
-        <div class="section-wrapper">
-            <h3>Parceiros:</h3>
-            <div class="sponsors-wrapper">
-                <ul id="sponsors"></ul>
-            </div>
+        <div class="section-container">
+            <section class="section-wrapper">
+                <h3>Parceiros:</h3>
+                <div class="sponsors-wrapper">
+                    <ul id="sponsors"></ul>
+                </div>
+            </section>
         </div>
     </footer>
     <!-- SCRIPTS -->

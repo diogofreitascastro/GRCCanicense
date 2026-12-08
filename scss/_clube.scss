@@ -1,7 +1,7 @@
 @use "variables" as *;
 
-.about {
-    max-width: 1000px;
+.section-wrapper.about {
+    max-width: 850px;
     margin: auto;
 
     h2 {
@@ -18,28 +18,29 @@
             max-width: 100px;
         }
 
-        h3 {
-            align-self: flex-start;
-        }
+        .percurso,
+        .atualidade,
+        .presidente {
+            width: 100%;
 
-        ul {
-            list-style-type: disc;
-            padding-left: 20px;
-        }
-
-        p {
-            grid-area: text;
-
-            &.quote {
-                font-style: italic;
-                opacity: 0.5;
+            h3 {
+                align-self: flex-start;
             }
 
-            &.assinatura {
-                font-style: italic;
-                opacity: 0.5;
-                text-align: right;
-                align-self: flex-end
+            p {
+                grid-area: text;
+
+                &.quote {
+                    font-style: italic;
+                    opacity: 0.5;
+                }
+
+                &.assinatura {
+                    font-style: italic;
+                    opacity: 0.5;
+                    text-align: right;
+                    align-self: flex-end
+                }
             }
         }
     }
