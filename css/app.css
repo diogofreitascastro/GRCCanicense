@@ -458,14 +458,14 @@ main {
   }
 }
 .section-container:last-child {
-  padding-bottom: 217px;
+  padding-bottom: 150px;
   /*@include mediumScreen {
   	padding-bottom: 50px;
   }*/
 }
 @media (min-width: 992px) {
   .section-container:last-child {
-    padding-bottom: 207px;
+    padding-bottom: 140px;
   }
 }
 .section-container .section-wrapper {
