@@ -2,6 +2,13 @@
 
 footer {
     background-color: $bloo;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+
+    .section-container.footer {
+        padding: 10px 80px 40px;
+    }
 
     h3 {
         text-align: left;
