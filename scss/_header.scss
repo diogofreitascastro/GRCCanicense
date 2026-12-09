@@ -116,6 +116,8 @@ header {
 								transform: translateY(8px);
 								transition: .2s ease;
 
+								margin-left: 0;
+
 								li,
 								li:hover {
 									height: auto;
@@ -241,6 +243,7 @@ header {
 					&.open {
 						.submenu {
 							display: block;
+							margin-left: 0;
 						}
 
 						>a::after {

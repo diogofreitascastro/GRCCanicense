@@ -631,6 +631,7 @@ header .main-menu .main-menu-left .main-menu-left-2 ul li.has-submenu .submenu {
           transform: translateY(8px);
   -webkit-transition: 0.2s ease;
   transition: 0.2s ease;
+  margin-left: 0;
 }
 header .main-menu .main-menu-left .main-menu-left-2 ul li.has-submenu .submenu li,
 header .main-menu .main-menu-left .main-menu-left-2 ul li.has-submenu .submenu li:hover {
@@ -740,6 +741,7 @@ header .drop-down-menu ul li.has-submenu .submenu li a {
 }
 header .drop-down-menu ul li.has-submenu.open .submenu {
   display: block;
+  margin-left: 0;
 }
 header .drop-down-menu ul li.has-submenu.open > a::after {
   -webkit-transform: rotate(-135deg);
