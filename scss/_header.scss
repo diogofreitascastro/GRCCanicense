@@ -25,7 +25,7 @@ header {
 		}
 
 		&.scrolled {
-			filter: drop-shadow(0 0 5px darken( $bloo, 2.5%));
+			filter: drop-shadow(0 0 5px darken($bloo, 2.5%));
 			height: 60px;
 			opacity: 0.9;
 
@@ -87,10 +87,58 @@ header {
 						a {
 							color: $bg-color;
 						}
+
 						a:hover,
 						a:focus {
 							color: $bg-color;
 							font-weight: bold;
+						}
+
+						/* ---------- DESKTOP SUBMENU (hover) ---------- */
+						&.has-submenu {
+							position: relative;
+
+							.submenu {
+								position: absolute;
+								top: 100%;
+								left: 0;
+								min-width: 220px;
+								height: auto;
+								flex-direction: column;
+								align-items: stretch;
+								grid-gap: 0;
+								background-color: $bloo;
+								filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .15));
+
+								opacity: 0;
+								visibility: hidden;
+								transform: translateY(8px);
+								transition: .2s ease;
+
+								li,
+								li:hover {
+									height: auto;
+									border-top: 0;
+									margin-top: 0;
+								}
+
+								li a {
+									width: 100%;
+									padding: 12px 20px;
+									white-space: nowrap;
+								}
+
+								li:hover {
+									background-color: darken($bloo, 5%);
+								}
+							}
+
+							&:hover>.submenu,
+							&:focus-within>.submenu {
+								opacity: 1;
+								visibility: visible;
+								transform: none;
+							}
 						}
 					}
 
@@ -106,22 +154,24 @@ header {
 	.drop-down-menu {
 		display: none;
 		width: 100%;
-		height: 100vh;
+		height: calc(100vh - 80px);
+		overflow-y: auto;
 
 		position: fixed;
 		top: 80px;
 		right: 0;
 		z-index: 3;
 
-		background-color: rgba( $bg-color, .70 );
+		background-color: rgba($bg-color, .70);
 		transition: .2s ease;
 
 		&.scrolled {
 			top: 60px;
+			height: calc(100vh - 60px);
 		}
 
 		ul {
-			background-color: darken( $bg-color, 5%);
+			background-color: darken($bg-color, 5%);
 
 			li {
 				font-weight: 700;
@@ -134,6 +184,7 @@ header {
 					padding: 13px 30px;
 					height: 50px;
 					width: 100%;
+
 					&:hover {
 						color: $text-color;
 					}
@@ -143,7 +194,59 @@ header {
 				&:focus {
 					background: $bg-color;
 				}
-			}	
+
+				/* ---------- MOBILE SUBMENU (click on the whole li) ---------- */
+				&.has-submenu {
+					flex-wrap: wrap;
+
+					// the Futebol row: full width, so the whole row is tappable
+					>a {
+						position: relative;
+						padding-right: 60px;
+
+						// arrow indicator (decoration only)
+						&::after {
+							content: '';
+							position: absolute;
+							top: 50%;
+							right: 30px;
+							width: 8px;
+							height: 8px;
+							margin-top: -6px;
+							border-right: 2px solid $text-color;
+							border-bottom: 2px solid $text-color;
+							transform: rotate(45deg);
+							transition: .2s ease;
+						}
+					}
+
+					.submenu {
+						display: none;
+						flex-basis: 100%;
+						width: 100%;
+						background-color: darken($bg-color, 10%);
+
+						li:last-child {
+							border-bottom: 0;
+						}
+
+						li a {
+							padding-left: 50px;
+						}
+					}
+
+					&.open {
+						.submenu {
+							display: block;
+						}
+
+						>a::after {
+							transform: rotate(-135deg);
+							margin-top: -2px;
+						}
+					}
+				}
+			}
 		}
 
 		&.open {

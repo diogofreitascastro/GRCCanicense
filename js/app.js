@@ -5,10 +5,27 @@ $(document).ready(function () {
 	$('.hamburger').click(function () {
 		$(this).toggleClass('open');
 		$('.drop-down-menu').toggleClass('open');
+
+		// reset mobile submenu whenever the menu is toggled
+		$('.drop-down-menu .has-submenu').removeClass('open')
+			.children('a').attr('aria-expanded', 'false');
 	});
 	$('.drop-down-menu').click(function () {
 		$(this).removeClass('open');
 		$('.hamburger').removeClass('open');
+		$('.drop-down-menu .has-submenu').removeClass('open')
+			.children('a').attr('aria-expanded', 'false');
+	});
+
+	// mobile submenu: tapping the whole "Futebol" row opens/closes it
+	$('.drop-down-menu .has-submenu > a').click(function (e) {
+		e.preventDefault();  // don't navigate to futebol.html
+		e.stopPropagation(); // don't close the whole mobile menu
+		const li = $(this).parent();
+		const willOpen = !li.hasClass('open');
+
+		li.toggleClass('open', willOpen);
+		$(this).attr('aria-expanded', willOpen);
 	});
 
 	// carousel
