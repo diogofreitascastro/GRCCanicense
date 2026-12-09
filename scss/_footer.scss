@@ -9,6 +9,10 @@ footer {
 
     .section-container.footer {
         padding: 10px 10px 10px;
+
+        section.section-wrapper.footer2 {
+            max-width: 100%;
+        }
     }
 
     h3 {
@@ -41,61 +45,65 @@ footer {
                 height: 40px;
             }
         }
-    }
 
-    .sponsors-wrapper {
-        grid-area: sponsors;
-        overflow: hidden;
+        .sponsors-wrapper {
+            grid-area: sponsors;
+            overflow: hidden;
 
-        ul {
-            display: flex;
-            flex-wrap: nowrap;
-            width: max-content; // the row is as wide as all the logos together
-            margin: 0;
-            padding: 0;
-            list-style: none;
-
-            li {
-                flex: 0 0 auto;
+            ul {
                 display: flex;
-                align-items: center;
-                padding: 0 15px; // spacing via padding (not gap) so the loop is seamless
+                flex-wrap: nowrap;
+                width: max-content; // the row is as wide as all the logos together
+                margin: 0;
+                padding: 0;
+                list-style: none;
+
+                li {
+                    flex: 0 0 auto;
+                    display: flex;
+                    align-items: center;
+                    padding: 0 15px; // spacing via padding (not gap) so the loop is seamless
+                }
+            }
+
+            img {
+                display: block;
+                height: 40px;
+                width: auto;
+            }
+
+            // scrolling is only enabled by JS when the logos don't fit
+            &.is-scrolling ul {
+                animation: sponsors-scroll var(--duration, 30s) linear infinite;
+            }
+
+            &.is-scrolling:hover ul {
+                animation-play-state: paused;
+            }
+
+            // few logos: no scrolling, just centered
+            &.is-static ul {
+                width: auto;
+                justify-content: center;
             }
         }
 
-        img {
-            display: block;
-            height: 40px;
-            width: auto;
+        @keyframes sponsors-scroll {
+            to {
+                transform: translateX(-50%);
+            }
+
+            // the list is duplicated, so half = one full loop
         }
 
-        // scrolling is only enabled by JS when the logos don't fit
-        &.is-scrolling ul {
-            animation: sponsors-scroll var(--duration, 30s) linear infinite;
-        }
+        @media (prefers-reduced-motion: reduce) {
+            .sponsors-wrapper.is-scrolling {
+                overflow-x: auto;
 
-        &.is-scrolling:hover ul {
-            animation-play-state: paused;
-        }
-
-        // few logos: no scrolling, just centered
-        &.is-static ul {
-            width: auto;
-            justify-content: center;
-        }
-    }
-
-    @keyframes sponsors-scroll {
-        to {
-            transform: translateX(-50%);
-        }
-
-        // the list is duplicated, so half = one full loop
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .sponsors-wrapper.is-scrolling ul {
-            animation: none;
+                ul {
+                    animation: none;
+                }
+            }
         }
     }
 }

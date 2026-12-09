@@ -1855,6 +1855,9 @@ footer {
 footer .section-container.footer {
   padding: 10px 10px 10px;
 }
+footer .section-container.footer section.section-wrapper.footer2 {
+  max-width: 100%;
+}
 footer h3 {
   text-align: left;
   margin-bottom: 20px;
@@ -1895,7 +1898,7 @@ footer .sponsors-grid .fixed-sponsors {
 footer .sponsors-grid .fixed-sponsors img {
   height: 40px;
 }
-footer .sponsors-wrapper {
+footer .sponsors-grid .sponsors-wrapper {
   -ms-grid-row: 3;
   -ms-grid-column: 1;
   grid-area: sponsors;
@@ -1906,13 +1909,13 @@ footer .sponsors-wrapper {
     -ms-grid-row: 1;
     -ms-grid-column: 1;
   }
-  footer .sponsors-wrapper {
+  footer .sponsors-grid .sponsors-wrapper {
     -ms-grid-row: 1;
     -ms-grid-column: 3;
     -ms-grid-column-span: 5;
   }
 }
-footer .sponsors-wrapper ul {
+footer .sponsors-grid .sponsors-wrapper ul {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -1925,7 +1928,7 @@ footer .sponsors-wrapper ul {
   padding: 0;
   list-style: none;
 }
-footer .sponsors-wrapper ul li {
+footer .sponsors-grid .sponsors-wrapper ul li {
   -webkit-box-flex: 0;
       -ms-flex: 0 0 auto;
           flex: 0 0 auto;
@@ -1937,20 +1940,20 @@ footer .sponsors-wrapper ul li {
           align-items: center;
   padding: 0 15px;
 }
-footer .sponsors-wrapper img {
+footer .sponsors-grid .sponsors-wrapper img {
   display: block;
   height: 40px;
   width: auto;
 }
-footer .sponsors-wrapper.is-scrolling ul {
+footer .sponsors-grid .sponsors-wrapper.is-scrolling ul {
   -webkit-animation: sponsors-scroll var(--duration, 30s) linear infinite;
           animation: sponsors-scroll var(--duration, 30s) linear infinite;
 }
-footer .sponsors-wrapper.is-scrolling:hover ul {
+footer .sponsors-grid .sponsors-wrapper.is-scrolling:hover ul {
   -webkit-animation-play-state: paused;
           animation-play-state: paused;
 }
-footer .sponsors-wrapper.is-static ul {
+footer .sponsors-grid .sponsors-wrapper.is-static ul {
   width: auto;
   -webkit-box-pack: center;
       -ms-flex-pack: center;
@@ -1969,7 +1972,10 @@ footer .sponsors-wrapper.is-static ul {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  footer .sponsors-wrapper.is-scrolling ul {
+  footer .sponsors-grid .sponsors-wrapper.is-scrolling {
+    overflow-x: auto;
+  }
+  footer .sponsors-grid .sponsors-wrapper.is-scrolling ul {
     -webkit-animation: none;
             animation: none;
   }
