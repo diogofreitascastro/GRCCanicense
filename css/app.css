@@ -1876,9 +1876,12 @@ footer .sponsors-grid {
 }
 @media (min-width: 992px) {
   footer .sponsors-grid {
-    -ms-grid-columns: 1fr 20px 1fr 20px 1fr 20px 1fr;
-    grid-template-columns: repeat(4, 1fr);
-        grid-template-areas: "fixed sponsors sponsors sponsors";
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
   }
 }
 footer .sponsors-grid .fixed-sponsors {
@@ -1896,6 +1899,9 @@ footer .sponsors-grid .fixed-sponsors {
   grid-area: fixed;
   -ms-flex-line-pack: start;
       align-content: flex-start;
+  -webkit-box-flex: 0;
+      -ms-flex: none;
+          flex: none;
 }
 footer .sponsors-grid .fixed-sponsors img {
   height: 40px;
@@ -1905,17 +1911,6 @@ footer .sponsors-grid .sponsors-wrapper {
   -ms-grid-column: 1;
   grid-area: sponsors;
   overflow: hidden;
-}
-@media (min-width: 992px){
-  footer .sponsors-grid .fixed-sponsors {
-    -ms-grid-row: 1;
-    -ms-grid-column: 1;
-  }
-  footer .sponsors-grid .sponsors-wrapper {
-    -ms-grid-row: 1;
-    -ms-grid-column: 3;
-    -ms-grid-column-span: 5;
-  }
 }
 footer .sponsors-grid .sponsors-wrapper ul {
   display: -webkit-box;
