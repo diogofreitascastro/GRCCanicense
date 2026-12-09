@@ -17,6 +17,206 @@
 */
 /*  Non mobile first for specific scenarios where elements shouldn't be displayed on mobile */
 /*  Mobile Visibility classes */
+/* customizable snowflake styling */
+.snowflake {
+  color: #fff;
+  font-size: 1em;
+  font-family: Arial, sans-serif;
+  text-shadow: 0 0 5px #000;
+}
+
+.snowflake,
+.snowflake .inner {
+  -webkit-animation-iteration-count: infinite;
+          animation-iteration-count: infinite;
+  -webkit-animation-play-state: running;
+          animation-play-state: running;
+}
+
+@-webkit-keyframes snowflakes-fall {
+  0% {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+  }
+  100% {
+    -webkit-transform: translateY(110vh);
+            transform: translateY(110vh);
+  }
+}
+
+@keyframes snowflakes-fall {
+  0% {
+    -webkit-transform: translateY(0);
+            transform: translateY(0);
+  }
+  100% {
+    -webkit-transform: translateY(110vh);
+            transform: translateY(110vh);
+  }
+}
+@-webkit-keyframes snowflakes-shake {
+  0%, 100% {
+    -webkit-transform: translateX(0);
+            transform: translateX(0);
+  }
+  50% {
+    -webkit-transform: translateX(80px);
+            transform: translateX(80px);
+  }
+}
+@keyframes snowflakes-shake {
+  0%, 100% {
+    -webkit-transform: translateX(0);
+            transform: translateX(0);
+  }
+  50% {
+    -webkit-transform: translateX(80px);
+            transform: translateX(80px);
+  }
+}
+.snowflake {
+  position: fixed;
+  top: -10%;
+  z-index: 9999;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+   -ms-user-select: none;
+       user-select: none;
+  cursor: default;
+  pointer-events: none;
+  -webkit-animation-name: snowflakes-shake;
+          animation-name: snowflakes-shake;
+  -webkit-animation-duration: 3s;
+          animation-duration: 3s;
+  -webkit-animation-timing-function: ease-in-out;
+          animation-timing-function: ease-in-out;
+}
+
+.snowflake .inner {
+  -webkit-animation-duration: 10s;
+          animation-duration: 10s;
+  -webkit-animation-name: snowflakes-fall;
+          animation-name: snowflakes-fall;
+  -webkit-animation-timing-function: linear;
+          animation-timing-function: linear;
+}
+
+.snowflake:nth-of-type(0) {
+  left: 1%;
+  -webkit-animation-delay: 0s;
+          animation-delay: 0s;
+}
+
+.snowflake:nth-of-type(0) .inner {
+  -webkit-animation-delay: 0s;
+          animation-delay: 0s;
+}
+
+.snowflake:first-of-type {
+  left: 10%;
+  -webkit-animation-delay: 1s;
+          animation-delay: 1s;
+}
+
+.snowflake:first-of-type .inner,
+.snowflake:nth-of-type(8) .inner {
+  -webkit-animation-delay: 1s;
+          animation-delay: 1s;
+}
+
+.snowflake:nth-of-type(2) {
+  left: 20%;
+  -webkit-animation-delay: 0.5s;
+          animation-delay: 0.5s;
+}
+
+.snowflake:nth-of-type(2) .inner,
+.snowflake:nth-of-type(6) .inner {
+  -webkit-animation-delay: 6s;
+          animation-delay: 6s;
+}
+
+.snowflake:nth-of-type(3) {
+  left: 30%;
+  -webkit-animation-delay: 2s;
+          animation-delay: 2s;
+}
+
+.snowflake:nth-of-type(11) .inner,
+.snowflake:nth-of-type(3) .inner {
+  -webkit-animation-delay: 4s;
+          animation-delay: 4s;
+}
+
+.snowflake:nth-of-type(4) {
+  left: 40%;
+  -webkit-animation-delay: 2s;
+          animation-delay: 2s;
+}
+
+.snowflake:nth-of-type(10) .inner,
+.snowflake:nth-of-type(4) .inner {
+  -webkit-animation-delay: 2s;
+          animation-delay: 2s;
+}
+
+.snowflake:nth-of-type(5) {
+  left: 50%;
+  -webkit-animation-delay: 3s;
+          animation-delay: 3s;
+}
+
+.snowflake:nth-of-type(5) .inner {
+  -webkit-animation-delay: 8s;
+          animation-delay: 8s;
+}
+
+.snowflake:nth-of-type(6) {
+  left: 60%;
+  -webkit-animation-delay: 2s;
+          animation-delay: 2s;
+}
+
+.snowflake:nth-of-type(7) {
+  left: 70%;
+  -webkit-animation-delay: 1s;
+          animation-delay: 1s;
+}
+
+.snowflake:nth-of-type(7) .inner {
+  -webkit-animation-delay: 2.5s;
+          animation-delay: 2.5s;
+}
+
+.snowflake:nth-of-type(8) {
+  left: 80%;
+  -webkit-animation-delay: 0s;
+          animation-delay: 0s;
+}
+
+.snowflake:nth-of-type(9) {
+  left: 90%;
+  -webkit-animation-delay: 1.5s;
+          animation-delay: 1.5s;
+}
+
+.snowflake:nth-of-type(9) .inner {
+  -webkit-animation-delay: 3s;
+          animation-delay: 3s;
+}
+
+.snowflake:nth-of-type(10) {
+  left: 25%;
+  -webkit-animation-delay: 0s;
+          animation-delay: 0s;
+}
+
+.snowflake:nth-of-type(11) {
+  left: 65%;
+  -webkit-animation-delay: 2.5s;
+          animation-delay: 2.5s;
+}
+
 /* RESETS */
 /* http://meyerweb.com/eric/tools/css/reset/ 
    v2.0 | 20110126
@@ -157,7 +357,6 @@ table {
   margin: 0;
   padding: 0;
   font-family: "Gilroy-Regular", sans-serif;
-  color: #010101;
 }
 
 h1,
@@ -381,6 +580,7 @@ header .main-menu .main-menu-left .main-menu-left-2 {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
+  text-transform: uppercase;
 }
 header .main-menu .main-menu-left .main-menu-left-2 ul {
   display: -webkit-box;
@@ -467,6 +667,7 @@ header .drop-down-menu {
   background-color: rgba(241, 241, 241, 0.7);
   -webkit-transition: 0.2s ease;
   transition: 0.2s ease;
+  text-transform: uppercase;
 }
 header .drop-down-menu.scrolled {
   top: 60px;

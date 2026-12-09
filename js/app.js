@@ -10,22 +10,25 @@ $(document).ready(function () {
 		$('.drop-down-menu .has-submenu').removeClass('open')
 			.children('a').attr('aria-expanded', 'false');
 	});
-	$('.drop-down-menu').click(function () {
+
+	$('.drop-down-menu').on('click', function (e) {
+		const link = $(e.target).closest('.has-submenu > a');
+
+		// tapping the "Futebol" row: open/close the submenu, don't navigate
+		if (link.length) {
+			e.preventDefault();
+			const li = link.parent();
+			const willOpen = !li.hasClass('open');
+			li.toggleClass('open', willOpen);
+			link.attr('aria-expanded', willOpen);
+			return;
+		}
+
+		// any other tap: close the whole menu
 		$(this).removeClass('open');
 		$('.hamburger').removeClass('open');
 		$('.drop-down-menu .has-submenu').removeClass('open')
 			.children('a').attr('aria-expanded', 'false');
-	});
-
-	// mobile submenu: tapping the whole "Futebol" row opens/closes it
-	$('.drop-down-menu .has-submenu > a').click(function (e) {
-		e.preventDefault();  // don't navigate to futebol.html
-		e.stopPropagation(); // don't close the whole mobile menu
-		const li = $(this).parent();
-		const willOpen = !li.hasClass('open');
-
-		li.toggleClass('open', willOpen);
-		$(this).attr('aria-expanded', willOpen);
 	});
 
 	// carousel
@@ -132,37 +135,6 @@ $(document).ready(function () {
 			$(".main-menu, .drop-down-menu").removeClass("scrolled");
 		}
 	});
-
-	// Arrow scroll
-	(function () {
-		const arrow = document.querySelector('.ca3-scroll-down-link');
-		if (!arrow) return;
-
-		arrow.classList.add('arrow-visible');
-		const threshold = 50;
-		let ticking = false;
-
-		function update() {
-			const y = window.scrollY || window.pageYOffset;
-			if (y > threshold) {
-				arrow.classList.add('arrow-hidden');
-				arrow.classList.remove('arrow-visible');
-			} else {
-				arrow.classList.remove('arrow-hidden');
-				arrow.classList.add('arrow-visible');
-			}
-			ticking = false;
-		}
-
-		function onScroll() {
-			if (!ticking) {
-				window.requestAnimationFrame(update);
-				ticking = true;
-			}
-		}
-
-		window.addEventListener('scroll', onScroll, { passive: true });
-	})();
 
 	// JOGOS SEGUINTES + ÚLTIMOS RESULTADOS
 	// Needs PapaParse loaded before this file
@@ -339,116 +311,4 @@ $(document).ready(function () {
 			}
 		}, true);
 	});
-
-	//classificação
-	/*
-  classificacao.js
-  Reads the published Google Sheet (CSV) and fills <table id="classificacao">.
-
-  Sheet columns (row 1 = headers): Pos | Equipa | Pontos | Nota
-  "Nota" is optional (e.g. "menos 1 jogo").
-
-  Needs PapaParse loaded BEFORE this file:
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-*/
-	(function () {
-		const CONFIG = {
-			csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRjImbPiEfWvutHhctLTSjf3uAM9A_HX61AK0V6YZymughSpwdMjZXP3jo4IoBQ6rfORSDdTACBjYxa/pub?output=csv',
-			tabela: '#classificacao',
-			// Highlight any team whose name contains a word close to this (typo-tolerant)
-			palavraDestaque: 'canicense',
-			maxErros: 2
-		};
-
-		function normalizar(txt) {
-			return String(txt)
-				.toLowerCase()
-				.normalize('NFD').replace(/[\u0300-\u036f]/g, '') // remove accents
-				.replace(/[^a-z0-9\s]/g, ' ')                      // remove punctuation
-				.replace(/\s+/g, ' ')
-				.trim();
-		}
-
-		function distancia(a, b) { // Levenshtein distance
-			const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-			for (let j = 1; j <= b.length; j++) d[0][j] = j;
-			for (let i = 1; i <= a.length; i++) {
-				for (let j = 1; j <= b.length; j++) {
-					d[i][j] = Math.min(
-						d[i - 1][j] + 1,
-						d[i][j - 1] + 1,
-						d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
-					);
-				}
-			}
-			return d[a.length][b.length];
-		}
-
-		function eNossaEquipa(nome) {
-			const n = normalizar(nome);
-			const alvo = CONFIG.palavraDestaque;
-			if (n.includes(alvo)) return true;
-			if (n.replace(/ /g, '').includes(alvo)) return true;
-			return n.split(' ').some(w => w.length >= 6 && distancia(w, alvo) <= CONFIG.maxErros);
-		}
-
-		function criarLinha(row) {
-			const tr = document.createElement('tr');
-			if (eNossaEquipa(row.Equipa)) {
-				tr.className = 'destaque';
-			}
-
-			const tdPos = document.createElement('td');
-			tdPos.textContent = row.Pos + '.º';
-
-			const tdEquipa = document.createElement('td');
-			tdEquipa.textContent = row.Equipa;
-			if (row.Nota && row.Nota.trim()) {
-				const em = document.createElement('em');
-				em.textContent = ' (' + row.Nota.trim() + ')';
-				tdEquipa.appendChild(em);
-			}
-
-			const tdPontos = document.createElement('td');
-			tdPontos.textContent = row.Pontos;
-
-			tr.append(tdPos, tdEquipa, tdPontos);
-			return tr;
-		}
-
-		function carregar() {
-			if (typeof Papa === 'undefined') {
-				console.error('classificacao.js: PapaParse não está carregado (verifique a ordem dos <script>).');
-				return;
-			}
-			const tabela = document.querySelector(CONFIG.tabela);
-			if (!tabela) {
-				console.error('classificacao.js: não encontrei a tabela ' + CONFIG.tabela + ' (falta id="classificacao"?).');
-				return;
-			}
-			const tbody = tabela.tBodies[0] || tabela.createTBody();
-
-			Papa.parse(CONFIG.csvUrl, {
-				download: true,
-				header: true,
-				skipEmptyLines: true,
-				complete: function (res) {
-					const linhas = res.data
-						.filter(r => r.Equipa && r.Equipa.trim())
-						.sort((a, b) => (parseInt(a.Pos, 10) || 999) - (parseInt(b.Pos, 10) || 999));
-					tbody.replaceChildren(...linhas.map(criarLinha));
-				},
-				error: function (err) {
-					console.error('Erro ao carregar a classificação:', err);
-					tbody.innerHTML = '<tr><td colspan="3">Não foi possível carregar a classificação.</td></tr>';
-				}
-			});
-		}
-
-		if (document.readyState === 'loading') {
-			document.addEventListener('DOMContentLoaded', carregar);
-		} else {
-			carregar();
-		}
-	})();
 });

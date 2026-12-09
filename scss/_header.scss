@@ -72,6 +72,7 @@ header {
 
 			.main-menu-left-2 {
 				display: flex;
+				text-transform: uppercase;
 
 				ul {
 					display: flex;
@@ -164,6 +165,8 @@ header {
 
 		background-color: rgba($bg-color, .70);
 		transition: .2s ease;
+
+		text-transform: uppercase;
 
 		&.scrolled {
 			top: 60px;
