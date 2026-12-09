@@ -16,7 +16,7 @@
    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
    ========================================================= */
 
-const NOTICIAS_NO_CARROSSEL = 4;
+const NOTICIAS_NO_CARROSSEL = 5;
 
 // Google Sheets -> Ficheiro -> Partilhar -> Publicar na Web -> separador "Notícias" -> CSV
 const URL_NOTICIAS = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRbwv3103ypbPNmNjEwCdsrJG65mx0qWmnQoxJaT9H821ksnJHfZVXU60P7XJYL_OhZFPTwvYKcxpjb/pub?gid=0&single=true&output=csv";
@@ -72,6 +72,7 @@ function iniciarNoticias(NOTICIAS) {
     /* 1) Carrossel da página inicial */
     const carousel = document.querySelector('.carousel');
     if (carousel) {
+        carousel.querySelectorAll('.slide').forEach(s => s.remove()); // remove qualquer slide fixo
         ordenadas.slice(0, NOTICIAS_NO_CARROSSEL).forEach((n) => {
             const img = document.createElement('img');
             img.className = 'slide';

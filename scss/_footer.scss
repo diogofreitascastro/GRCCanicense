@@ -5,9 +5,10 @@ footer {
     position: fixed;
     bottom: 0;
     width: 100%;
+    z-index: 3;
 
     .section-container.footer {
-        padding: 10px 10px 40px;
+        padding: 10px 10px 10px;
     }
 
     h3 {

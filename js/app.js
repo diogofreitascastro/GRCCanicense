@@ -48,80 +48,97 @@ $(document).ready(function () {
 		return text.length > max ? text.slice(0, max).trimEnd() + '…' : text;
 	};
 
-	const slides = document.querySelectorAll('.carousel .slide');
-	const title = document.getElementById('my-text');
-	const dotsWrap = document.querySelector('.carousel-dots');
-	const btn = document.querySelector('.carousel-btn');
+	function iniciarCarrossel() {
+		const slides = document.querySelectorAll('.carousel .slide');
+		const title = document.getElementById('my-text');
+		const dotsWrap = document.querySelector('.carousel-dots');
+		const btn = document.querySelector('.carousel-btn');
 
-	if (slides.length > 0 && title && dotsWrap) {
-		let current = 0;
-		let autoplay;
-		let textTimeout;
+		if (slides.length > 0 && title && dotsWrap) {
+			let current = 0;
+			let autoplay;
+			let textTimeout;
 
-		title.style.transition = 'opacity 0.4s ease';
+			title.style.transition = 'opacity 0.4s ease';
 
-		// one dot per slide
-		const dots = [...slides].map((_, i) => {
-			const dot = document.createElement('button');
-			dot.type = 'button';
-			dot.className = 'dot';
-			dot.setAttribute('aria-label', `Ir para o slide ${i + 1}`);
-			dot.addEventListener('click', () => {
-				if (i === current) return;
-				goTo(i);
-				startAutoplay(); // restarts the 5s countdown
+			// one dot per slide
+			const dots = [...slides].map((_, i) => {
+				const dot = document.createElement('button');
+				dot.type = 'button';
+				dot.className = 'dot';
+				dot.setAttribute('aria-label', `Ir para o slide ${i + 1}`);
+				dot.addEventListener('click', () => {
+					if (i === current) return;
+					goTo(i);
+					startAutoplay(); // restarts the 5s countdown
+				});
+				dotsWrap.appendChild(dot);
+				return dot;
 			});
-			dotsWrap.appendChild(dot);
-			return dot;
-		});
 
-		// updates the "Ver Notícia" link for the active slide
-		function updateButton() {
-			if (!btn) return;
-			const link = slides[current].dataset.link;
-			if (link) {
-				btn.href = link;
-				btn.hidden = false;
-				btn.style.opacity = 1;
-			} else {
-				btn.hidden = true;
+			// updates the "Ver Notícia" link for the active slide
+			function updateButton() {
+				if (!btn) return;
+				const link = slides[current].dataset.link;
+				if (link) {
+					btn.href = link;
+					btn.hidden = false;
+					btn.style.opacity = 1;
+				} else {
+					btn.hidden = true;
+				}
 			}
-		}
 
-		function goTo(index) {
-			slides[current].classList.remove('active');
-			dots[current].classList.remove('active');
-			title.style.opacity = 0;
-			if (btn) btn.style.opacity = 0; // fades out together with the title
+			function goTo(index) {
+				slides[current].classList.remove('active');
+				dots[current].classList.remove('active');
+				title.style.opacity = 0;
+				if (btn) btn.style.opacity = 0; // fades out together with the title
 
-			current = index;
-			slides[current].classList.add('active');
-			dots[current].classList.add('active');
+				current = index;
+				slides[current].classList.add('active');
+				dots[current].classList.add('active');
 
-			clearTimeout(textTimeout); // avoids mixed texts on fast clicks
-			textTimeout = setTimeout(() => {
+				clearTimeout(textTimeout); // avoids mixed texts on fast clicks
+				textTimeout = setTimeout(() => {
+					title.textContent = truncate(slides[current].dataset.text);
+					title.style.opacity = 1;
+					updateButton(); // text and link change at the same moment
+				}, 400);
+			}
+
+			function startAutoplay() {
+				clearInterval(autoplay);
+				autoplay = setInterval(() => goTo((current + 1) % slides.length), 5000);
+			}
+
+			// re-cut the current title when the screen crosses any breakpoint
+			const recut = () => {
 				title.textContent = truncate(slides[current].dataset.text);
-				title.style.opacity = 1;
-				updateButton(); // text and link change at the same moment
-			}, 400);
+			};
+			TITLE_LIMITS.forEach(({ query }) => query.addEventListener('change', recut));
+
+			// initial state
+			slides[0].classList.add('active'); // JS-created slides don't come with "active"
+			title.textContent = truncate(slides[0].dataset.text);
+			dots[0].classList.add('active');
+			updateButton();
+			startAutoplay();
 		}
+	}
 
-		function startAutoplay() {
-			clearInterval(autoplay);
-			autoplay = setInterval(() => goTo((current + 1) % slides.length), 5000);
-		}
+	// starts once the news are on the page (covers both load orders)
+	if (window.noticiasProntas) {
+		iniciarCarrossel();
+	} else {
+		document.addEventListener('noticias-prontas', iniciarCarrossel, { once: true });
+	}
 
-		// re-cut the current title when the screen crosses any breakpoint
-		const recut = () => {
-			title.textContent = truncate(slides[current].dataset.text);
-		};
-		TITLE_LIMITS.forEach(({ query }) => query.addEventListener('change', recut));
-
-		// initial state
-		title.textContent = truncate(slides[0].dataset.text);
-		dots[0].classList.add('active');
-		updateButton();
-		startAutoplay();
+	// arranca quando as notícias já estão na página (cobre os dois casos de ordem de carregamento)
+	if (window.noticiasProntas) {
+		iniciarCarrossel();
+	} else {
+		document.addEventListener('noticias-prontas', iniciarCarrossel, { once: true });
 	}
 
 	/* make header smaller on scroll */

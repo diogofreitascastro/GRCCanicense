@@ -941,7 +941,7 @@ main .carousel-wrapper.fade-out {
 main .carousel {
   position: relative;
   width: 100%;
-  height: calc(100vh - 80px - 187px);
+  height: calc(100vh - 80px - 120px);
   overflow: hidden;
   background: #1D2756;
 }
@@ -955,7 +955,7 @@ main .carousel::after {
 }
 @media (min-width: 992px) {
   main .carousel {
-    height: calc(100vh - 80px - 127px);
+    height: calc(100vh - 80px - 60px);
   }
 }
 main .carousel .slide {
@@ -1687,6 +1687,7 @@ table.classificacao tbody tr:nth-child(even) {
           flex: 1;
   max-width: 400px;
   margin: 0;
+  border-radius: 5px;
 }
 .section-wrapper.noticias .noticias-barra span {
   font-size: 0.75rem;
@@ -1762,6 +1763,7 @@ table.classificacao tbody tr:nth-child(even) {
           flex-direction: column;
   background: #fff;
   overflow: hidden;
+  border-radius: 5px;
 }
 .section-wrapper.noticias .noticia-card img {
   width: 100%;
@@ -1848,9 +1850,10 @@ footer {
   position: fixed;
   bottom: 0;
   width: 100%;
+  z-index: 3;
 }
 footer .section-container.footer {
-  padding: 10px 10px 40px;
+  padding: 10px 10px 10px;
 }
 footer h3 {
   text-align: left;
