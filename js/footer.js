@@ -37,26 +37,32 @@
     function update() {
         // reset to a clean state so this can run any number of times
         list.querySelectorAll('[data-clone]').forEach(n => n.remove());
-        wrapper.classList.remove('is-scrolling', 'is-static');
+        wrapper.classList.remove('is-scrolling');
         wrapper.style.removeProperty('--duration');
 
         const available = wrapper.clientWidth;
-        const needed = list.offsetWidth;
+        const needed = list.offsetWidth; // width of one set of logos
         if (!available || !needed) return; // hidden or not laid out yet, the observer will call us again
 
-        if (needed <= available) {
-            wrapper.classList.add('is-static');
-            return;
+        const originals = [...list.children];
+
+        // how many sets are needed so one "half" of the track is at least as wide as the wrapper
+        const copies = Math.ceil(available / needed);
+
+        // the track = 2 identical halves, each made of `copies` sets (the original is the first set)
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < copies * 2 - 1; i++) {
+            originals.forEach(li => {
+                const clone = li.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                clone.dataset.clone = '';
+                fragment.append(clone);
+            });
         }
+        list.append(fragment);
 
-        [...list.children].forEach(li => {
-            const clone = li.cloneNode(true);
-            clone.setAttribute('aria-hidden', 'true');
-            clone.dataset.clone = '';
-            list.append(clone);
-        });
-
-        wrapper.style.setProperty('--duration', `${needed / SPEED}s`);
+        // duration is based on the width of one half
+        wrapper.style.setProperty('--duration', `${(needed * copies) / SPEED}s`);
         wrapper.classList.add('is-scrolling');
     }
 

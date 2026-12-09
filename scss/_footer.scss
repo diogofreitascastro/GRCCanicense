@@ -88,23 +88,27 @@ footer {
                 justify-content: center;
             }
         }
+    }
+}
 
-        @keyframes sponsors-scroll {
-            to {
-                transform: translateX(-50%);
-            }
+@keyframes sponsors-scroll {
+    to {
+        transform: translateX(-50%);
+    }
 
-            // the list is duplicated, so half = one full loop
+    // the list is duplicated, so half = one full loop
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sponsors-wrapper.is-scrolling {
+        overflow-x: auto;
+
+        ul {
+            animation: none;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            .sponsors-wrapper.is-scrolling {
-                overflow-x: auto;
-
-                ul {
-                    animation: none;
-                }
-            }
+        [data-clone] {
+            display: none;
         }
     }
 }

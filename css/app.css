@@ -1956,12 +1956,14 @@ footer .sponsors-grid .sponsors-wrapper.is-static ul {
       -ms-flex-pack: center;
           justify-content: center;
 }
+
 @-webkit-keyframes sponsors-scroll {
   to {
     -webkit-transform: translateX(-50%);
             transform: translateX(-50%);
   }
 }
+
 @keyframes sponsors-scroll {
   to {
     -webkit-transform: translateX(-50%);
@@ -1969,15 +1971,17 @@ footer .sponsors-grid .sponsors-wrapper.is-static ul {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  footer .sponsors-grid .sponsors-wrapper.is-scrolling {
+  .sponsors-wrapper.is-scrolling {
     overflow-x: auto;
   }
-  footer .sponsors-grid .sponsors-wrapper.is-scrolling ul {
+  .sponsors-wrapper.is-scrolling ul {
     -webkit-animation: none;
             animation: none;
   }
+  .sponsors-wrapper.is-scrolling [data-clone] {
+    display: none;
+  }
 }
-
 html {
   scroll-padding-top: 80px;
   scroll-behavior: smooth;
