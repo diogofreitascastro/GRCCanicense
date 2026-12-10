@@ -39,6 +39,18 @@
                             <a href="contact.html" title="Contactos">Contactos</a>
                         </li>
                     </ul>
+                    <ul class="socials">
+                        <li>
+                            <a href="https://www.instagram.com/grc.canicense/" title="instagram" target="_blank">
+					        <img src="images/Instagram.svg">
+				            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/GRCCanicense" title="facebook" target="_blank">
+					        <img src="images/Facebook.svg">
+				            </a>
+                        </li>
+                    </ul>
                 </div>
             </section>
         </div>

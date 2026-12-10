@@ -100,19 +100,18 @@ footer {
     .footer-extras {
         margin-top: 10px;
         display: flex;
-        justify-content: center;
+        justify-content: space-between;
         align-items: center;
         grid-gap: 20px;
-        flex-flow: column;
 
         @include mediumScreen {
             flex-flow: row;
+            justify-content: center;
         }
 
         ul {
             display: flex;
             flex-flow: column;
-            text-align: center;
 
             @include mediumScreen {
                 grid-gap: 20px;
@@ -128,10 +127,34 @@ footer {
                 a:active {
                     color: $bg-color;
                     opacity: 0.3;
+
+                    img {
+                        height: 20px;
+                    }
                 }
 
                 a:hover {
                     opacity: 1;
+                }
+            }
+        }
+
+        ul.socials {
+            grid-gap: 10px;
+
+            li {
+                a {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    img {
+                        height: 30px;
+
+                        @include mediumScreen {
+                            height: 20px;
+                        }
+                    }
                 }
             }
         }
