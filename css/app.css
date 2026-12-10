@@ -992,7 +992,6 @@ main .carousel-btn {
   text-decoration: none;
   -webkit-transition: background 0.3s ease, color 0.3s ease, opacity 0.4s ease;
   transition: background 0.3s ease, color 0.3s ease, opacity 0.4s ease;
-  border-radius: 5px;
 }
 main .carousel-btn:hover {
   background: #0f8fc6;
@@ -1844,7 +1843,6 @@ table.classificacao tbody tr:nth-child(even) {
   font-weight: bold;
   -webkit-transition: background 0.3s ease;
   transition: background 0.3s ease;
-  border-radius: 5px;
 }
 .section-wrapper.noticias .noticia-link:hover {
   background: #0f8fc6;
