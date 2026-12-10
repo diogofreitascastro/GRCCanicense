@@ -414,10 +414,6 @@ body {
   padding-top: 80px;
 }
 
-main {
-  min-height: calc(100vh - 90px - 60px);
-}
-
 .section-container {
   padding: 15px 15px;
 }
@@ -458,14 +454,16 @@ main {
   }
 }
 .section-container:last-child {
-  padding-bottom: 262px;
-  /*@include mediumScreen {
-  	padding-bottom: 50px;
-  }*/
+  padding-bottom: 313px;
+}
+@media (min-width: 768px) {
+  .section-container:last-child {
+    padding-bottom: 211px;
+  }
 }
 @media (min-width: 992px) {
   .section-container:last-child {
-    padding-bottom: 175px;
+    padding-bottom: 145px;
   }
 }
 .section-container .section-wrapper {

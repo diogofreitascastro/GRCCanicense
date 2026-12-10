@@ -189,10 +189,6 @@ body {
 	padding-top: $main-menu-height;
 }
 
-main {
-	min-height: calc(100vh - 90px - 60px);
-}
-
 .section-container {
 	padding: 15px 15px;
 
@@ -218,14 +214,14 @@ main {
 	}
 
 	&:last-child {
-		padding-bottom: calc(30px + 232px);
+		padding-bottom: calc(30px + 283px);
 
-		/*@include mediumScreen {
-			padding-bottom: 50px;
-		}*/
+		@include mediumScreen {
+			padding-bottom: calc(30px + 181px);
+		}
 
 		@include largeScreen {
-			padding-bottom: calc(80px + 95px);
+			padding-bottom: calc(50px + 95px);
 		}
 	}
 
