@@ -1,3 +1,52 @@
+// ---------------------------------------------------------------
+// 1) FOOTER MARKUP: edit it here once and every page gets it
+// ---------------------------------------------------------------
+(function renderFooter() {
+    // uses <footer id="footer"></footer> if the page has it, otherwise creates one at the end of <body>
+    let footer = document.getElementById('footer');
+    if (!footer) {
+        footer = document.createElement('footer');
+        footer.id = 'footer';
+        document.body.append(footer);
+    }
+
+    footer.innerHTML = `
+        <div class="section-container footer">
+            <section class="section-wrapper footer2">
+                <div class="sponsors-grid">
+                    <div class="fixed-sponsors">
+                        <img src="images/sponsors/HOSPITALDALUZ.png" alt="Hospital da Luz">
+                        <img src="images/sponsors/01_CONCORENCIA.png" alt="Concorência">
+                        <img src="images/sponsors/TACOBELL_WHITE.svg" alt="Taco Bell">
+                    </div>
+                    <div class="sponsors-wrapper">
+                        <ul id="sponsors"></ul>
+                    </div>
+                </div>
+                <div class="footer-extras">
+                    <ul>
+                        <li>
+                            <a href="https://www.livroreclamacoes.pt/inicio/reclamacao" title="Livro de Reclamações"
+                                target="_blank" rel="noopener">Livro de Reclamações</a>
+                        </li>
+                        <li>
+                            <a href="termos-e-condicoes.html" title="Termos e Condições">Termos &amp; Condições</a>
+                        </li>
+                        <li>
+                            <a href="privacidade.html" title="Política de Privacidade">Política de Privacidade</a>
+                        </li>
+                        <li>
+                            <a href="contact.html" title="Contactos">Contactos</a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </div>`;
+})();
+
+// ---------------------------------------------------------------
+// 2) SPONSORS SCROLL (unchanged; runs after the footer exists)
+// ---------------------------------------------------------------
 (function () {
     const list = document.querySelector('#sponsors');
     if (!list) return;
