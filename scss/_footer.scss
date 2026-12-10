@@ -175,10 +175,12 @@ footer {
         ul.livros {
             grid-area: livros;
             justify-content: center;
+            text-align: left;
 
             @include mediumScreen {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
+                text-align: center;
             }
 
             @include largeScreen {
