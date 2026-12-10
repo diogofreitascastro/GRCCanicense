@@ -463,6 +463,11 @@ body {
 }
 @media (min-width: 992px) {
   .section-container:last-child {
+    padding-bottom: 160px;
+  }
+}
+@media (min-width: 1200px) {
+  .section-container:last-child {
     padding-bottom: 140px;
   }
 }
@@ -959,6 +964,11 @@ main .carousel::after {
   }
 }
 @media (min-width: 992px) {
+  main .carousel {
+    height: calc(100vh - 80px - 110px);
+  }
+}
+@media (min-width: 1200px) {
   main .carousel {
     height: calc(100vh - 80px - 90px);
   }

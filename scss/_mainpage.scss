@@ -43,7 +43,7 @@ main {
     .carousel {
         position: relative;
         width: 100%;
-        height: calc(100vh - 80px - 252px);
+        height: calc(100vh - 80px - $footer-small);
         overflow: hidden;
         background: $bloo;
 
@@ -57,11 +57,15 @@ main {
         }
 
         @include mediumScreen {
-            height: calc(100vh - 80px - 170px);
+            height: calc(100vh - 80px - $footer-medium);
         }
 
         @include largeScreen {
-            height: calc(100vh - 80px - 90px);
+            height: calc(100vh - 80px - $footer-large);
+        }
+
+        @include xlargeScreen {
+            height: calc(100vh - 80px - $footer-xlarge);
         }
     }
 
