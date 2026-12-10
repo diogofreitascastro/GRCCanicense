@@ -1938,8 +1938,12 @@ footer .sponsors-grid .fixed-sponsors img {
   max-width: 100%;
   -o-object-fit: contain;
      object-fit: contain;
-  padding-right: 20px;
-  border-right: 2px solid rgba(241, 241, 241, 0.15);
+}
+@media (min-width: 992px) {
+  footer .sponsors-grid .fixed-sponsors img {
+    padding-right: 20px;
+    border-right: 2px solid rgba(241, 241, 241, 0.15);
+  }
 }
 footer .sponsors-grid .sponsors-wrapper {
   -ms-grid-row: 3;

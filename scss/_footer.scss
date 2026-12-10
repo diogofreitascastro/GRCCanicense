@@ -52,8 +52,10 @@ footer {
                 max-width: 100%;
                 object-fit: contain; // scales the logo down instead of squashing it
 
-                padding-right: 20px;
-                border-right: 2px solid rgba($bg-color, 0.15);
+                @include largeScreen {
+                    padding-right: 20px;
+                    border-right: 2px solid rgba($bg-color, 0.15);
+                }
             }
         }
 
@@ -105,7 +107,7 @@ footer {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         grid-template-areas: "livros livros socials"
-        "dev dev dev";
+            "dev dev dev";
         justify-content: space-between;
         align-items: center;
         grid-gap: 20px;
@@ -128,8 +130,7 @@ footer {
                 border-right: 2px solid rgba($bg-color, 0.15);
             }
 
-            @include largeScreen {
-            }
+            @include largeScreen {}
 
             &:last-child {
                 border-right: none;
