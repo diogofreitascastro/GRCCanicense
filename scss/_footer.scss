@@ -51,6 +51,9 @@ footer {
                 width: auto;
                 max-width: 100%;
                 object-fit: contain; // scales the logo down instead of squashing it
+
+                padding-right: 20px;
+                border-right: 2px solid rgba($bg-color, 0.15);
             }
         }
 
