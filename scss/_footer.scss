@@ -24,7 +24,7 @@ footer {
     .sponsors-grid {
         display: grid;
         grid-gap: 20px;
-        grid-template-columns: repeat(1, 1fr);
+        grid-template-columns: minmax(0, 1fr); // was repeat(1, 1fr): lets the column shrink
         grid-template-areas: "fixed"
             "sponsors";
 
@@ -35,15 +35,22 @@ footer {
 
         .fixed-sponsors {
             display: flex;
-            grid-gap: 20px;
-            flex-flow: wrap;
+            flex-wrap: nowrap; // always one row of 3
+            gap: clamp(8px, 3vw, 20px); // the gaps shrink with the screen too
             justify-content: center;
+            align-items: center;
             grid-area: fixed;
-            align-content: flex-start;
+            min-width: 0;
+            max-width: 100%;
             flex: none;
 
             img {
+                flex: 0 1 auto; // allowed to shrink
+                min-width: 0;
                 height: 40px;
+                width: auto;
+                max-width: 100%;
+                object-fit: contain; // scales the logo down instead of squashing it
             }
         }
 
