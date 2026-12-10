@@ -102,12 +102,16 @@ footer {
 
     .footer-extras {
         margin-top: 10px;
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-areas: "livros livros socials"
+        "dev dev dev";
         justify-content: space-between;
         align-items: center;
         grid-gap: 20px;
 
         @include mediumScreen {
+            display: flex;
             flex-flow: row;
             justify-content: center;
         }
@@ -120,7 +124,15 @@ footer {
                 grid-gap: 20px;
                 flex-flow: row;
                 text-align: left;
+                padding-right: 20px;
+                border-right: 2px solid rgba($bg-color, 0.15);
+            }
 
+            @include largeScreen {
+            }
+
+            &:last-child {
+                border-right: none;
             }
 
             li {
@@ -144,6 +156,8 @@ footer {
 
         ul.socials {
             grid-gap: 10px;
+            grid-area: socials;
+            align-items: flex-end;
 
             li {
                 a {
@@ -160,6 +174,15 @@ footer {
                     }
                 }
             }
+        }
+
+        ul.dev {
+            grid-area: dev;
+            text-align: center;
+        }
+
+        ul.livros {
+            grid-area: livros;
         }
     }
 }

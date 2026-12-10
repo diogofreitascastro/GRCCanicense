@@ -24,7 +24,12 @@
                     </div>
                 </div>
                 <div class="footer-extras">
-                    <ul>
+                    <ul class="dev">
+                    <li>
+                        <a href="https://www.instagram.com/diogofreitascastro/" title="developer instagram" target="_blank">Desenvolvido por Diogo</a>
+                    </li>
+                    </ul>
+                    <ul class="livros">
                         <li>
                             <a href="https://www.livroreclamacoes.pt/inicio/reclamacao" title="Livro de Reclamações"
                                 target="_blank" rel="noopener">Livro de Reclamações</a>

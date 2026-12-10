@@ -943,7 +943,7 @@ main .carousel-wrapper.fade-out {
 main .carousel {
   position: relative;
   width: 100%;
-  height: calc(100vh - 80px - 232px);
+  height: calc(100vh - 80px - 277px);
   overflow: hidden;
   background: #1D2756;
 }
@@ -957,7 +957,7 @@ main .carousel::after {
 }
 @media (min-width: 768px) {
   main .carousel {
-    height: calc(100vh - 80px - 155px);
+    height: calc(100vh - 80px - 181px);
   }
 }
 @media (min-width: 992px) {
@@ -1993,9 +1993,12 @@ footer .sponsors-grid .sponsors-wrapper.is-static ul {
 }
 footer .footer-extras {
   margin-top: 10px;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: 1fr 20px 1fr 20px 1fr;
+  grid-template-columns: repeat(3, 1fr);
+  -ms-grid-rows: auto 20px auto;
+      grid-template-areas: "livros livros socials" "dev dev dev";
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
@@ -2006,6 +2009,9 @@ footer .footer-extras {
 }
 @media (min-width: 768px) {
   footer .footer-extras {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
     -webkit-box-orient: horizontal;
     -webkit-box-direction: normal;
         -ms-flex-flow: row;
@@ -2032,7 +2038,12 @@ footer .footer-extras ul {
         -ms-flex-flow: row;
             flex-flow: row;
     text-align: left;
+    padding-right: 20px;
+    border-right: 2px solid rgba(241, 241, 241, 0.15);
   }
+}
+footer .footer-extras ul:last-child {
+  border-right: none;
 }
 footer .footer-extras ul li a,
 footer .footer-extras ul li a:visited,
@@ -2049,7 +2060,13 @@ footer .footer-extras ul li a:hover {
   opacity: 1;
 }
 footer .footer-extras ul.socials {
+  -ms-grid-row: 1;
+  -ms-grid-column: 5;
   grid-gap: 10px;
+  grid-area: socials;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: flex-end;
 }
 footer .footer-extras ul.socials li a {
   display: -webkit-box;
@@ -2069,6 +2086,19 @@ footer .footer-extras ul.socials li a img {
   footer .footer-extras ul.socials li a img {
     height: 20px;
   }
+}
+footer .footer-extras ul.dev {
+  -ms-grid-row: 3;
+  -ms-grid-column: 1;
+  -ms-grid-column-span: 5;
+  grid-area: dev;
+  text-align: center;
+}
+footer .footer-extras ul.livros {
+  -ms-grid-row: 1;
+  -ms-grid-column: 1;
+  -ms-grid-column-span: 3;
+  grid-area: livros;
 }
 
 @-webkit-keyframes sponsors-scroll {
