@@ -122,6 +122,7 @@ footer {
         ul {
             display: flex;
             flex-flow: column;
+            font-size: .8em;
 
             @include mediumScreen {
                 flex-flow: row;

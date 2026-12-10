@@ -214,14 +214,14 @@ body {
 	}
 
 	&:last-child {
-		padding-bottom: calc(30px + 283px);
+		padding-bottom: calc(30px + 252px);
 
 		@include mediumScreen {
-			padding-bottom: calc(30px + 181px);
+			padding-bottom: calc(30px + 170px);
 		}
 
 		@include largeScreen {
-			padding-bottom: calc(50px + 95px);
+			padding-bottom: calc(50px + 90px);
 		}
 	}
 
