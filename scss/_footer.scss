@@ -89,6 +89,30 @@ footer {
             }
         }
     }
+
+    .footer-extras {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        grid-gap: 20px;
+        flex-flow: column;
+
+        @include mediumScreen {
+            flex-flow: row;
+        }
+
+        ul {
+            li {
+                a,
+                a:visited,
+                a:hover {
+                    color: $bg-color;
+                    opacity: 0.3;
+                }
+            }
+        }
+    }
 }
 
 @keyframes sponsors-scroll {
