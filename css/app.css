@@ -1046,80 +1046,6 @@ main .carousel-dots .dot.active {
   }
 }
 
-.section-wrapper h2 {
-  text-align: left;
-  font-size: 1.5em;
-}
-@media (min-width: 768px) {
-  .section-wrapper h2 {
-    font-size: 2em;
-  }
-}
-.section-wrapper h3 {
-  font-size: 1.2em;
-  text-align: left;
-  margin-bottom: 10px;
-}
-.section-wrapper.socio-wrapper h2#socios {
-  font-size: 2em;
-  text-align: center;
-}
-@media (min-width: 768px) {
-  .section-wrapper.socio-wrapper h2#socios {
-    font-size: 3em;
-  }
-}
-.section-wrapper .beneficios-wrapper {
-  display: -ms-grid;
-  display: grid;
-  grid-gap: 20px;
-  -ms-grid-columns: 1fr;
-  grid-template-columns: repeat(1, 1fr);
-  -webkit-box-align: start;
-      -ms-flex-align: start;
-          align-items: flex-start;
-  text-justify: none;
-}
-@media (min-width: 768px) {
-  .section-wrapper .beneficios-wrapper {
-    -ms-grid-columns: 1fr 20px 1fr;
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (min-width: 992px) {
-  .section-wrapper .beneficios-wrapper {
-    -ms-grid-columns: 1fr 20px 1fr 20px 1fr;
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-.section-wrapper .beneficios-wrapper .beneficio-single {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-flow: column;
-          flex-flow: column;
-  -webkit-box-pack: start;
-      -ms-flex-pack: start;
-          justify-content: flex-start;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  background-color: #eaeaea;
-  padding: 10px;
-  border-radius: 5px;
-  height: 100%;
-}
-.section-wrapper .beneficios-wrapper .beneficio-single img {
-  margin: 10px 0;
-  max-height: 50px;
-  width: auto;
-}
-.section-wrapper .beneficios-wrapper .beneficio-single p {
-  text-align: center;
-}
-
 .section-wrapper.next-games {
   padding-top: 15px;
 }
@@ -1368,7 +1294,30 @@ table.classificacao tbody tr:nth-child(even) {
   background-color: #f1f1f1;
 }
 
-.beneficios-wrapper {
+.section-wrapper h2 {
+  text-align: left;
+  font-size: 1.5em;
+}
+@media (min-width: 768px) {
+  .section-wrapper h2 {
+    font-size: 2em;
+  }
+}
+.section-wrapper h3 {
+  font-size: 1.2em;
+  text-align: left;
+  margin-bottom: 10px;
+}
+.section-wrapper.socio-wrapper h2#socios {
+  font-size: 2em;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .section-wrapper.socio-wrapper h2#socios {
+    font-size: 3em;
+  }
+}
+.section-wrapper .beneficios-wrapper {
   display: -ms-grid;
   display: grid;
   grid-gap: 20px;
@@ -1380,18 +1329,18 @@ table.classificacao tbody tr:nth-child(even) {
   text-justify: none;
 }
 @media (min-width: 768px) {
-  .beneficios-wrapper {
+  .section-wrapper .beneficios-wrapper {
     -ms-grid-columns: 1fr 20px 1fr;
     grid-template-columns: repeat(2, 1fr);
   }
 }
 @media (min-width: 992px) {
-  .beneficios-wrapper {
+  .section-wrapper .beneficios-wrapper {
     -ms-grid-columns: 1fr 20px 1fr 20px 1fr;
     grid-template-columns: repeat(3, 1fr);
   }
 }
-.beneficios-wrapper .beneficio-single {
+.section-wrapper .beneficios-wrapper .beneficio-single {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -1410,12 +1359,12 @@ table.classificacao tbody tr:nth-child(even) {
   border-radius: 5px;
   height: 100%;
 }
-.beneficios-wrapper .beneficio-single img {
+.section-wrapper .beneficios-wrapper .beneficio-single img {
   margin: 10px 0;
   max-height: 50px;
   width: auto;
 }
-.beneficios-wrapper .beneficio-single p {
+.section-wrapper .beneficios-wrapper .beneficio-single p {
   text-align: center;
 }
 
@@ -1650,31 +1599,99 @@ table.classificacao tbody tr:nth-child(even) {
 .section-wrapper.about .about-wrapper img {
   max-width: 100px;
 }
-.section-wrapper.about .about-wrapper .percurso,
-.section-wrapper.about .about-wrapper .atualidade,
-.section-wrapper.about .about-wrapper .presidente {
+.section-wrapper.about .about-wrapper > * {
   width: 100%;
 }
-.section-wrapper.about .about-wrapper .percurso h3,
-.section-wrapper.about .about-wrapper .atualidade h3,
-.section-wrapper.about .about-wrapper .presidente h3 {
+.section-wrapper.about .about-wrapper > * h3 {
   -ms-flex-item-align: start;
       align-self: flex-start;
 }
-.section-wrapper.about .about-wrapper .percurso p.quote,
-.section-wrapper.about .about-wrapper .atualidade p.quote,
-.section-wrapper.about .about-wrapper .presidente p.quote {
+.section-wrapper.about .about-wrapper > * p.quote {
   font-style: italic;
   opacity: 0.5;
 }
-.section-wrapper.about .about-wrapper .percurso p.assinatura,
-.section-wrapper.about .about-wrapper .atualidade p.assinatura,
-.section-wrapper.about .about-wrapper .presidente p.assinatura {
+.section-wrapper.about .about-wrapper > * p.assinatura {
   font-style: italic;
   opacity: 0.5;
   text-align: right;
   -ms-flex-item-align: end;
       align-self: flex-end;
+}
+
+.section-wrapper.privacidade {
+  max-width: 850px;
+  margin: auto;
+}
+.section-wrapper.privacidade h2 {
+  text-align: center !important;
+}
+.section-wrapper.privacidade .privacidade-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  grid-gap: 20px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.section-wrapper.privacidade .privacidade-wrapper img {
+  max-width: 100px;
+}
+.section-wrapper.privacidade .privacidade-wrapper > * {
+  width: 100%;
+}
+.section-wrapper.privacidade .privacidade-wrapper > * h3 {
+  -ms-flex-item-align: start;
+      align-self: flex-start;
+}
+.section-wrapper.privacidade .privacidade-wrapper .paragraph-wrapper ol {
+  margin-left: 1.25rem;
+  list-style-type: lower-alpha;
+}
+.section-wrapper.privacidade .privacidade-wrapper .paragraph-wrapper ol ul {
+  list-style-type: circle;
+}
+
+.section-wrapper.termos-e-condicoes {
+  max-width: 850px;
+  margin: auto;
+}
+.section-wrapper.termos-e-condicoes h2 {
+  text-align: center !important;
+}
+.section-wrapper.termos-e-condicoes .termos-e-condicoes-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  grid-gap: 20px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.section-wrapper.termos-e-condicoes .termos-e-condicoes-wrapper img {
+  max-width: 100px;
+}
+.section-wrapper.termos-e-condicoes .termos-e-condicoes-wrapper > * {
+  width: 100%;
+}
+.section-wrapper.termos-e-condicoes .termos-e-condicoes-wrapper > * h3 {
+  -ms-flex-item-align: start;
+      align-self: flex-start;
+}
+.section-wrapper.termos-e-condicoes .termos-e-condicoes-wrapper .paragraph-wrapper ol {
+  margin-left: 1.25rem;
+  list-style-type: lower-alpha;
+}
+.section-wrapper.termos-e-condicoes .termos-e-condicoes-wrapper .paragraph-wrapper ol ul {
+  list-style-type: circle;
 }
 
 /* ARQUIVO DE NOTÍCIAS */

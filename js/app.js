@@ -31,6 +31,37 @@ $(document).ready(function () {
 			.children('a').attr('aria-expanded', 'false');
 	});
 
+	// Arrow scroll
+	(function () {
+		const arrow = document.querySelector('.ca3-scroll-down-link');
+		if (!arrow) return;
+
+		arrow.classList.add('arrow-visible');
+		const threshold = 50;
+		let ticking = false;
+
+		function update() {
+			const y = window.scrollY || window.pageYOffset;
+			if (y > threshold) {
+				arrow.classList.add('arrow-hidden');
+				arrow.classList.remove('arrow-visible');
+			} else {
+				arrow.classList.remove('arrow-hidden');
+				arrow.classList.add('arrow-visible');
+			}
+			ticking = false;
+		}
+
+		function onScroll() {
+			if (!ticking) {
+				window.requestAnimationFrame(update);
+				ticking = true;
+			}
+		}
+
+		window.addEventListener('scroll', onScroll, { passive: true });
+	})();
+
 	// carousel
 	// Character limit per screen width, from widest to narrowest.
 	// Match the min-width values to your mixins (mediumScreen, largeScreen, ...).

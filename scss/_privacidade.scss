@@ -1,0 +1,39 @@
+@use "variables" as *;
+
+.section-wrapper.privacidade {
+    @include small-wrapper;
+
+    h2 {
+        text-align: center !important;
+    }
+
+    .privacidade-wrapper {
+        display: flex;
+        grid-gap: 20px;
+        flex-direction: column;
+        align-items: center;
+
+        img {
+            max-width: 100px;
+        }
+
+        >* {
+            width: 100%;
+
+            h3 {
+                align-self: flex-start;
+            }
+        }
+
+        .paragraph-wrapper {
+            ol {
+                margin-left: 1.25rem;
+                list-style-type: lower-alpha;
+
+                ul {
+                    list-style-type:circle;
+                }
+            }
+        }
+    }
+}
