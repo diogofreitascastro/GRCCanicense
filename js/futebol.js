@@ -8,6 +8,9 @@ $(document).ready(function () {
     /* ---------- Helpers ---------- */
     const norm = (s) => (s ?? '').trim().toLowerCase();
 
+    // "Sub-7", "sub 7" e "Sub7" passam todos a "sub7"
+    const key = (s) => norm(s).replace(/[^a-z0-9]/g, '');
+
     function el(tag, className, text) {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -69,10 +72,11 @@ $(document).ready(function () {
     /* ---------- Render (filters by data-escalao if present) ---------- */
     function render(container, rows, middle, emptyMsg) {
         // Only keep rows for this container's escalão (if it has one).
-        // "includes" lets "Sub-7" match "Petizes | Sub-7".
-        const wanted = norm(container.dataset.escalao);
+        // Ignores case, hyphens and spaces: data-escalao="Sub7" matches
+        // "Sub-7" and "Petizes | Sub-7", but not "Sub-17".
+        const wanted = key(container.dataset.escalao);
         const list = wanted
-            ? rows.filter((row) => norm(row.escalao).includes(wanted))
+            ? rows.filter((row) => key(row.escalao).includes(wanted))
             : rows;
 
         container.innerHTML = '';

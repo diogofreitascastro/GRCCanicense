@@ -13,13 +13,13 @@ Needs PapaParse loaded BEFORE this file.
         // escalao name (used in data-escalao) -> gid of the tab
         tabs: {
             seniores: '0',
-            petizes: '408214014',
-            traquinas: '1074354106',
+            sub7: '408214014',
+            sub9: '1074354106',
             sub12: '1473297463',
             sub13: '1082320836',
-            iniciados: '357023783',
-            juvenis: '1768303047',
-            juniores: '1758989728',
+            sub15: '357023783',
+            sub17: '1768303047',
+            sub19: '1758989728',
             masters: '1906135005',
             veteranos: '2143326384',
             walkingfootball: '302830140'
