@@ -943,7 +943,7 @@ main .carousel-wrapper.fade-out {
 main .carousel {
   position: relative;
   width: 100%;
-  height: calc(100vh - 80px - 155px);
+  height: calc(100vh - 80px - 206px);
   overflow: hidden;
   background: #1D2756;
 }
@@ -954,6 +954,11 @@ main .carousel::after {
   background: rgba(29, 39, 86, 0.5);
   z-index: 1;
   pointer-events: none;
+}
+@media (min-width: 768px) {
+  main .carousel {
+    height: calc(100vh - 80px - 155px);
+  }
 }
 @media (min-width: 992px) {
   main .carousel {
@@ -1981,6 +1986,26 @@ footer .footer-extras {
     -webkit-box-direction: normal;
         -ms-flex-flow: row;
             flex-flow: row;
+  }
+}
+footer .footer-extras ul {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-flow: column;
+          flex-flow: column;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  footer .footer-extras ul {
+    grid-gap: 20px;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: row;
+            flex-flow: row;
+    text-align: left;
   }
 }
 footer .footer-extras ul li a,

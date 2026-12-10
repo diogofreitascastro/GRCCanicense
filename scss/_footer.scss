@@ -103,7 +103,19 @@ footer {
         }
 
         ul {
+            display: flex;
+            flex-flow: column;
+            text-align: center;
+
+            @include mediumScreen {
+                grid-gap: 20px;
+                flex-flow: row;
+                text-align: left;
+
+            }
+
             li {
+
                 a,
                 a:visited,
                 a:hover {
