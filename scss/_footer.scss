@@ -118,9 +118,13 @@ footer {
 
                 a,
                 a:visited,
-                a:hover {
+                a:active {
                     color: $bg-color;
                     opacity: 0.3;
+                }
+
+                a:hover {
+                    opacity: 1;
                 }
             }
         }

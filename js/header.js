@@ -53,10 +53,6 @@ const menuItems = [
     {
         title: "Corporate",
         url: "corporate.html"
-    },
-    {
-        title: "Contacta-nos",
-        url: "contact.html"
     }
 ];
 
