@@ -26,7 +26,10 @@
                 <div class="footer-extras">
                     <ul class="dev">
                     <li>
-                        <a href="https://www.instagram.com/diogofreitascastro/" title="developer instagram" target="_blank">Desenvolvido por Diogo</a>
+                        <a href="https://www.facebook.com/concorencia/" title="developer instagram" target="_blank">concor_ência™</a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/diogofreitascastro/" title="developer instagram" target="_blank">Diogo Castro©</a>
                     </li>
                     </ul>
                     <ul class="livros">

@@ -105,17 +105,18 @@ footer {
     .footer-extras {
         margin-top: 10px;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        grid-template-areas: "livros livros socials"
-            "dev dev dev";
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-areas: "livros livros livros livros socials"
+            "dev dev dev dev dev";
         justify-content: space-between;
         align-items: center;
-        grid-gap: 20px;
 
         @include mediumScreen {
-            display: flex;
+            display: grid;
+            grid-gap: 20px;
             flex-flow: row;
             justify-content: center;
+            grid-template-areas: "dev livros livros livros socials";
         }
 
         ul {
@@ -123,14 +124,15 @@ footer {
             flex-flow: column;
 
             @include mediumScreen {
-                grid-gap: 20px;
                 flex-flow: row;
                 text-align: left;
                 padding-right: 20px;
                 border-right: 2px solid rgba($bg-color, 0.15);
             }
 
-            @include largeScreen {}
+            @include largeScreen {
+                grid-gap: 20px;
+            }
 
             &:last-child {
                 border-right: none;
@@ -155,10 +157,44 @@ footer {
             }
         }
 
+        ul.dev {
+            grid-area: dev;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-flow: column;
+
+            @include largeScreen {
+                flex-flow: row;
+                grid-gap: 20px;
+            }
+        }
+
+        ul.livros {
+            grid-area: livros;
+            justify-content: center;
+
+            @include mediumScreen {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @include largeScreen {
+                display: flex;
+            }
+        }
+
         ul.socials {
-            grid-gap: 10px;
+            grid-gap: 20px;
             grid-area: socials;
             align-items: flex-end;
+
+            @include mediumScreen {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
 
             li {
                 a {
@@ -175,15 +211,6 @@ footer {
                     }
                 }
             }
-        }
-
-        ul.dev {
-            grid-area: dev;
-            text-align: center;
-        }
-
-        ul.livros {
-            grid-area: livros;
         }
     }
 }

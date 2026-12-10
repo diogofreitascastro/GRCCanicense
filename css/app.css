@@ -943,7 +943,7 @@ main .carousel-wrapper.fade-out {
 main .carousel {
   position: relative;
   width: 100%;
-  height: calc(100vh - 80px - 277px);
+  height: calc(100vh - 80px - 283px);
   overflow: hidden;
   background: #1D2756;
 }
@@ -1999,23 +1999,21 @@ footer .footer-extras {
   margin-top: 10px;
   display: -ms-grid;
   display: grid;
-  -ms-grid-columns: 1fr 20px 1fr 20px 1fr;
-  grid-template-columns: repeat(3, 1fr);
-  -ms-grid-rows: auto 20px auto;
-      grid-template-areas: "livros livros socials" "dev dev dev";
+  -ms-grid-columns: (1fr)[5];
+  grid-template-columns: repeat(5, 1fr);
+      grid-template-areas: "livros livros livros livros socials" "dev dev dev dev dev";
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
-  grid-gap: 20px;
 }
 @media (min-width: 768px) {
   footer .footer-extras {
-    display: -webkit-box;
-    display: -ms-flexbox;
-    display: flex;
+    display: -ms-grid;
+    display: grid;
+    grid-gap: 20px;
     -webkit-box-orient: horizontal;
     -webkit-box-direction: normal;
         -ms-flex-flow: row;
@@ -2023,6 +2021,7 @@ footer .footer-extras {
     -webkit-box-pack: center;
         -ms-flex-pack: center;
             justify-content: center;
+        grid-template-areas: "dev livros livros livros socials";
   }
 }
 footer .footer-extras ul {
@@ -2036,7 +2035,6 @@ footer .footer-extras ul {
 }
 @media (min-width: 768px) {
   footer .footer-extras ul {
-    grid-gap: 20px;
     -webkit-box-orient: horizontal;
     -webkit-box-direction: normal;
         -ms-flex-flow: row;
@@ -2044,6 +2042,11 @@ footer .footer-extras ul {
     text-align: left;
     padding-right: 20px;
     border-right: 2px solid rgba(241, 241, 241, 0.15);
+  }
+}
+@media (min-width: 992px) {
+  footer .footer-extras ul {
+    grid-gap: 20px;
   }
 }
 footer .footer-extras ul:last-child {
@@ -2063,14 +2066,96 @@ footer .footer-extras ul li a:active img {
 footer .footer-extras ul li a:hover {
   opacity: 1;
 }
+footer .footer-extras ul.dev {
+  -ms-grid-row: 2;
+  -ms-grid-column: 1;
+  -ms-grid-column-span: 5;
+  grid-area: dev;
+  text-align: center;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-flow: column;
+          flex-flow: column;
+}
+@media (min-width: 992px) {
+  footer .footer-extras ul.dev {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-flow: row;
+            flex-flow: row;
+    grid-gap: 20px;
+  }
+}
+footer .footer-extras ul.livros {
+  -ms-grid-row: 1;
+  -ms-grid-column: 1;
+  -ms-grid-column-span: 4;
+  grid-area: livros;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+@media (min-width: 768px) {
+  footer .footer-extras ul.livros {
+    display: -ms-grid;
+    display: grid;
+    -ms-grid-columns: 1fr 20px 1fr;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 992px) {
+  footer .footer-extras ul.livros {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+  }
+}
 footer .footer-extras ul.socials {
   -ms-grid-row: 1;
   -ms-grid-column: 5;
-  grid-gap: 10px;
+  grid-gap: 20px;
   grid-area: socials;
   -webkit-box-align: end;
       -ms-flex-align: end;
           align-items: flex-end;
+}
+@media (min-width: 768px){
+  footer .footer-extras ul.dev {
+    -ms-grid-row: 1;
+    -ms-grid-column: 1;
+    -ms-grid-column-span: 1;
+  }
+  footer .footer-extras ul.livros {
+    -ms-grid-row: 1;
+    -ms-grid-column: 3;
+    -ms-grid-column-span: 5;
+  }
+  footer .footer-extras ul.socials {
+    -ms-grid-row: 1;
+    -ms-grid-column: 9;
+  }
+}
+@media (min-width: 768px) {
+  footer .footer-extras ul.socials {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+  }
 }
 footer .footer-extras ul.socials li a {
   display: -webkit-box;
@@ -2090,19 +2175,6 @@ footer .footer-extras ul.socials li a img {
   footer .footer-extras ul.socials li a img {
     height: 20px;
   }
-}
-footer .footer-extras ul.dev {
-  -ms-grid-row: 3;
-  -ms-grid-column: 1;
-  -ms-grid-column-span: 5;
-  grid-area: dev;
-  text-align: center;
-}
-footer .footer-extras ul.livros {
-  -ms-grid-row: 1;
-  -ms-grid-column: 1;
-  -ms-grid-column-span: 3;
-  grid-area: livros;
 }
 
 @-webkit-keyframes sponsors-scroll {
