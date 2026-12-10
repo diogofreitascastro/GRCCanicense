@@ -5,6 +5,9 @@ $(document).ready(function () {
 
     const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQA3W7Vi8lHHH5PReOu1PS7Je4woCBdBrrtFPM3u874amH9pbHcveTLx9TpYohU0Bk0m1rnDTgedsNk/pub?gid=188427682&single=true&output=csv';
 
+    /* ---------- Helpers ---------- */
+    const norm = (s) => (s ?? '').trim().toLowerCase();
+
     function el(tag, className, text) {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -54,53 +57,60 @@ $(document).ready(function () {
     const middleScore = (row) =>
         spanBox('resultado', `${row.golos1.trim()} - ${row.golos2.trim()}`);
 
-    function render(containerId, rows, middle, emptyMsg) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
+    // Finds every container of a type: [data-games="..."] elements,
+    // plus the old id-based container if the page still uses one
+    function getContainers(type, legacyId) {
+        const found = new Set(document.querySelectorAll(`[data-games="${type}"]`));
+        const legacy = document.getElementById(legacyId);
+        if (legacy) found.add(legacy);
+        return [...found];
+    }
+
+    /* ---------- Render (filters by data-escalao if present) ---------- */
+    function render(container, rows, middle, emptyMsg) {
+        // Only keep rows for this container's escalão (if it has one).
+        // "includes" lets "Sub-7" match "Petizes | Sub-7".
+        const wanted = norm(container.dataset.escalao);
+        const list = wanted
+            ? rows.filter((row) => norm(row.escalao).includes(wanted))
+            : rows;
 
         container.innerHTML = '';
-        if (rows.length === 0) {
+        if (list.length === 0) {
             container.textContent = emptyMsg;
             return;
         }
-        rows.forEach((row) => container.appendChild(buildGame(row, middle)));
+        list.forEach((row) => container.appendChild(buildGame(row, middle)));
     }
 
+    /* ---------- Load the sheet ---------- */
     Papa.parse(SHEET_URL, {
         download: true,
         header: true,
         skipEmptyLines: true,
         complete: (results) => {
             try {
-                console.log('Sheet columns:', results.meta.fields); // temporary, for debugging
-
                 const games = results.data.filter((row) => (row.clube1 ?? '').trim() !== '');
                 const upcoming = games.filter((row) => !hasScore(row));
                 const played = games.filter(hasScore).reverse();
 
-                render('jogos', upcoming, middleVS, 'Sem jogos agendados.');
-                render('resultados', played, middleScore, 'Ainda sem resultados.');
+                getContainers('upcoming', 'jogos')
+                    .forEach((c) => render(c, upcoming, middleVS, 'Sem jogos agendados.'));
+                getContainers('played', 'resultados')
+                    .forEach((c) => render(c, played, middleScore, 'Ainda sem resultados.'));
             } catch (err) {
                 console.error('Error building games:', err);
             }
         },
         error: (err) => {
             console.error('Could not load the sheet:', err);
-            ['jogos', 'resultados'].forEach((id) => {
-                const c = document.getElementById(id);
-                if (c) c.textContent = 'Indisponível de momento.';
-            });
+            [...getContainers('upcoming', 'jogos'), ...getContainers('played', 'resultados')]
+                .forEach((c) => { c.textContent = 'Indisponível de momento.'; });
         }
     });
 
-    //Scroll sideways
-    document.addEventListener('DOMContentLoaded', () => {
-        const slider = document.querySelector('.wrapper-next-game');
-        if (!slider) {
-            console.warn('.wrapper-next-game not found');
-            return;
-        }
-
+    /* ---------- Scroll sideways (drag + mouse wheel) ---------- */
+    function makeSlider(slider) {
         let isDown = false;
         let startX = 0;
         let startScroll = 0;
@@ -109,7 +119,7 @@ $(document).ready(function () {
 
         slider.style.cursor = 'grab';
 
-        /* ---------- Drag with the mouse ---------- */
+        // Drag with the mouse
         slider.addEventListener('mousedown', (e) => {
             if (e.button !== 0) return;
             isDown = true;
@@ -137,7 +147,7 @@ $(document).ready(function () {
         window.addEventListener('mouseup', stopDrag);
         window.addEventListener('blur', stopDrag);
 
-        /* ---------- Mouse wheel scrolls sideways ---------- */
+        // Mouse wheel scrolls sideways
         slider.addEventListener('wheel', (e) => {
             // Trackpads that already scroll horizontally: leave them alone
             if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -164,15 +174,20 @@ $(document).ready(function () {
             }, 150);
         }, { passive: false });
 
-        /* ---------- Misc ---------- */
+        // Misc
         slider.addEventListener('selectstart', (e) => e.preventDefault());
         slider.addEventListener('dragstart', (e) => e.preventDefault());
 
+        // Don't trigger clicks/links after a drag
         slider.addEventListener('click', (e) => {
             if (moved) {
                 e.preventDefault();
                 e.stopPropagation();
             }
         }, true);
-    });
+    }
+
+    document
+        .querySelectorAll('.wrapper-next-games, .wrapper-last-results')
+        .forEach(makeSlider);
 });

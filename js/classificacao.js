@@ -1,28 +1,44 @@
-//classificação
 /*
 classificacao.js
-Reads the published Google Sheet (CSV) and fills <table id="classificacao">.
+Fills every <table data-escalao="..."> with the standings of the matching
+Google Sheet tab (published as CSV).
 
-Sheet columns (row 1 = headers): Pos | Equipa | Pontos | Nota
-"Nota" is optional (e.g. "menos 1 jogo").
-
-Needs PapaParse loaded BEFORE this file:
-<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+Needs PapaParse loaded BEFORE this file.
 */
 (function () {
     const CONFIG = {
-        csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRjImbPiEfWvutHhctLTSjf3uAM9A_HX61AK0V6YZymughSpwdMjZXP3jo4IoBQ6rfORSDdTACBjYxa/pub?output=csv',
-        tabela: '#classificacao',
-        // Highlight any team whose name contains a word close to this (typo-tolerant)
+        // Published base URL (everything before "?")
+        baseUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRjImbPiEfWvutHhctLTSjf3uAM9A_HX61AK0V6YZymughSpwdMjZXP3jo4IoBQ6rfORSDdTACBjYxa/pub',
+
+        // escalao name (used in data-escalao) -> gid of the tab
+        tabs: {
+            seniores: '0',
+            petizes: '408214014',
+            traquinas: '1074354106',
+            sub12: '1473297463',
+            sub13: '1082320836',
+            iniciados: '357023783',
+            juvenis: '1768303047',
+            juniores: '1758989728',
+            masters: '1906135005',
+            veteranos: '2143326384',
+            walkingfootball: '302830140'
+        },
+
+        tabela: 'table[data-escalao]',
         palavraDestaque: 'canicense',
         maxErros: 2
     };
 
+    function csvUrl(gid) {
+        return CONFIG.baseUrl + '?gid=' + gid + '&single=true&output=csv';
+    }
+
     function normalizar(txt) {
         return String(txt)
             .toLowerCase()
-            .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // remove accents
-            .replace(/[^a-z0-9\s]/g, ' ')                      // remove punctuation
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9\s]/g, ' ')
             .replace(/\s+/g, ' ')
             .trim();
     }
@@ -52,9 +68,7 @@ Needs PapaParse loaded BEFORE this file:
 
     function criarLinha(row) {
         const tr = document.createElement('tr');
-        if (eNossaEquipa(row.Equipa)) {
-            tr.className = 'destaque';
-        }
+        if (eNossaEquipa(row.Equipa)) tr.className = 'destaque';
 
         const tdPos = document.createElement('td');
         tdPos.textContent = row.Pos + '.º';
@@ -74,17 +88,18 @@ Needs PapaParse loaded BEFORE this file:
         return tr;
     }
 
-    function carregar() {
-        const tabela = document.querySelector(CONFIG.tabela);
-        if (!tabela) return; // esta página não tem classificação: nada a fazer
-
-        if (typeof Papa === 'undefined') {
-            console.error('classificacao.js: PapaParse não está carregado (verifique a ordem dos <script>).');
-            return;
-        }
+    function preencher(tabela) {
+        const escalao = normalizar(tabela.dataset.escalao).replace(/ /g, '');
+        const gid = CONFIG.tabs[escalao];
         const tbody = tabela.tBodies[0] || tabela.createTBody();
 
-        Papa.parse(CONFIG.csvUrl, {
+        if (gid === undefined) {
+            console.error('classificacao.js: escalão desconhecido "' + tabela.dataset.escalao + '"');
+            tbody.innerHTML = '<tr><td colspan="3">Classificação indisponível.</td></tr>';
+            return;
+        }
+
+        Papa.parse(csvUrl(gid), {
             download: true,
             header: true,
             skipEmptyLines: true,
@@ -95,10 +110,21 @@ Needs PapaParse loaded BEFORE this file:
                 tbody.replaceChildren(...linhas.map(criarLinha));
             },
             error: function (err) {
-                console.error('Erro ao carregar a classificação:', err);
+                console.error('Erro ao carregar a classificação (' + escalao + '):', err);
                 tbody.innerHTML = '<tr><td colspan="3">Não foi possível carregar a classificação.</td></tr>';
             }
         });
+    }
+
+    function carregar() {
+        const tabelas = document.querySelectorAll(CONFIG.tabela);
+        if (!tabelas.length) return;
+
+        if (typeof Papa === 'undefined') {
+            console.error('classificacao.js: PapaParse não está carregado.');
+            return;
+        }
+        tabelas.forEach(preencher);
     }
 
     if (document.readyState === 'loading') {

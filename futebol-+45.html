@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Informações sobre o Grupo Recreativo Cruzado Canicense e a sua história.">
+    <meta name="description" content="Próximos jogos, últimos resultados e classificação dos Veteranos +45.">
     <title>GRCC - Clube</title>
     <!-- Social -->
     <meta property="og:title" content="G. R. C. Canicense">
-    <meta property="og:description" content="Informações sobre o Grupo Recreativo Cruzado Canicense e a sua história.">
+    <meta property="og:description" content="Próximos jogos, últimos resultados e classificação dos Veteranos +45.">
     <meta property="og:image" content="https://diogofreitascastro.github.io/GRCCanicense/images/GRCC_thumb.jpg">
     <meta property="og:url" content="https://diogofreitascastro.github.io/GRCCanicense/">
     <!-- favicon -->
@@ -30,14 +30,14 @@
         <div class="section-container">
             <section class="section-wrapper next-games">
                 <h2>Próximos jogos</h2>
-                <div id="jogos" class="wrapper-next-games"></div>
+                <div id="jogos" class="wrapper-next-games" data-escalao="Veteranos"></div>
             </section>
         </div>
 
         <div class="section-container">
             <section class="section-wrapper last-results">
                 <h2>Últimos Resultados</h2>
-                <div id="resultados" class="wrapper-last-results"></div>
+                <div id="resultados" class="wrapper-last-results" data-escalao="Veteranos"></div>
             </section>
         </div>
 
@@ -45,10 +45,10 @@
             <section class="section-wrapper ranking">
                 <h2>Classificação</h2>
                 <h3>1º Divisão A.F.</h3>
-                <table class="classificacao" id="classificacao">
+                <table class="classificacao" data-escalao="veteranos">
                     <thead>
                         <tr>
-                            <th>Posição</th>
+                            <th>Pos.</th>
                             <th>Equipa</th>
                             <th>Pontos</th>
                         </tr>

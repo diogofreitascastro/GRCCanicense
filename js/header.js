@@ -17,7 +17,6 @@ const menuItems = [
     {
         title: "Futebol",
         submenu: [
-            { title: "Futebol (geral)", url: "futebol.html" },
             { title: "Seniores", url: "futebol-Seniores.html" },
             { title: "Petizes | Sub-7", url: "futebol-Sub-7.html" },
             { title: "Traquinas | Sub-9", url: "futebol-Sub-9.html" },

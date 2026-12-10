@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Próximos jogos, últimos resultados e classificação dos Petizes Sub-7.">
+    <title>GRCC - Petizes</title>
+    <!-- Social -->
+    <meta property="og:title" content="G. R. C. Canicense">
+    <meta property="og:description" content="Próximos jogos, últimos resultados e classificação dos Petizes Sub-7.">
+    <meta property="og:image" content="https://diogofreitascastro.github.io/GRCCanicense/images/GRCC_thumb.jpg">
+    <meta property="og:url" content="https://diogofreitascastro.github.io/GRCCanicense/">
+    <!-- favicon -->
+    <link rel="icon" type="image/png" href="favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="GRCC" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <link rel="stylesheet" href="css/foundation.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+    <header id="header"></header>
+    <main>
+        <div class="section-container">
+            <section class="section-wrapper next-games">
+                <h2>Próximos jogos</h2>
+                <div id="jogos" class="wrapper-next-games" data-escalao="petizes"></div>
+            </section>
+        </div>
+
+        <div class="section-container">
+            <section class="section-wrapper last-results">
+                <h2>Últimos Resultados</h2>
+                <div id="resultados" class="wrapper-last-results" data-escalao="petizes"></div>
+            </section>
+        </div>
+
+        <div class="section-container">
+            <section class="section-wrapper ranking">
+                <h2>Classificação</h2>
+                <h3>1º Divisão A.F.</h3>
+                <table class="classificacao" data-escalao="petizes">
+                    <thead>
+                        <tr>
+                            <th>Pos.</th>
+                            <th>Equipa</th>
+                            <th>Pontos</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div class="section-container footer">
+            <section class="section-wrapper footer2">
+                <div class="sponsors-grid">
+                    <div class="fixed-sponsors">
+                        <img src="images/sponsors/HOSPITALDALUZ.png" alt="Hospital da Luz">
+                        <img src="images/sponsors/01_CONCORENCIA.png" alt="Concorência">
+                        <img src="images/sponsors/TACOBELL_WHITE.svg" alt="Taco Bell">
+                    </div>
+                    <div class="sponsors-wrapper">
+                        <ul id="sponsors"></ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </footer>
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="js/jquery.js"></script>
+    <script src="js/vendor.js"></script>
+    <script src="js/foundation.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/futebol.js"></script>
+    <script src="js/classificacao.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/footer.js"></script>
+</body>
+
+</html>
