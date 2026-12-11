@@ -200,9 +200,12 @@ body {
 		padding: 20px 80px;
 	}
 
+	h2.title-with-bar {
+		@include title-with-bar;
+	}
+
 	h2 {
 		@include h2;
-		text-transform: uppercase;
 	}
 
 	&:first-child {
@@ -235,6 +238,16 @@ body {
 
 		@include mediumScreen {
 			max-width: 1400px;
+		}
+
+		h2.center-big {
+			@include big-title;
+		}
+
+		h3 {
+			font-size: 1.2em;
+			text-align: left;
+			margin-bottom: 10px;
 		}
 	}
 

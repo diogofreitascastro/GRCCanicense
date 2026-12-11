@@ -427,10 +427,36 @@ body {
     padding: 20px 80px;
   }
 }
+.section-container h2.title-with-bar {
+  font-size: 1.25rem;
+  text-align: left;
+  margin-bottom: 20px;
+  position: relative;
+}
+@media (min-width: 768px) {
+  .section-container h2.title-with-bar {
+    font-size: 1.5rem;
+  }
+}
+@media (min-width: 992px) {
+  .section-container h2.title-with-bar {
+    font-size: 1.75rem;
+  }
+}
+.section-container h2.title-with-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  background: #0f8fc6;
+  height: 5px;
+  width: 50px;
+}
 .section-container h2 {
   text-align: left;
   font-size: 1rem;
   margin-bottom: 10px;
+  text-transform: uppercase;
 }
 @media (min-width: 768px) {
   .section-container h2 {
@@ -439,11 +465,8 @@ body {
 }
 @media (min-width: 992px) {
   .section-container h2 {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
-}
-.section-container h2 {
-  text-transform: uppercase;
 }
 .section-container:first-child {
   padding-top: 30px;
@@ -479,6 +502,20 @@ body {
   .section-container .section-wrapper {
     max-width: 1400px;
   }
+}
+.section-container .section-wrapper h2.center-big {
+  font-size: 1.5em;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .section-container .section-wrapper h2.center-big {
+    font-size: 2em;
+  }
+}
+.section-container .section-wrapper h3 {
+  font-size: 1.2em;
+  text-align: left;
+  margin-bottom: 10px;
 }
 .section-container .grid {
   display: -ms-grid;
@@ -1342,29 +1379,6 @@ table.classificacao tbody tr:nth-child(even) {
   background-color: #f1f1f1;
 }
 
-.section-wrapper h2 {
-  text-align: left;
-  font-size: 1.5em;
-}
-@media (min-width: 768px) {
-  .section-wrapper h2 {
-    font-size: 2em;
-  }
-}
-.section-wrapper h3 {
-  font-size: 1.2em;
-  text-align: left;
-  margin-bottom: 10px;
-}
-.section-wrapper.socio-wrapper h2#socios {
-  font-size: 2em;
-  text-align: center;
-}
-@media (min-width: 768px) {
-  .section-wrapper.socio-wrapper h2#socios {
-    font-size: 3em;
-  }
-}
 .section-wrapper .beneficios-wrapper {
   display: -ms-grid;
   display: grid;
@@ -1816,6 +1830,7 @@ table.classificacao tbody tr:nth-child(even) {
   text-align: left;
   font-size: 1rem;
   margin-bottom: 10px;
+  text-transform: uppercase;
 }
 @media (min-width: 768px) {
   .section-wrapper.noticias .noticias-mes {
@@ -1824,7 +1839,7 @@ table.classificacao tbody tr:nth-child(even) {
 }
 @media (min-width: 992px) {
   .section-wrapper.noticias .noticias-mes {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
 }
 .section-wrapper.noticias .noticias-mes {

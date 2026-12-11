@@ -19,6 +19,7 @@ $footer-xlarge: 90px;
     font-family: Gilroy-Regular;
     src: url('../Gilroy-Regular.ttf');
 }
+
 @font-face {
     font-family: Gilroy-Bold;
     src: url('../Gilroy-Bold.ttf');
@@ -34,9 +35,11 @@ $footer-xlarge: 90px;
 
 @mixin paragraph {
     font-size: .8rem;
+
     @include mediumScreen {
         font-size: .9rem;
     }
+
     @include largeScreen {
         font-size: 1rem;
     }
@@ -44,9 +47,11 @@ $footer-xlarge: 90px;
 
 @mixin filters {
     font-size: .75rem;
+
     @include mediumScreen {
         font-size: .8rem;
     }
+
     @include largeScreen {
         font-size: .9rem;
     }
@@ -67,6 +72,14 @@ $footer-xlarge: 90px;
     }
 }
 
+@mixin big-title {
+    font-size: 1.5em;
+    text-align: center;
+
+    @include mediumScreen {
+        font-size: 2em;
+    }
+}
 
 @mixin title-with-bar {
     font-size: 1.25rem;
@@ -77,33 +90,34 @@ $footer-xlarge: 90px;
     @include mediumScreen {
         font-size: 1.5rem;
     }
-    
+
     @include largeScreen {
         font-size: 1.75rem;
     }
 
     &::after {
-		content: "";
-		position: absolute;
-		left: 0;
-		bottom: -8px;
-		background: $bloo;
-		height: 5px;
-		width: 50px;
-	}
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        background: $lightbloo;
+        height: 5px;
+        width: 50px;
+    }
 }
 
 @mixin h2 {
     text-align: left;
     font-size: 1rem;
     margin-bottom: 10px;
+    text-transform: uppercase;
 
     @include mediumScreen {
         font-size: 1.1rem;
     }
 
     @include largeScreen {
-        font-size: 1.3rem;
+        font-size: 1.25rem;
     }
 }
 
@@ -112,34 +126,46 @@ $footer-xlarge: 90px;
     .random-cmyk {
         transition: color .25s ease !important;
     }
+
     .cyan {
         color: $cyan;
     }
+
     .magenta {
         color: $magenta;
     }
+
     .yellow {
         color: $yellow;
     }
 }
+
 @mixin cmyk-ul-li-a-hovers {
     ul {
         display: flex;
         align-items: center;
+
         li {
             margin-right: 20px;
-            a, a:link, a:visited {
+
+            a,
+            a:link,
+            a:visited {
                 color: $bg-color;
             }
+
             a.hover-cyan:hover {
                 color: $cyan;
             }
+
             a.hover-magenta:hover {
                 color: $magenta;
             }
+
             a.hover-yellow:hover {
                 color: $yellow;
             }
+
             &:last-child {
                 margin: 0;
             }
@@ -164,7 +190,8 @@ $smOnlyScreen: 575px;
 $mdScreen: 768px;
 $lgScreen: 992px;
 $xlScreen: 1200px;
-$xxlScreen: 1921px; /*edited*/
+$xxlScreen: 1921px;
+/*edited*/
 
 
 /*
@@ -172,69 +199,73 @@ $xxlScreen: 1921px; /*edited*/
 */
 
 @mixin iphone6 {
-  /* iphone 6, 6s, 7, 8 */
-  @media only screen and (min-device-width: 375px) and (max-device-height: 667px) and (-webkit-device-pixel-ratio: 2) {
-    @content;
-  }
+
+    /* iphone 6, 6s, 7, 8 */
+    @media only screen and (min-device-width: 375px) and (max-device-height: 667px) and (-webkit-device-pixel-ratio: 2) {
+        @content;
+    }
 }
 
 @mixin iphoneX {
-  /*  iPhone X  */
-  @media only screen
-  and (device-width : 375px)
-  and (device-height : 812px)
-  and (-webkit-device-pixel-ratio : 3) {
-    @content;
-  }
+
+    /*  iPhone X  */
+    @media only screen and (device-width : 375px) and (device-height : 812px) and (-webkit-device-pixel-ratio : 3) {
+        @content;
+    }
 }
 
 @mixin iphoneXR {
-  /* iphone XR */
-  @media only screen and (min-device-width : 414px) and (max-device-height : 896px) and (-webkit-device-pixel-ratio : 2) {
-    @content;
-  }
+
+    /* iphone XR */
+    @media only screen and (min-device-width : 414px) and (max-device-height : 896px) and (-webkit-device-pixel-ratio : 2) {
+        @content;
+    }
 }
+
 @mixin iphoneXS {
-  /* iphone XS */
-  @media only screen and (min-device-width : 375px) and (max-device-height : 812px) and (-webkit-device-pixel-ratio : 3) {
-    @content;
-  }
+
+    /* iphone XS */
+    @media only screen and (min-device-width : 375px) and (max-device-height : 812px) and (-webkit-device-pixel-ratio : 3) {
+        @content;
+    }
 }
+
 @mixin iphoneXSMax {
-  /* iphone XS Max */
-  @media only screen and (min-device-width : 414px) and (max-device-height : 896px) and (-webkit-device-pixel-ratio : 3) {
-    @content;
-  }
+
+    /* iphone XS Max */
+    @media only screen and (min-device-width : 414px) and (max-device-height : 896px) and (-webkit-device-pixel-ratio : 3) {
+        @content;
+    }
 }
 
 /*  Non mobile first for specific scenarios where elements shouldn't be displayed on mobile */
 @mixin onlyMobile {
-  @media (max-width: #{$smOnlyScreen}) {
-    @content;
-  }
+    @media (max-width: #{$smOnlyScreen}) {
+        @content;
+    }
 }
 
 /*  Mobile Visibility classes */
 @mixin mediumScreen {
-  @media (min-width: #{$mdScreen}) {
-    @content;
-  }
+    @media (min-width: #{$mdScreen}) {
+        @content;
+    }
 }
 
 @mixin largeScreen {
-  @media (min-width: #{$lgScreen}) {
-    @content;
-  }
+    @media (min-width: #{$lgScreen}) {
+        @content;
+    }
 }
 
 @mixin xlargeScreen {
-  @media (min-width: #{$xlScreen}) {
-    @content;
-  }
+    @media (min-width: #{$xlScreen}) {
+        @content;
+    }
 }
 
 @mixin xxl {
-  @media (min-width: #{$xxlScreen}) {
-    @content;
-  }
+    @media (min-width: #{$xxlScreen}) {
+        @content;
+    }
 }

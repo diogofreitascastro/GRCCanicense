@@ -18,13 +18,10 @@ const menuItems = [
         title: "Futebol",
         submenu: [
             { title: "Seniores", url: "futebol-Seniores.html" },
-            { title: "Petizes | Sub-7", url: "futebol-Sub-7.html" },
-            { title: "Traquinas | Sub-9", url: "futebol-Sub-9.html" },
-            { title: "Sub-12", url: "futebol-Sub-12.html" },
-            { title: "Sub-13", url: "futebol-Sub-13.html" },
-            { title: "Iniciados | Sub-15", url: "futebol-Sub-15.html" },
-            { title: "Juvenis | Sub-17", url: "futebol-Sub-17.html" },
-            { title: "Juniores | Sub-19", url: "futebol-Sub-19.html" },
+            { title: "Infantis | Sub 12 e Sub 13", url: "futebol-Sub-12-e-13.html" },
+            { title: "Iniciados | Sub 15", url: "futebol-Sub-15.html" },
+            { title: "Juvenis | Sub 17", url: "futebol-Sub-17.html" },
+            { title: "Juniores | Sub 19", url: "futebol-Sub-19.html" },
             { title: "Masters | +35", url: "futebol-+35.html" },
             { title: "Veteranos | +45", url: "futebol-+45.html" },
             { title: "Walking Football | +55", url: "futebol-+55.html" }
