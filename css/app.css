@@ -2060,8 +2060,7 @@ table.classificacao tbody tr:nth-child(even) {
   background: rgb(241.2, 248.1, 244.075);
 }
 .cal-day--today {
-  -webkit-box-shadow: inset 0 0 0 2px #f5a623;
-          box-shadow: inset 0 0 0 2px #f5a623;
+  border-color: #f5a623;
 }
 
 .cal-day-number {
@@ -2076,6 +2075,7 @@ table.classificacao tbody tr:nth-child(even) {
   font-weight: 700;
   font-size: 0.95rem;
   color: #6b7280;
+  border-bottom: 1px solid #e2e5e9;
 }
 .cal-day--has-games .cal-day-number {
   color: #1D2756;

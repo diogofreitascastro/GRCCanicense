@@ -5,7 +5,7 @@
 // Em app.scss: @use 'calendario';
 
 // Ajusta estas cores às do teu site (ou troca por @use 'variables' as *;)
-$cal-primary: #1D2756 !default;
+$cal-primary: $bloo !default;
 $cal-primary-light: #e7f3ec !default;
 $cal-text: #1d1d1f !default;
 $cal-muted: #6b7280 !default;
@@ -130,7 +130,7 @@ $cal-mobile: 768px !default;
     }
 
     &--today {
-        box-shadow: inset 0 0 0 2px $cal-today;
+        border-color: $cal-today;
     }
 }
 
@@ -145,6 +145,7 @@ $cal-mobile: 768px !default;
     font-weight: 700;
     font-size: 0.95rem;
     color: $cal-muted;
+    border-bottom: 1px solid $cal-border;
 
     .cal-day--has-games & {
         color: $cal-primary;
