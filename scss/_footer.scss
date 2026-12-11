@@ -202,8 +202,6 @@ footer {
             grid-gap: 10px;
             font-size: 0.4rem;
 
-            border-right: 1px solid rgba($bg-color, 0.15);
-
             @include mediumScreen {
                 height: 20px;
 

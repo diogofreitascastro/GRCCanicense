@@ -2474,7 +2474,6 @@ footer .footer-extras ul.dev {
           flex-flow: row;
   grid-gap: 10px;
   font-size: 0.4rem;
-  border-right: 1px solid rgba(241, 241, 241, 0.15);
 }
 @media (min-width: 768px) {
   footer .footer-extras ul.dev {
