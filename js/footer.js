@@ -14,11 +14,11 @@
         <div class="section-container footer">
             <section class="section-wrapper footer2">
                 <div class="sponsors-grid">
-                    <div class="fixed-sponsors">
+                    <!--<div class="fixed-sponsors">
                         <img src="images/sponsors/HOSPITALDALUZ.png" alt="Hospital da Luz">
                         <img src="images/sponsors/01_CONCORENCIA.png" alt="Concorência">
                         <img src="images/sponsors/TACOBELL_WHITE.svg" alt="Taco Bell">
-                    </div>
+                    </div>-->
                     <div class="sponsors-wrapper">
                         <ul id="sponsors"></ul>
                     </div>
