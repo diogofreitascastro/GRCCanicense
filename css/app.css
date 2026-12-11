@@ -486,12 +486,12 @@ body {
 }
 @media (min-width: 992px) {
   .section-container:last-child {
-    padding-bottom: 140px;
+    padding-bottom: 150px;
   }
 }
 @media (min-width: 1200px) {
   .section-container:last-child {
-    padding-bottom: 145px;
+    padding-bottom: 140px;
   }
 }
 .section-container .section-wrapper {
@@ -1002,12 +1002,12 @@ main .carousel::after {
 }
 @media (min-width: 992px) {
   main .carousel {
-    height: calc(100vh - 80px - 90px);
+    height: calc(100vh - 80px - 100px);
   }
 }
 @media (min-width: 1200px) {
   main .carousel {
-    height: calc(100vh - 80px - 95px);
+    height: calc(100vh - 80px - 90px);
   }
 }
 main .carousel .slide {
@@ -2144,19 +2144,9 @@ footer .footer-extras ul.dev {
   grid-gap: 10px;
   font-size: 0.4rem;
 }
-@media (min-width: 768px) {
-  footer .footer-extras ul.dev {
-    font-size: 0.5rem;
-  }
-}
 @media (min-width: 992px) {
   footer .footer-extras ul.dev {
-    font-size: 0.7rem;
-  }
-}
-@media (min-width: 1200px) {
-  footer .footer-extras ul.dev {
-    font-size: initial;
+    font-size: 0.6rem;
   }
 }
 footer .footer-extras ul.dev li {
@@ -2165,6 +2155,11 @@ footer .footer-extras ul.dev li {
 }
 footer .footer-extras ul.dev li:last-child {
   border: none;
+}
+@media (min-width: 768px) {
+  footer .footer-extras ul.dev li:last-child {
+    border-right: 2px solid rgba(241, 241, 241, 0.15);
+  }
 }
 footer .footer-extras ul.livros {
   -ms-grid-row: 1;
@@ -2188,7 +2183,11 @@ footer .footer-extras ul.livros {
   footer .footer-extras ul.livros {
     padding: 0 20px;
     border-right: 2px solid rgba(241, 241, 241, 0.15);
-    border-left: 2px solid rgba(241, 241, 241, 0.15);
+  }
+}
+@media (min-width: 992px) {
+  footer .footer-extras ul.livros {
+    font-size: 0.6rem;
   }
 }
 @media (min-width: 1200px) {
