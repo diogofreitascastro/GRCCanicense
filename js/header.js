@@ -28,6 +28,10 @@ const menuItems = [
         ]
     },
     {
+        title: "Treinos",
+        url: "treinos.html"
+    },
+    {
         title: "Notícias",
         url: "noticias.html"
     },
