@@ -28,8 +28,12 @@ const menuItems = [
         ]
     },
     {
-        title: "Treinos",
-        url: "treinos.html"
+        title: "Agenda",
+        submenu: [
+            { title: "Treinos", url: "treinos.html" },
+            { title: "Calendário", url: "calendario.html" },
+            { title: "Eventos", url: "eventos.html" }
+        ]
     },
     {
         title: "Notícias",

@@ -1,0 +1,279 @@
+@use "variables" as *;
+
+// _calendario.scss
+// Estilos do calendário de jogos (calendario-jogos.js)
+// Em app.scss: @use 'calendario';
+
+// Ajusta estas cores às do teu site (ou troca por @use 'variables' as *;)
+$cal-primary: #1D2756 !default;
+$cal-primary-light: #e7f3ec !default;
+$cal-text: #1d1d1f !default;
+$cal-muted: #6b7280 !default;
+$cal-border: #e2e5e9 !default;
+$cal-bg: #fff !default;
+$cal-today: #f5a623 !default;
+$cal-radius: 10px !default;
+$cal-day-height: 170px !default; // altura fixa de cada dia
+$cal-mobile: 768px !default;
+
+.calendar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px 48px;
+    color: $cal-text;
+}
+
+/* ---------- Cabeçalho (‹ Mês Ano ›) ---------- */
+.cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.cal-title {
+    margin: 0;
+    font-size: 1.6rem;
+    text-align: center;
+    flex: 1;
+}
+
+.cal-nav {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: $cal-primary;
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+
+    &:hover:not(:disabled) {
+        transform: scale(1.08);
+    }
+
+    &:disabled {
+        opacity: 0.25;
+        cursor: not-allowed;
+    }
+}
+
+/* ---------- Dias da semana ---------- */
+.cal-weekdays,
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.cal-weekdays {
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.cal-weekday {
+    padding: 8px 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $cal-muted;
+}
+
+/* ---------- Grelha ---------- */
+.cal-grid {
+    gap: 6px;
+}
+
+.cal-day {
+    height: $cal-day-height;
+    padding: 6px;
+    background: $cal-bg;
+    border: 1px solid $cal-border;
+    border-radius: $cal-radius;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    // Vários jogos no mesmo dia: a célula mantém a altura e faz scroll
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    // Barra de scroll sempre visível (também no macOS)
+    scrollbar-width: thin;
+    scrollbar-color: rgba($cal-primary, 0.5) transparent;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba($cal-primary, 0.5);
+        border-radius: 3px;
+    }
+
+    &--empty {
+        background: transparent;
+        border-color: transparent;
+    }
+
+    &--has-games {
+        border-color: $cal-primary;
+        background: lighten($cal-primary-light, 3%);
+    }
+
+    &--today {
+        box-shadow: inset 0 0 0 2px $cal-today;
+    }
+}
+
+.cal-day-number {
+    position: sticky;
+    top: -6px; // compensa o padding da célula
+    z-index: 1;
+    flex-shrink: 0;
+    margin: -6px -6px 0;
+    padding: 6px;
+    background: inherit; // mantém a cor do dia por trás do número
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: $cal-muted;
+
+    .cal-day--has-games & {
+        color: $cal-primary;
+    }
+}
+
+/* ---------- Cartão de jogo ---------- */
+.cal-game {
+    flex-shrink: 0; // sem isto os cartões encolhem em vez de a célula fazer scroll
+    padding: 6px;
+    background: $cal-bg;
+    border: 1px solid $cal-border;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+
+    &--played {
+        opacity: 0.8;
+
+        .cal-middle {
+            color: $cal-primary;
+        }
+    }
+}
+
+.cal-hora {
+    margin-bottom: 4px;
+    font-weight: 700;
+    color: $cal-primary;
+}
+
+.cal-teams {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    img {
+        width: 28px;
+        height: 28px;
+        object-fit: contain;
+    }
+}
+
+.cal-middle {
+    min-width: 28px;
+    font-weight: 800;
+    font-size: 0.8rem;
+}
+
+.cal-names {
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.cal-escalao,
+.cal-pavilhao {
+    margin-top: 2px;
+    color: $cal-muted;
+}
+
+.cal-empty {
+    grid-column: 1 / -1;
+    padding: 32px 0;
+    text-align: center;
+    color: $cal-muted;
+}
+
+/* ---------- Jogos sem data ---------- */
+.cal-undated {
+    margin-top: 32px;
+
+    h3 {
+        margin-bottom: 12px;
+    }
+
+    .cal-game {
+        display: inline-block;
+        width: 220px;
+        margin: 0 8px 8px 0;
+        vertical-align: top;
+    }
+}
+
+/* ---------- Mobile: passa a lista (só dias com jogos) ---------- */
+@media (max-width: $cal-mobile) {
+    .cal-weekdays {
+        display: none;
+    }
+
+    .cal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cal-day {
+        height: auto;
+        overflow: visible;
+
+        // esconde dias sem jogos e dias de preenchimento
+        &:not(.cal-day--has-games) {
+            display: none;
+        }
+    }
+
+    .cal-day-number {
+        font-size: 1.05rem;
+
+        // "Sáb 14"
+        &::before {
+            content: attr(data-weekday) ' ';
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+    }
+
+    .cal-game {
+        font-size: 0.85rem;
+    }
+
+    .cal-teams img {
+        width: 36px;
+        height: 36px;
+    }
+
+    // sem jogos no mês, o aviso tem de aparecer
+    .cal-empty {
+        display: block;
+    }
+}

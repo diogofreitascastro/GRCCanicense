@@ -71,12 +71,18 @@ $(document).ready(function () {
 
     /* ---------- Render (filters by data-escalao if present) ---------- */
     function render(container, rows, middle, emptyMsg) {
-        // Only keep rows for this container's escalão (if it has one).
-        // Ignores case, hyphens and spaces: data-escalao="Sub7" matches
-        // "Sub-7" and "Petizes | Sub-7", but not "Sub-17".
-        const wanted = key(container.dataset.escalao);
-        const list = wanted
-            ? rows.filter((row) => key(row.escalao).includes(wanted))
+        // data-escalao can hold one value ("sub12") or several separated
+        // by commas ("sub12, sub13"). A row is kept if it matches ANY of them.
+        // Ignores case, hyphens and spaces: "Sub7" matches "Sub-7" and
+        // "Petizes | Sub-7", but not "Sub-17".
+        const wanted = (container.dataset.escalao ?? '')
+            .split(',')
+            .map(key)
+            .filter(Boolean);
+
+        const list = wanted.length
+            ? rows.filter((row) =>
+                wanted.some((w) => key(row.escalao).includes(w)))
             : rows;
 
         container.innerHTML = '';
@@ -113,13 +119,12 @@ $(document).ready(function () {
         }
     });
 
-    /* ---------- Scroll sideways (drag + mouse wheel) ---------- */
+    /* ---------- Scroll sideways (drag only) ---------- */
     function makeSlider(slider) {
         let isDown = false;
         let startX = 0;
         let startScroll = 0;
         let moved = false;
-        let wheelTimeout;
 
         slider.style.cursor = 'grab';
 
@@ -150,33 +155,6 @@ $(document).ready(function () {
         };
         window.addEventListener('mouseup', stopDrag);
         window.addEventListener('blur', stopDrag);
-
-        // Mouse wheel scrolls sideways
-        slider.addEventListener('wheel', (e) => {
-            // Trackpads that already scroll horizontally: leave them alone
-            if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-
-            const maxScroll = slider.scrollWidth - slider.clientWidth;
-            const atStart = slider.scrollLeft <= 0 && e.deltaY < 0;
-            const atEnd = slider.scrollLeft >= maxScroll - 1 && e.deltaY > 0;
-
-            // At either end, let the page scroll vertically as normal
-            if (atStart || atEnd) return;
-
-            e.preventDefault();
-
-            // Firefox can report the wheel in lines instead of pixels
-            const delta = e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY;
-
-            // Snap fights small wheel steps, so turn it off while scrolling
-            slider.style.scrollSnapType = 'none';
-            slider.scrollLeft += delta;
-
-            clearTimeout(wheelTimeout);
-            wheelTimeout = setTimeout(() => {
-                slider.style.scrollSnapType = '';
-            }, 150);
-        }, { passive: false });
 
         // Misc
         slider.addEventListener('selectstart', (e) => e.preventDefault());

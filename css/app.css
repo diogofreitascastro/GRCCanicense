@@ -477,7 +477,7 @@ body {
   }
 }
 .section-container:last-child {
-  padding-bottom: 140px;
+  padding-bottom: 130px;
 }
 @media (min-width: 768px) {
   .section-container:last-child {
@@ -594,6 +594,11 @@ header .main-menu .main-menu-left * {
       -ms-flex-align: center;
           align-items: center;
 }
+@media (min-width: 768px) {
+  header .main-menu .main-menu-left * {
+    height: 100%;
+  }
+}
 header .main-menu .main-menu-left .main-menu-left-1 {
   margin-right: 30px;
 }
@@ -616,6 +621,8 @@ header .main-menu .main-menu-left .main-menu-left-1 a {
 }
 header .main-menu .main-menu-left .main-menu-left-1 a img {
   padding: 10px 10px 10px 0;
+  max-height: 100%;
+  height: initial;
 }
 header .main-menu .main-menu-left .main-menu-left-2 {
   display: -webkit-box;
@@ -983,7 +990,7 @@ main .carousel-wrapper.fade-out {
 main .carousel {
   position: relative;
   width: 100%;
-  height: calc(100vh - 80px - 110px);
+  height: calc(100vh - 80px - 100px);
   overflow: hidden;
   background: #1D2756;
 }
@@ -1930,6 +1937,270 @@ table.classificacao tbody tr:nth-child(even) {
   grid-column: 1/-1;
 }
 
+.calendar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+  color: #1d1d1f;
+}
+
+/* ---------- Cabeçalho (‹ Mês Ano ›) ---------- */
+.cal-header {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.cal-title {
+  margin: 0;
+  font-size: 1.6rem;
+  text-align: center;
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+}
+
+.cal-nav {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #1D2756;
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-transition: opacity 0.2s, -webkit-transform 0.2s;
+  transition: opacity 0.2s, -webkit-transform 0.2s;
+  transition: opacity 0.2s, transform 0.2s;
+  transition: opacity 0.2s, transform 0.2s, -webkit-transform 0.2s;
+}
+.cal-nav:hover:not(:disabled) {
+  -webkit-transform: scale(1.08);
+          transform: scale(1.08);
+}
+.cal-nav:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* ---------- Dias da semana ---------- */
+.cal-weekdays,
+.cal-grid {
+  display: -ms-grid;
+  display: grid;
+  -ms-grid-columns: (minmax(0, 1fr))[7];
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.cal-weekdays {
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.cal-weekday {
+  padding: 8px 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+}
+
+/* ---------- Grelha ---------- */
+.cal-grid {
+  gap: 6px;
+}
+
+.cal-day {
+  height: 170px;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #e2e5e9;
+  border-radius: 10px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  -ms-scroll-chaining: none;
+      overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(29, 39, 86, 0.5) transparent;
+}
+.cal-day::-webkit-scrollbar {
+  width: 6px;
+}
+.cal-day::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cal-day::-webkit-scrollbar-thumb {
+  background: rgba(29, 39, 86, 0.5);
+  border-radius: 3px;
+}
+.cal-day--empty {
+  background: transparent;
+  border-color: transparent;
+}
+.cal-day--has-games {
+  border-color: #1D2756;
+  background: rgb(241.2, 248.1, 244.075);
+}
+.cal-day--today {
+  -webkit-box-shadow: inset 0 0 0 2px #f5a623;
+          box-shadow: inset 0 0 0 2px #f5a623;
+}
+
+.cal-day-number {
+  position: sticky;
+  top: -6px;
+  z-index: 1;
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  margin: -6px -6px 0;
+  padding: 6px;
+  background: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+.cal-day--has-games .cal-day-number {
+  color: #1D2756;
+}
+
+/* ---------- Cartão de jogo ---------- */
+.cal-game {
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #e2e5e9;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  text-align: center;
+  -webkit-box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.cal-game--played {
+  opacity: 0.8;
+}
+.cal-game--played .cal-middle {
+  color: #1D2756;
+}
+
+.cal-hora {
+  margin-bottom: 4px;
+  font-weight: 700;
+  color: #1D2756;
+}
+
+.cal-teams {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 6px;
+}
+.cal-teams img {
+  width: 28px;
+  height: 28px;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+.cal-middle {
+  min-width: 28px;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+
+.cal-names {
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.cal-escalao,
+.cal-pavilhao {
+  margin-top: 2px;
+  color: #6b7280;
+}
+
+.cal-empty {
+  grid-column: 1/-1;
+  padding: 32px 0;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* ---------- Jogos sem data ---------- */
+.cal-undated {
+  margin-top: 32px;
+}
+.cal-undated h3 {
+  margin-bottom: 12px;
+}
+.cal-undated .cal-game {
+  display: inline-block;
+  width: 220px;
+  margin: 0 8px 8px 0;
+  vertical-align: top;
+}
+
+/* ---------- Mobile: passa a lista (só dias com jogos) ---------- */
+@media (max-width: 768px) {
+  .cal-weekdays {
+    display: none;
+  }
+  .cal-grid {
+    -ms-grid-columns: 1fr;
+    grid-template-columns: 1fr;
+  }
+  .cal-day {
+    height: auto;
+    overflow: visible;
+  }
+  .cal-day:not(.cal-day--has-games) {
+    display: none;
+  }
+  .cal-day-number {
+    font-size: 1.05rem;
+  }
+  .cal-day-number::before {
+    content: attr(data-weekday) " ";
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+  }
+  .cal-game {
+    font-size: 0.85rem;
+  }
+  .cal-teams img {
+    width: 36px;
+    height: 36px;
+  }
+  .cal-empty {
+    display: block;
+  }
+}
 iframe {
   height: 550px;
 }
@@ -2256,7 +2527,7 @@ footer .footer-extras ul.socials li a {
           justify-content: center;
 }
 footer .footer-extras ul.socials li a img {
-  height: 20px;
+  height: 10px;
 }
 @media (min-width: 768px) {
   footer .footer-extras ul.socials li a img {
