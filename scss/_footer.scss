@@ -130,8 +130,6 @@ footer {
             @include mediumScreen {
                 flex-flow: row;
                 text-align: left;
-                padding-right: 20px;
-                border-right: 2px solid rgba($bg-color, 0.15);
             }
 
             @include xlargeScreen {
@@ -169,6 +167,7 @@ footer {
             justify-content: center;
             flex-flow: row;
             grid-gap: 10px;
+            font-size: 0.4rem;
 
             @include mediumScreen {
                 font-size: 0.5rem;
@@ -181,6 +180,15 @@ footer {
             @include xlargeScreen {
                 font-size: initial;
             }
+
+            li {
+                padding-right: 10px;
+                border-right: 2px solid rgba($bg-color, 0.15);
+
+                &:last-child {
+                    border: none;
+                }
+            }
         }
 
         ul.livros {
@@ -192,9 +200,12 @@ footer {
             grid-template-columns: repeat(4, 1fr);
             text-align: center;
             font-size: 0.4rem;
+            grid-gap: 10px;
 
             @include mediumScreen {
-                font-size: 0.5rem;
+                padding: 0 20px;
+                border-right: 2px solid rgba($bg-color, 0.15);
+                border-left: 2px solid rgba($bg-color, 0.15);
             }
 
             @include xlargeScreen {

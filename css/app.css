@@ -2098,8 +2098,6 @@ footer .footer-extras ul {
         -ms-flex-flow: row;
             flex-flow: row;
     text-align: left;
-    padding-right: 20px;
-    border-right: 2px solid rgba(241, 241, 241, 0.15);
   }
 }
 @media (min-width: 1200px) {
@@ -2144,6 +2142,7 @@ footer .footer-extras ul.dev {
       -ms-flex-flow: row;
           flex-flow: row;
   grid-gap: 10px;
+  font-size: 0.4rem;
 }
 @media (min-width: 768px) {
   footer .footer-extras ul.dev {
@@ -2160,6 +2159,13 @@ footer .footer-extras ul.dev {
     font-size: initial;
   }
 }
+footer .footer-extras ul.dev li {
+  padding-right: 10px;
+  border-right: 2px solid rgba(241, 241, 241, 0.15);
+}
+footer .footer-extras ul.dev li:last-child {
+  border: none;
+}
 footer .footer-extras ul.livros {
   -ms-grid-row: 1;
   -ms-grid-column: 1;
@@ -2172,14 +2178,17 @@ footer .footer-extras ul.livros {
   text-transform: uppercase;
   display: -ms-grid;
   display: grid;
-  -ms-grid-columns: (1fr)[4];
+  -ms-grid-columns: 1fr 10px 1fr 10px 1fr 10px 1fr;
   grid-template-columns: repeat(4, 1fr);
   text-align: center;
   font-size: 0.4rem;
+  grid-gap: 10px;
 }
 @media (min-width: 768px) {
   footer .footer-extras ul.livros {
-    font-size: 0.5rem;
+    padding: 0 20px;
+    border-right: 2px solid rgba(241, 241, 241, 0.15);
+    border-left: 2px solid rgba(241, 241, 241, 0.15);
   }
 }
 @media (min-width: 1200px) {
