@@ -9,7 +9,7 @@ $cal-primary: $bloo !default;
 $cal-primary-light: lighten($lightbloo, 55%) !default;
 $cal-text: #1d1d1f !default;
 $cal-muted: #6b7280 !default;
-$cal-border: #e2e5e9 !default;
+$cal-border: $bg-color !default;
 $cal-bg: $white !default;
 $cal-today: #f59e42 !default;
 $cal-radius: 10px !default;
