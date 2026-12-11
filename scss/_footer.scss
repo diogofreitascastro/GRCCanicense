@@ -109,23 +109,22 @@ footer {
     .footer-extras {
         margin-top: 10px;
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        grid-template-areas: "livros livros livros livros socials"
-            "dev dev dev dev dev";
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-areas: "livros livros livros"
+            "dev dev socials";
         justify-content: space-between;
         align-items: center;
+        grid-gap: 10px;
 
         @include mediumScreen {
-            display: grid;
-            grid-gap: 20px;
             flex-flow: row;
             justify-content: center;
+            grid-template-columns: repeat(5, 1fr);
             grid-template-areas: "dev livros livros livros socials";
         }
 
         ul {
             display: flex;
-            flex-flow: column;
             font-size: .8em;
 
             @include mediumScreen {
@@ -168,15 +167,19 @@ footer {
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-flow: column;
+            flex-flow: row;
+            grid-gap: 10px;
+
+            @include mediumScreen {
+                font-size: 0.5rem;
+            }
 
             @include largeScreen {
-                flex-flow: column;
+                font-size: 0.7rem;
             }
 
             @include xlargeScreen {
-                grid-gap: 20px;
-                flex-flow: row;
+                font-size: initial;
             }
         }
 
@@ -185,14 +188,13 @@ footer {
             justify-content: center;
             text-align: left;
             text-transform: uppercase;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+            font-size: 0.4rem;
 
             @include mediumScreen {
-                text-align: center;
-            }
-
-            @include largeScreen {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
+                font-size: 0.5rem;
             }
 
             @include xlargeScreen {
@@ -201,7 +203,7 @@ footer {
         }
 
         ul.socials {
-            grid-gap: 20px;
+            grid-gap: 10px;
             grid-area: socials;
             align-items: flex-end;
 
@@ -218,7 +220,7 @@ footer {
                     justify-content: center;
 
                     img {
-                        height: 30px;
+                        height: 20px;
 
                         @include mediumScreen {
                             height: 20px;
