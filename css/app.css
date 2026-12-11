@@ -2056,11 +2056,12 @@ table.classificacao tbody tr:nth-child(even) {
   border-color: transparent;
 }
 .cal-day--has-games {
-  border-color: #1D2756;
-  background: rgb(241.2, 248.1, 244.075);
+  border-color: #0f8fc6;
+  background: rgb(239.661971831, 249.5774647887, 253.838028169);
 }
 .cal-day--today {
   border-color: #f5a623;
+  background-color: rgb(253.8695652174, 244.9391304348, 230.1304347826);
 }
 
 .cal-day-number {
