@@ -1938,9 +1938,6 @@ table.classificacao tbody tr:nth-child(even) {
 }
 
 .calendar {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 16px 48px;
   color: #1d1d1f;
 }
 

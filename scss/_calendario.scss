@@ -17,9 +17,6 @@ $cal-day-height: 170px !default; // altura fixa de cada dia
 $cal-mobile: 768px !default;
 
 .calendar {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 16px 48px;
     color: $cal-text;
 }
 
