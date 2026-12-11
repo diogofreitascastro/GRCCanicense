@@ -61,7 +61,7 @@
         padding: 10px;
         display: grid;
         height: 200px;
-        background-color: #fff;
+        background-color: $white;
         grid-template-columns: repeat(5, 1fr);
         grid-template-areas: "clubtitle1 clubtitle1 vs clubtitle2 clubtitle2"
             "clubimg1 clubimg1 vs clubimg2 clubimg2"
