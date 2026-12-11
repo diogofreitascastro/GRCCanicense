@@ -1931,7 +1931,12 @@ table.classificacao tbody tr:nth-child(even) {
 }
 
 iframe {
-  height: 900px;
+  height: 550px;
+}
+@media (min-width: 768px) {
+  iframe {
+    height: 900px;
+  }
 }
 
 footer {

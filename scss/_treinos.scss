@@ -1,3 +1,9 @@
+@use "variables" as *;
+
 iframe {
-    height: 900px;
+    height: 550px;
+
+    @include mediumScreen {
+        height: 900px;
+    }
 }
