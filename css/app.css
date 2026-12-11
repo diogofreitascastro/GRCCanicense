@@ -1534,12 +1534,6 @@ table.classificacao tbody tr:nth-child(even) {
     grid-template-columns: repeat(3, 1fr);
   }
 }
-.section-wrapper.contact .contacts-wrapper .email-now,
-.section-wrapper.contact .contacts-wrapper .location,
-.section-wrapper.contact .contacts-wrapper .phone {
-  padding-left: 20px;
-  border-left: 5px solid #0f8fc6;
-}
 .section-wrapper.contact .contacts-wrapper .email-now h3,
 .section-wrapper.contact .contacts-wrapper .location h3,
 .section-wrapper.contact .contacts-wrapper .phone h3 {
