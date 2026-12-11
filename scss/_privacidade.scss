@@ -3,10 +3,6 @@
 .section-wrapper.privacidade {
     @include small-wrapper;
 
-    h2 {
-        text-align: center !important;
-    }
-
     .privacidade-wrapper {
         display: flex;
         grid-gap: 20px;

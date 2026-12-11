@@ -73,6 +73,7 @@ header {
 			.main-menu-left-2 {
 				display: flex;
 				text-transform: uppercase;
+				letter-spacing: 1px;
 
 				ul {
 					display: flex;
@@ -169,6 +170,7 @@ header {
 		transition: .2s ease;
 
 		text-transform: uppercase;
+		letter-spacing: 1px;
 
 		&.scrolled {
 			top: 60px;

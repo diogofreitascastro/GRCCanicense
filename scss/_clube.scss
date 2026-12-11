@@ -3,10 +3,6 @@
 .section-wrapper.about {
     @include small-wrapper;
 
-    h2 {
-        text-align: center !important;
-    }
-
     .about-wrapper {
         display: flex;
         grid-gap: 20px;

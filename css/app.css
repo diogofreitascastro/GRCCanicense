@@ -622,6 +622,7 @@ header .main-menu .main-menu-left .main-menu-left-2 {
   display: -ms-flexbox;
   display: flex;
   text-transform: uppercase;
+  letter-spacing: 1px;
 }
 header .main-menu .main-menu-left .main-menu-left-2 ul {
   display: -webkit-box;
@@ -710,6 +711,7 @@ header .drop-down-menu {
   -webkit-transition: 0.2s ease;
   transition: 0.2s ease;
   text-transform: uppercase;
+  letter-spacing: 1px;
 }
 header .drop-down-menu.scrolled {
   top: 60px;
@@ -1642,9 +1644,6 @@ table.classificacao tbody tr:nth-child(even) {
   max-width: 850px;
   margin: auto;
 }
-.section-wrapper.about h2 {
-  text-align: center !important;
-}
 .section-wrapper.about .about-wrapper {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -1684,9 +1683,6 @@ table.classificacao tbody tr:nth-child(even) {
   max-width: 850px;
   margin: auto;
 }
-.section-wrapper.privacidade h2 {
-  text-align: center !important;
-}
 .section-wrapper.privacidade .privacidade-wrapper {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -1721,9 +1717,6 @@ table.classificacao tbody tr:nth-child(even) {
 .section-wrapper.termos-e-condicoes {
   max-width: 850px;
   margin: auto;
-}
-.section-wrapper.termos-e-condicoes h2 {
-  text-align: center !important;
 }
 .section-wrapper.termos-e-condicoes .termos-e-condicoes-wrapper {
   display: -webkit-box;
