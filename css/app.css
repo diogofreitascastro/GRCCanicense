@@ -2075,6 +2075,7 @@ table.classificacao tbody tr:nth-child(even) {
   font-weight: 700;
   font-size: 0.95rem;
   color: #6b7280;
+  border-radius: 10px 10px 0 0;
   border-bottom: 1px solid #e2e5e9;
 }
 .cal-day--has-games .cal-day-number {

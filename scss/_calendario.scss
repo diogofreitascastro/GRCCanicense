@@ -145,6 +145,8 @@ $cal-mobile: 768px !default;
     font-weight: 700;
     font-size: 0.95rem;
     color: $cal-muted;
+
+    border-radius: 10px 10px 0 0; // fix
     border-bottom: 1px solid $cal-border;
 
     .cal-day--has-games & {
