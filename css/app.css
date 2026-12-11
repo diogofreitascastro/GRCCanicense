@@ -2060,8 +2060,8 @@ table.classificacao tbody tr:nth-child(even) {
   background: rgb(239.661971831, 249.5774647887, 253.838028169);
 }
 .cal-day--today {
-  border-color: #DF222B;
-  background-color: rgb(252.0276679842, 234.4723320158, 235.3083003953);
+  border-color: #f59e42;
+  background-color: rgb(253.9698492462, 245.0075376884, 235.5301507538);
 }
 
 .cal-day-number {

@@ -11,7 +11,7 @@ $cal-text: #1d1d1f !default;
 $cal-muted: #6b7280 !default;
 $cal-border: #e2e5e9 !default;
 $cal-bg: #fff !default;
-$cal-today: #DF222B !default;
+$cal-today: #f59e42 !default;
 $cal-radius: 10px !default;
 $cal-day-height: 170px !default; // altura fixa de cada dia
 $cal-mobile: 768px !default;
@@ -131,7 +131,7 @@ $cal-mobile: 768px !default;
 
     &--today {
         border-color: $cal-today;
-        background-color: lighten($cal-today, 45%);
+        background-color: lighten($cal-today, 35%);
     }
 }
 
