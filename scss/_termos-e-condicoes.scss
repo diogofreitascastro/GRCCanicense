@@ -31,8 +31,14 @@
                 list-style-type: lower-alpha;
 
                 ul {
-                    list-style-type:circle;
+                    list-style-type: circle;
+                    margin-left: 1.25rem;
                 }
+            }
+
+            ul {
+                list-style-type: circle;
+                margin-left: 1.25rem;
             }
         }
     }
