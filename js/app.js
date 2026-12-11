@@ -84,6 +84,8 @@ $(document).ready(function () {
 		const title = document.getElementById('my-text');
 		const dotsWrap = document.querySelector('.carousel-dots');
 		const btn = document.querySelector('.carousel-btn');
+		const prevBtn = document.querySelector('.carousel-arrow.prev');
+		const nextBtn = document.querySelector('.carousel-arrow.next');
 
 		if (slides.length > 0 && title && dotsWrap) {
 			let current = 0;
@@ -143,6 +145,18 @@ $(document).ready(function () {
 				autoplay = setInterval(() => goTo((current + 1) % slides.length), 5000);
 			}
 
+			// previous / next arrows
+			if (prevBtn && nextBtn) {
+				prevBtn.addEventListener('click', () => {
+					goTo((current - 1 + slides.length) % slides.length);
+					startAutoplay(); // restarts the 5s countdown
+				});
+				nextBtn.addEventListener('click', () => {
+					goTo((current + 1) % slides.length);
+					startAutoplay();
+				});
+			}
+
 			// re-cut the current title when the screen crosses any breakpoint
 			const recut = () => {
 				title.textContent = truncate(slides[current].dataset.text);
@@ -159,13 +173,6 @@ $(document).ready(function () {
 	}
 
 	// starts once the news are on the page (covers both load orders)
-	if (window.noticiasProntas) {
-		iniciarCarrossel();
-	} else {
-		document.addEventListener('noticias-prontas', iniciarCarrossel, { once: true });
-	}
-
-	// arranca quando as notícias já estão na página (cobre os dois casos de ordem de carregamento)
 	if (window.noticiasProntas) {
 		iniciarCarrossel();
 	} else {

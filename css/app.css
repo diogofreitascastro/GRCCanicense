@@ -828,11 +828,9 @@ header .drop-down-menu.open {
   background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iQ2hldnJvbl90aGluX2Rvd24iIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCIgeT0iMHB4IiB2aWV3Qm94PSIwIDAgMjAgMjAiIGVuYWJsZS1iYWNrZ3JvdW5kPSJuZXcgMCAwIDIwIDIwIiBmaWxsPSJ3aGl0ZSIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+PHBhdGggZD0iTTE3LjQxOCw2LjEwOWMwLjI3Mi0wLjI2OCwwLjcwOS0wLjI2OCwwLjk3OSwwYzAuMjcsMC4yNjgsMC4yNzEsMC43MDEsMCwwLjk2OWwtNy45MDgsNy44M2MtMC4yNywwLjI2OC0wLjcwNywwLjI2OC0wLjk3OSwwbC03LjkwOC03LjgzYy0wLjI3LTAuMjY4LTAuMjctMC43MDEsMC0wLjk2OWMwLjI3MS0wLjI2OCwwLjcwOS0wLjI2OCwwLjk3OSwwTDEwLDEzLjI1TDE3LjQxOCw2LjEwOXoiLz48L3N2Zz4=);
   background-size: contain;
   background-repeat: no-repeat;
-}
-@media (max-width: 575px) {
-  .ca3-scroll-down-arrow {
-    display: none;
-  }
+  /*@include onlyMobile {
+  	display: none;
+  }*/
 }
 
 .ca3-scroll-down-link {
@@ -1014,6 +1012,48 @@ main .carousel-btn[hidden] {
     bottom: 2rem;
     padding: 0.6rem 1.5rem;
     font-size: 1rem;
+  }
+}
+main .carousel-arrow {
+  position: absolute;
+  top: 50%;
+  -webkit-transform: translateY(-50%);
+          transform: translateY(-50%);
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(29, 39, 86, 0.5);
+  color: #f1f1f1;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-transition: background 0.3s ease, color 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+main .carousel-arrow:hover {
+  background: #f1f1f1;
+  color: #010101;
+}
+main .carousel-arrow.prev {
+  left: 0.5rem;
+}
+main .carousel-arrow.next {
+  right: 0.5rem;
+}
+@media (min-width: 992px) {
+  main .carousel-arrow {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.5rem;
+  }
+  main .carousel-arrow.prev {
+    left: 2rem;
+  }
+  main .carousel-arrow.next {
+    right: 2rem;
   }
 }
 main .carousel-dots {

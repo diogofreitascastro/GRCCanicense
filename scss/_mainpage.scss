@@ -113,6 +113,51 @@ main {
         }
     }
 
+    .carousel-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 2; // acima do overlay (1)
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: rgba($bloo, .5);
+        color: $bg-color;
+        font-size: 1.1rem;
+        line-height: 1;
+        cursor: pointer;
+        transition: background 0.3s ease, color 0.3s ease;
+
+        &:hover {
+            background: $bg-color;
+            color: $text-color;
+        }
+
+        &.prev {
+            left: 0.5rem;
+        }
+
+        &.next {
+            right: 0.5rem;
+        }
+
+        @include largeScreen {
+            width: 3.5rem;
+            height: 3.5rem;
+            font-size: 1.5rem;
+
+            &.prev {
+                left: 2rem;
+            }
+
+            &.next {
+                right: 2rem;
+            }
+        }
+    }
+
     .carousel-dots {
         position: absolute;
         right: 1rem;
