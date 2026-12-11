@@ -486,7 +486,7 @@ body {
 }
 @media (min-width: 992px) {
   .section-container:last-child {
-    padding-bottom: 150px;
+    padding-bottom: 140px;
   }
 }
 @media (min-width: 1200px) {
@@ -1009,7 +1009,7 @@ main .carousel::after {
 }
 @media (min-width: 992px) {
   main .carousel {
-    height: calc(100vh - 80px - 100px);
+    height: calc(100vh - 80px - 90px);
   }
 }
 @media (min-width: 1200px) {
@@ -2284,7 +2284,7 @@ footer .sponsors-grid .fixed-sponsors img {
 @media (min-width: 992px) {
   footer .sponsors-grid .fixed-sponsors img {
     padding-right: 20px;
-    border-right: 2px solid rgba(241, 241, 241, 0.15);
+    border-right: 1px solid rgba(241, 241, 241, 0.15);
   }
 }
 footer .sponsors-grid .sponsors-wrapper {
@@ -2341,10 +2341,10 @@ footer .footer-extras {
   margin-top: 10px;
   display: -ms-grid;
   display: grid;
-  -ms-grid-columns: 1fr 10px 1fr 10px 1fr;
-  grid-template-columns: repeat(3, 1fr);
+  -ms-grid-columns: 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr;
+  grid-template-columns: repeat(12, 1fr);
   -ms-grid-rows: auto 10px auto;
-      grid-template-areas: "livros livros livros" "dev dev socials";
+      grid-template-areas: "livros livros livros livros livros livros livros livros livros livros livros livros " "dev dev dev dev dev dev dev dev fed fed socials socials";
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
@@ -2362,9 +2362,9 @@ footer .footer-extras {
     -webkit-box-pack: center;
         -ms-flex-pack: center;
             justify-content: center;
-    -ms-grid-columns: 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr;
-    grid-template-columns: repeat(5, 1fr);
-        grid-template-areas: "dev livros livros livros socials";
+    -ms-grid-columns: 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr;
+    grid-template-columns: repeat(12, 1fr);
+        grid-template-areas: "dev dev livros livros livros livros livros livros livros livros fed socials";
   }
 }
 footer .footer-extras ul {
@@ -2404,49 +2404,10 @@ footer .footer-extras ul li a:active img {
 footer .footer-extras ul li a:hover {
   opacity: 1;
 }
-footer .footer-extras ul.dev {
-  -ms-grid-row: 3;
-  -ms-grid-column: 1;
-  -ms-grid-column-span: 3;
-  grid-area: dev;
-  text-align: center;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  -webkit-box-orient: horizontal;
-  -webkit-box-direction: normal;
-      -ms-flex-flow: row;
-          flex-flow: row;
-  grid-gap: 10px;
-  font-size: 0.4rem;
-}
-@media (min-width: 992px) {
-  footer .footer-extras ul.dev {
-    font-size: 0.6rem;
-  }
-}
-footer .footer-extras ul.dev li {
-  padding-right: 10px;
-  border-right: 2px solid rgba(241, 241, 241, 0.15);
-}
-footer .footer-extras ul.dev li:last-child {
-  border: none;
-}
-@media (min-width: 768px) {
-  footer .footer-extras ul.dev li:last-child {
-    border-right: 2px solid rgba(241, 241, 241, 0.15);
-  }
-}
 footer .footer-extras ul.livros {
   -ms-grid-row: 1;
   -ms-grid-column: 1;
-  -ms-grid-column-span: 5;
+  -ms-grid-column-span: 23;
   grid-area: livros;
   -webkit-box-pack: center;
       -ms-flex-pack: center;
@@ -2464,7 +2425,20 @@ footer .footer-extras ul.livros {
 @media (min-width: 768px) {
   footer .footer-extras ul.livros {
     padding: 0 20px;
-    border-right: 2px solid rgba(241, 241, 241, 0.15);
+    border-right: 1px solid rgba(241, 241, 241, 0.15);
+    height: 20px;
+  }
+  footer .footer-extras ul.livros li {
+    height: 100%;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
   }
 }
 @media (min-width: 992px) {
@@ -2479,30 +2453,75 @@ footer .footer-extras ul.livros {
     display: flex;
   }
 }
+footer .footer-extras ul.dev {
+  -ms-grid-row: 3;
+  -ms-grid-column: 1;
+  -ms-grid-column-span: 15;
+  grid-area: dev;
+  text-align: center;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-flow: row;
+          flex-flow: row;
+  grid-gap: 10px;
+  font-size: 0.4rem;
+  border-right: 1px solid rgba(241, 241, 241, 0.15);
+}
+@media (min-width: 768px) {
+  footer .footer-extras ul.dev {
+    height: 20px;
+  }
+  footer .footer-extras ul.dev li {
+    height: 100%;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    -webkit-box-pack: center;
+        -ms-flex-pack: center;
+            justify-content: center;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+  }
+}
+@media (min-width: 992px) {
+  footer .footer-extras ul.dev {
+    font-size: 0.6rem;
+  }
+}
+footer .footer-extras ul.dev li {
+  padding-right: 10px;
+  border-right: 1px solid rgba(241, 241, 241, 0.15);
+}
+footer .footer-extras ul.dev li:last-child {
+  border: none;
+}
+@media (min-width: 768px) {
+  footer .footer-extras ul.dev li:last-child {
+    border-right: 1px solid rgba(241, 241, 241, 0.15);
+  }
+}
 footer .footer-extras ul.socials {
   -ms-grid-row: 3;
-  -ms-grid-column: 5;
+  -ms-grid-column: 21;
+  -ms-grid-column-span: 3;
   grid-gap: 10px;
   grid-area: socials;
-  -webkit-box-align: end;
-      -ms-flex-align: end;
-          align-items: flex-end;
-}
-@media (min-width: 768px){
-  footer .footer-extras ul.dev {
-    -ms-grid-row: 1;
-    -ms-grid-column: 1;
-    -ms-grid-column-span: 1;
-  }
-  footer .footer-extras ul.livros {
-    -ms-grid-row: 1;
-    -ms-grid-column: 3;
-    -ms-grid-column-span: 5;
-  }
-  footer .footer-extras ul.socials {
-    -ms-grid-row: 1;
-    -ms-grid-column: 9;
-  }
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
 }
 @media (min-width: 768px) {
   footer .footer-extras ul.socials {
@@ -2533,6 +2552,64 @@ footer .footer-extras ul.socials li a img {
 }
 @media (min-width: 768px) {
   footer .footer-extras ul.socials li a img {
+    height: 20px;
+  }
+}
+footer .footer-extras ul.fed {
+  -ms-grid-row: 3;
+  -ms-grid-column: 17;
+  -ms-grid-column-span: 3;
+  grid-area: fed;
+  border-right: 1px solid rgba(241, 241, 241, 0.15);
+  padding-right: 10px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+@media (min-width: 768px){
+  footer .footer-extras ul.livros {
+    -ms-grid-row: 1;
+    -ms-grid-column: 5;
+    -ms-grid-column-span: 15;
+  }
+  footer .footer-extras ul.dev {
+    -ms-grid-row: 1;
+    -ms-grid-column: 1;
+    -ms-grid-column-span: 3;
+  }
+  footer .footer-extras ul.socials {
+    -ms-grid-row: 1;
+    -ms-grid-column: 23;
+    -ms-grid-column-span: 1;
+  }
+  footer .footer-extras ul.fed {
+    -ms-grid-row: 1;
+    -ms-grid-column: 21;
+    -ms-grid-column-span: 1;
+  }
+}
+@media (min-width: 768px) {
+  footer .footer-extras ul.fed {
+    padding-right: 10px;
+  }
+}
+footer .footer-extras ul.fed img {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  height: 10px;
+}
+@media (min-width: 768px) {
+  footer .footer-extras ul.fed img {
     height: 20px;
   }
 }

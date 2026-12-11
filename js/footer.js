@@ -24,14 +24,6 @@
                     </div>
                 </div>
                 <div class="footer-extras">
-                    <ul class="dev">
-                    <li>
-                        <a href="https://www.facebook.com/concorencia/" title="developer instagram" target="_blank">concor_ência™ PUBLICIDADE</a>
-                    </li>
-                    <li>
-                        <a href="https://www.instagram.com/diogofreitascastro/" title="developer instagram" target="_blank">Diogo Castro©</a>
-                    </li>
-                    </ul>
                     <ul class="livros">
                         <li>
                             <a href="https://www.livroreclamacoes.pt/inicio/reclamacao" title="Livro de Reclamações"
@@ -45,6 +37,21 @@
                         </li>
                         <li>
                             <a href="contact.html" title="Contactos">Contactos</a>
+                        </li>
+                    </ul>
+                    <ul class="dev">
+                        <li>
+                            <a href="https://www.facebook.com/concorencia/" title="developer instagram" target="_blank">concor_ência™ PUBLICIDADE</a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/diogofreitascastro/" title="developer instagram" target="_blank">Diogo Castro©</a>
+                        </li>
+                    </ul>
+                    <ul class="fed">
+                        <li>
+                            <a href="https://www.fpf.pt/pt/Institucional/Certificação-de-Entidades-Formadoras/Entidades-Certificadas" title="entidade formadora" target="_blank">
+					        <img src="images/entidade-formadora-de-futebol-certificada-fbf.png">
+                            </a>
                         </li>
                     </ul>
                     <ul class="socials">
