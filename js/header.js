@@ -107,8 +107,7 @@ document.querySelector("#header").innerHTML = `
 
             <div class="main-menu-left-1">
                 <a href="index.html" title="Home">
-                    <img src="images/GRCC_logo.png" alt="GRCC Logo">
-                    <span>G. R. C. Canicense</span>
+                    <img src="images/GRCC_header.png" alt="GRCC Logo">
                 </a>
             </div>
 

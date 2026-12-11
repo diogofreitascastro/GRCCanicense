@@ -1930,6 +1930,10 @@ table.classificacao tbody tr:nth-child(even) {
   grid-column: 1/-1;
 }
 
+iframe {
+  height: 900px;
+}
+
 footer {
   background-color: #1D2756;
   position: fixed;
