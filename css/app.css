@@ -2060,8 +2060,8 @@ table.classificacao tbody tr:nth-child(even) {
   background: rgb(239.661971831, 249.5774647887, 253.838028169);
 }
 .cal-day--today {
-  border-color: #f5a623;
-  background-color: rgb(253.8695652174, 244.9391304348, 230.1304347826);
+  border-color: #DF222B;
+  background-color: rgb(252.0276679842, 234.4723320158, 235.3083003953);
 }
 
 .cal-day-number {
@@ -2344,7 +2344,7 @@ footer .footer-extras {
   -ms-grid-columns: 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr;
   grid-template-columns: repeat(12, 1fr);
   -ms-grid-rows: auto 10px auto;
-      grid-template-areas: "livros livros livros livros livros livros livros livros livros livros livros livros " "dev dev dev dev dev dev dev dev fed fed socials socials";
+      grid-template-areas: "livros livros livros livros livros livros livros livros livros livros livros livros" "dev dev dev dev dev dev dev dev fed fed socials socials";
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
