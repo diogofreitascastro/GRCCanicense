@@ -7,7 +7,7 @@ $(document).ready(function () {
 
     // Folder where the club logos live (relative to the HTML page).
     // Use '/images/clubes/' if any page is inside a subfolder.
-    const LOGO_PATH = 'images/clubes/';
+    const LOGO_PATH = '../images/clubes/';
 
     const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
         'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
