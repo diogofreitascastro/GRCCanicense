@@ -1066,12 +1066,12 @@ main .carousel-arrow {
   -webkit-transform: translateY(-50%);
           transform: translateY(-50%);
   z-index: 2;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: rgba(29, 39, 86, 0.5);
+  border-radius: 5px;
+  background: rgba(29, 39, 86, 0.75);
   color: #f1f1f1;
   font-size: 1.1rem;
   line-height: 1;
@@ -1088,19 +1088,6 @@ main .carousel-arrow.prev {
 }
 main .carousel-arrow.next {
   right: 0.5rem;
-}
-@media (min-width: 992px) {
-  main .carousel-arrow {
-    width: 3.5rem;
-    height: 3.5rem;
-    font-size: 1.5rem;
-  }
-  main .carousel-arrow.prev {
-    left: 2rem;
-  }
-  main .carousel-arrow.next {
-    right: 2rem;
-  }
 }
 main .carousel-dots {
   position: absolute;
@@ -1960,7 +1947,7 @@ table.classificacao tbody tr:nth-child(even) {
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 5px;
   background: #1D2756;
   color: #fff;
   font-size: 1.6rem;
