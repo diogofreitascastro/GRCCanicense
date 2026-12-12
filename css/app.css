@@ -1603,7 +1603,6 @@ table.classificacao tbody tr:nth-child(even) {
 .section-wrapper.contact .form-wrapper .button-wrapper {
   -ms-grid-row: 7;
   -ms-grid-column: 1;
-  padding: 20px;
   background: #1D2756;
   grid-area: submit;
   cursor: pointer;
@@ -1635,6 +1634,7 @@ table.classificacao tbody tr:nth-child(even) {
   background: rgb(41.8608695652, 56.2956521739, 124.1391304348);
 }
 .section-wrapper.contact .form-wrapper .button-wrapper button {
+  padding: 20px;
   color: #f1f1f1;
   font-weight: bold;
   cursor: pointer;
