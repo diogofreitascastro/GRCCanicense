@@ -41,10 +41,10 @@
                     </ul>
                     <ul class="dev">
                         <li>
-                            <a href="https://www.facebook.com/concorencia/" title="developer instagram" target="_blank">concor_ência™ PUBLICIDADE</a>
+                            <a href="https://www.facebook.com/concorencia/" title="concor_ência publicidade" target="_blank">concor_ência™ PUBLICIDADE</a>
                         </li>
                         <li>
-                            <a href="https://www.instagram.com/diogofreitascastro/" title="developer instagram" target="_blank">Diogo Castro ©</a>
+                            <a href="https://www.instagram.com/diogofreitascastro/" title="developer's instagram" target="_blank">Diogo Castro ©</a>
                         </li>
                     </ul>
                     <ul class="fed">
