@@ -67,10 +67,10 @@ $(document).ready(function () {
 	// Match the min-width values to your mixins (mediumScreen, largeScreen, ...).
 	const TITLE_LIMITS = [
 		{ query: window.matchMedia('(min-width: 1200px)'), max: 120 }, // xlarge
-		{ query: window.matchMedia('(min-width: 1024px)'), max: 80 },  // large
-		{ query: window.matchMedia('(min-width: 768px)'), max: 60 },   // medium
+		{ query: window.matchMedia('(min-width: 1024px)'), max: 50 },  // large
+		{ query: window.matchMedia('(min-width: 768px)'), max: 80 },   // medium
 	];
-	const MAX_CHARS_SMALL = 40; // below the smallest breakpoint
+	const MAX_CHARS_SMALL = 80; // below the smallest breakpoint
 
 	const truncate = (text) => {
 		const match = TITLE_LIMITS.find(({ query }) => query.matches);
