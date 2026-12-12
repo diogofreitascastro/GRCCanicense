@@ -83,6 +83,19 @@ main {
         opacity: 1;
     }
 
+    // Fallback: news image expired/failed -> club logo centered
+    .carousel .slide.is-fallback {
+        box-sizing: border-box;
+        object-fit: contain; // shows the whole logo, no cropping
+        object-position: center;
+        padding: 15%; // keeps the logo away from the edges / makes it smaller
+        background-color: $bloo;
+
+        @include largeScreen {
+            padding: 10% 30%;
+        }
+    }
+
     .carousel-btn {
         position: absolute;
         left: 1rem;

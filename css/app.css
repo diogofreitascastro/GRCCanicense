@@ -1031,6 +1031,21 @@ main .carousel .slide {
 main .carousel .slide.active {
   opacity: 1;
 }
+main .carousel .slide.is-fallback {
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: center;
+     object-position: center;
+  padding: 15%;
+  background-color: #1D2756;
+}
+@media (min-width: 992px) {
+  main .carousel .slide.is-fallback {
+    padding: 10% 30%;
+  }
+}
 main .carousel-btn {
   position: absolute;
   left: 1rem;
