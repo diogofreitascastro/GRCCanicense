@@ -14,6 +14,8 @@ $cal-bg: $white !default;
 $cal-today: #f59e42 !default;
 $cal-radius: 10px !default;
 $cal-day-height: 170px !default; // altura fixa de cada dia
+$cal-number-height: 41px !default; // número do dia (sticky) + espaço; ajusta se mudares o font/padding
+$cal-game-height: 120px !default; // altura aproximada de um cartão de jogo
 $cal-mobile: 768px !default;
 
 .calendar {
@@ -99,6 +101,10 @@ $cal-mobile: 768px !default;
     overflow-y: auto;
     overscroll-behavior: contain;
 
+    // Cada jogo é um ponto de snap
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: $cal-number-height; // o jogo não fica escondido debaixo do número sticky
+
     // Barra de scroll sempre visível (também no macOS)
     scrollbar-width: thin;
     scrollbar-color: rgba($cal-primary, 0.5) transparent;
@@ -124,6 +130,14 @@ $cal-mobile: 768px !default;
     &--has-games {
         border-color: $lightbloo;
         background: $cal-primary-light;
+
+        // Espaço no fim da lista para que o último jogo também consiga
+        // chegar ao topo (senão o scroll é curto demais para o snap)
+        &::after {
+            content: '';
+            flex: 0 0 auto;
+            height: calc(#{$cal-day-height} - #{$cal-number-height} - #{$cal-game-height});
+        }
     }
 
     &--today {
@@ -155,6 +169,7 @@ $cal-mobile: 768px !default;
 /* ---------- Cartão de jogo ---------- */
 .cal-game {
     flex-shrink: 0; // sem isto os cartões encolhem em vez de a célula fazer scroll
+    scroll-snap-align: start;
     padding: 6px;
     background: $cal-bg;
     border: 1px solid $cal-border;
@@ -248,6 +263,11 @@ $cal-mobile: 768px !default;
 
         // esconde dias sem jogos e dias de preenchimento
         &:not(.cal-day--has-games) {
+            display: none;
+        }
+
+        // sem scroll em mobile, o espaçador não é preciso
+        &::after {
             display: none;
         }
     }

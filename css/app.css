@@ -1168,8 +1168,6 @@ main .carousel-dots .dot.active {
     gap: 1rem;
     overflow-x: auto;
     overflow-y: hidden;
-    -ms-scroll-snap-type: x mandatory;
-        scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     padding-bottom: 0.75rem;
   }
@@ -1204,7 +1202,6 @@ main .carousel-dots .dot.active {
         -ms-flex: 0 0 auto;
             flex: 0 0 auto;
     width: min(85vw, 380px);
-    scroll-snap-align: start;
   }
 }
 .wrapper-next-games .wrapper-single-game,
@@ -2016,7 +2013,7 @@ table.classificacao tbody tr:nth-child(even) {
   height: 170px;
   padding: 6px;
   background: #fff;
-  border: 1px solid #e2e5e9;
+  border: 1px solid #f1f1f1;
   border-radius: 10px;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -2029,6 +2026,9 @@ table.classificacao tbody tr:nth-child(even) {
   overflow-y: auto;
   -ms-scroll-chaining: none;
       overscroll-behavior: contain;
+  -ms-scroll-snap-type: y mandatory;
+      scroll-snap-type: y mandatory;
+  scroll-padding-top: 41px;
   scrollbar-width: thin;
   scrollbar-color: rgba(29, 39, 86, 0.5) transparent;
 }
@@ -2050,6 +2050,13 @@ table.classificacao tbody tr:nth-child(even) {
   border-color: #0f8fc6;
   background: rgb(239.661971831, 249.5774647887, 253.838028169);
 }
+.cal-day--has-games::after {
+  content: "";
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 auto;
+          flex: 0 0 auto;
+  height: calc(170px - 41px - 120px);
+}
 .cal-day--today {
   border-color: #f59e42;
   background-color: rgb(253.9698492462, 245.0075376884, 235.5301507538);
@@ -2068,7 +2075,7 @@ table.classificacao tbody tr:nth-child(even) {
   font-size: 0.95rem;
   color: #6b7280;
   border-radius: 10px 10px 0 0;
-  border-bottom: 1px solid #e2e5e9;
+  border-bottom: 1px solid #f1f1f1;
 }
 .cal-day--has-games .cal-day-number {
   color: #1D2756;
@@ -2078,9 +2085,10 @@ table.classificacao tbody tr:nth-child(even) {
 .cal-game {
   -ms-flex-negative: 0;
       flex-shrink: 0;
+  scroll-snap-align: start;
   padding: 6px;
   background: #fff;
-  border: 1px solid #e2e5e9;
+  border: 1px solid #f1f1f1;
   border-radius: 8px;
   font-size: 0.75rem;
   line-height: 1.25;
@@ -2172,6 +2180,9 @@ table.classificacao tbody tr:nth-child(even) {
     overflow: visible;
   }
   .cal-day:not(.cal-day--has-games) {
+    display: none;
+  }
+  .cal-day::after {
     display: none;
   }
   .cal-day-number {
