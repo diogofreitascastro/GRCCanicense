@@ -5,6 +5,10 @@ $(document).ready(function () {
 
     const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQA3W7Vi8lHHH5PReOu1PS7Je4woCBdBrrtFPM3u874amH9pbHcveTLx9TpYohU0Bk0m1rnDTgedsNk/pub?gid=188427682&single=true&output=csv';
 
+    // Folder where the club logos live (relative to the HTML page).
+    // Use '/images/clubes/' if any page is inside a subfolder.
+    const LOGO_PATH = 'images/clubes/';
+
     const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
         'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
     const DIAS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
@@ -12,6 +16,17 @@ $(document).ready(function () {
     /* ---------- Helpers ---------- */
     const norm = (s) => (s ?? '').trim().toLowerCase();
     const key = (s) => norm(s).replace(/[^a-z0-9]/g, '');
+
+    // Accepts just a file name ("benfica.png"). Full URLs and paths
+    // (http..., //..., or anything containing a slash) are left untouched,
+    // so old rows in the sheet keep working.
+    const logoSrc = (value) => {
+        const v = (value ?? '').trim();
+        if (!v) return '';
+        return /^(https?:)?\/\//.test(v) || v.includes('/')
+            ? v
+            : LOGO_PATH + encodeURIComponent(v);
+    };
 
     function el(tag, className, text) {
         const node = document.createElement(tag);
@@ -84,7 +99,7 @@ $(document).ready(function () {
     /* ---------- Cartão de jogo (dentro de cada dia) ---------- */
     function logoImg(src, alt) {
         const img = document.createElement('img');
-        img.src = src;
+        img.src = logoSrc(src);
         img.alt = alt;
         img.loading = 'lazy';
         return img;
