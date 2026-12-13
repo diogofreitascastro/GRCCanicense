@@ -601,11 +601,9 @@ header .main-menu .main-menu-left * {
 }
 header .main-menu .main-menu-left .main-menu-left-1 {
   margin-right: 30px;
-}
-@media (min-width: 768px) {
-  header .main-menu .main-menu-left .main-menu-left-1 {
-    margin-right: 80px;
-  }
+  /*@include mediumScreen {
+  	margin-right: 80px;
+  }*/
 }
 header .main-menu .main-menu-left .main-menu-left-1 span {
   text-align: left;
