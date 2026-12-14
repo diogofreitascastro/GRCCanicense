@@ -755,10 +755,14 @@ h2[id] { scroll-margin-top: 60px; } // ajusta à altura do teu header fixo
 .section-menu {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 10px;
   margin: 10px 0 25px;
   text-transform: uppercase;
   font-weight: bold;
+
+  @include largeScreen {
+    gap: 20px;
+  }
 
   a {
     padding: 10px 15px;
