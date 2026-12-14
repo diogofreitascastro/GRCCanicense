@@ -14,9 +14,14 @@
 
     var raiz = document.currentScript ? document.currentScript.previousElementSibling : null;
     if (!raiz || !raiz.classList.contains('plantel-cc')) raiz = document.querySelector('.plantel-cc');
+    if (!raiz) { console.error('plantel-cc: elemento .plantel-cc não encontrado'); return; }
     var alvo = raiz.querySelector('.cc-conteudo');
+    if (!alvo) { console.error('plantel-cc: elemento .cc-conteudo não encontrado'); return; }
 
-    function norm(s) { return (s == null ? '' : String(s)).normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase(); }
+    /* normaliza: sem acentos, sem º/°, minúsculas */
+    function norm(s) {
+        return (s == null ? '' : String(s)).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u00ba\u00b0]/g, '').trim().toLowerCase();
+    }
     function esc(s) { return (s == null ? '' : String(s)).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function dois(v) { if (v === null || v === undefined) return '–'; v = String(v).trim(); if (v === '') return '–'; var n = parseInt(v, 10); return isNaN(n) ? esc(v) : (n < 10 && n >= 0 ? '0' + n : '' + n); }
     function iniciais(nome) { return nome.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
@@ -39,11 +44,11 @@
 
     var POS = [{ k: 'guarda-redes', t: 'Guarda-redes', a: ['guarda-redes', 'guarda redes', 'gr', 'guarda-redes '] }, { k: 'defesa', t: 'Defesas', a: ['defesa', 'defesas', 'df'] },
     { k: 'medio', t: 'Médios', a: ['medio', 'medios', 'md'] }, { k: 'avancado', t: 'Avançados', a: ['avancado', 'avancados', 'av'] }];
-    function posKey(p) { var n = norm(p); for (var i = 0; i < POS.length; i++)if (POS[i].a.indexOf(n) >= 0) return POS[i].k; return n || 'outros'; }
+    function posKey(p) { var n = norm(p); for (var i = 0; i < POS.length; i++) if (POS[i].a.indexOf(n) >= 0) return POS[i].k; return n || 'outros'; }
     var KIT = { 'azul': '', 'amarela': 'amarelo', 'amarelo': 'amarelo', 'verde': 'verde', 'preta': 'preto', 'preto': 'preto' };
     var EQUIP = {};  /* equipamentos vindos do separador "Equipamentos" */
     function url(u) { u = (u || '').trim(); return /^https?:\/\//i.test(u) ? u.replace(/["'()\\]/g, encodeURIComponent) : ''; }
-    function corTexto(c) { var n = norm(c); if (!n) return ''; if (n === 'preto' || n === 'preta') return '#111'; if (n === 'branco' || n === 'branca') return '#fff'; return /^#?[0-9a-f]{3,6}$/i.test(c.trim()) ? (c.trim()[0] == '#' ? '' : '#') + c.trim() : esc(c); }
+    function corTexto(c) { c = (c || ''); var n = norm(c); if (!n) return ''; if (n === 'preto' || n === 'preta') return '#111'; if (n === 'branco' || n === 'branca') return '#fff'; return /^#?[0-9a-f]{3,6}$/i.test(c.trim()) ? (c.trim()[0] == '#' ? '' : '#') + c.trim() : esc(c); }
 
     function data(s) {
         s = (s || '').trim(); var m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/); if (m) { var dd = +m[1], mm = +m[2]; if (mm > 12 && dd <= 12) { var x = dd; dd = mm; mm = x; } return [+m[3], mm, dd]; }
@@ -111,6 +116,7 @@
 
     /* leitura do Google Sheets */
     function parseCSV(txt) {
+        txt = txt.replace(/^\uFEFF/, '');
         var rows = [], row = [], cell = '', q = false; for (var i = 0; i < txt.length; i++) {
             var ch = txt[i];
             if (q) { if (ch == '"') { if (txt[i + 1] == '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
@@ -119,19 +125,28 @@
         }
         if (cell || row.length) { row.push(cell); rows.push(row); } return rows;
     }
+    /* aliases já normalizados (sem acentos, sem º/°, minúsculas) */
     var COLS = {
         numero: ['numero', 'n', 'no', 'n.o', 'camisola numero'], nome: ['nome', 'jogador', 'nome no plantel'], costas: ['nome nas costas', 'costas'], posicao: ['posicao'],
         completo: ['nome completo'], nascimento: ['data de nascimento', 'nascimento'], nacionalidade: ['nacionalidade', 'pais', 'bandeira'], anterior: ['clube anterior'],
         jogos: ['jogos'], golos: ['golos'], camisola: ['camisola', 'equipamento'], iniciais: ['iniciais'], funcao: ['funcao', 'cargo'], polo: ['polo'], epocas: ['epocas no clube', 'epocas'],
-        tipo: ['tipo'], frente: ['imagem frente (link)', 'imagem frente', 'frente (link)', 'frente'], tras: ['imagem costas ou 3/4 (link)', 'imagem costas (link)', 'imagem costas', 'imagem 3/4 (link)', 'costas'], cor: ['cor do texto', 'cor do texto nas costas', 'cor das iniciais']
+        tipo: ['tipo'], frente: ['imagem frente (link)', 'imagem frente', 'frente (link)', 'frente'],
+        tras: ['imagem costas ou 3/4 (link)', 'imagem costas (link)', 'imagem costas', 'imagem 3/4 (link)'],
+        cor: ['cor do texto', 'cor do texto nas costas', 'cor das iniciais']
     };
     function objetos(txt) {
         var rows = parseCSV(txt); if (rows.length < 2) return null; var h = rows[0].map(norm), idx = {};
-        Object.keys(COLS).forEach(function (k) { for (var i = 0; i < h.length; i++)if (COLS[k].indexOf(h[i]) >= 0) { idx[k] = i; break; } });
-        if (idx.nome == null) return null;
+        Object.keys(COLS).forEach(function (k) { for (var i = 0; i < h.length; i++) if (COLS[k].indexOf(h[i]) >= 0) { idx[k] = i; break; } });
+        if (idx.nome == null) { console.warn('plantel-cc: separador sem coluna "Nome". Cabeçalhos:', rows[0]); return null; }
         return rows.slice(1).map(function (r) { var o = {}; Object.keys(idx).forEach(function (k) { o[k] = r[idx[k]]; }); return o; }).filter(function (o) { return (o.nome || '').trim(); });
     }
-    function buscar(url) { return url ? fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now()).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(objetos).catch(function () { return null; }) : Promise.resolve(null); }
+    function buscar(u) {
+        return u ? fetch(u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now())
+            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+            .then(objetos)
+            .catch(function (e) { console.warn('plantel-cc: falha ao ler Google Sheets', u, e); return null; })
+            : Promise.resolve(null);
+    }
 
     desenhar(DADOS);
     if (GOOGLE_SHEETS_JOGADORES || GOOGLE_SHEETS_EQUIPA_TECNICA || GOOGLE_SHEETS_EQUIPAMENTOS) {
