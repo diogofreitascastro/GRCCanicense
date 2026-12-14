@@ -1153,7 +1153,7 @@ main .carousel-dots .dot.active {
   --cc-cor: #1D2756;
   --cc-claro: #0f8fc6;
   /*--cc-vermelho: #e03a3e;*/
-  --cc-cartao: #f2f2f2;
+  --cc-cartao: #fff;
   --cc-num: #0f8fc6;
   --cc-azul-porto: #003f8a;
   --cc-texto: #010101;
@@ -1201,8 +1201,9 @@ main .carousel-dots .dot.active {
   overflow: hidden;
   cursor: pointer;
   outline: none;
-  -webkit-transition: background 0.3s;
-  transition: background 0.3s;
+  border-radius: 5px;
+  -webkit-transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 .plantel-cc .cc-card::after {
   content: "";

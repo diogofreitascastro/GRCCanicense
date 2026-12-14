@@ -15,7 +15,7 @@ $background-color-1: #fff;
     --cc-cor: #1D2756;
     --cc-claro: #0f8fc6;
     /*--cc-vermelho: #e03a3e;*/
-    --cc-cartao: #f2f2f2;
+    --cc-cartao: #fff;
     --cc-num: #0f8fc6;
     --cc-azul-porto: #003f8a;
     --cc-texto: #010101;
@@ -66,7 +66,8 @@ $background-color-1: #fff;
         overflow: hidden;
         cursor: pointer;
         outline: none;
-        transition: background .3s;
+        border-radius: 5px;
+        transition: $smooth-bg;
 
         &::after {
             content: "";
