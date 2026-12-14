@@ -111,7 +111,7 @@ footer {
         display: grid;
         grid-template-columns: repeat(12, 1fr);
         grid-template-areas: "livros livros livros livros livros livros livros livros livros livros livros livros"
-            "dev dev dev dev dev dev dev dev fed fed socials socials";
+            "dev dev dev dev dev dev fed fed fed fed socials socials";
         justify-content: space-between;
         align-items: center;
         grid-gap: 10px;
@@ -120,7 +120,7 @@ footer {
             flex-flow: row;
             justify-content: center;
             grid-template-columns: repeat(12, 1fr);
-            grid-template-areas: "dev dev livros livros livros livros livros livros livros fed fed socials";
+            grid-template-areas: "dev dev livros livros livros livros livros fed fed fed fed socials";
         }
 
         ul {
@@ -259,7 +259,7 @@ footer {
                     justify-content: center;
 
                     img {
-                        height: 10px;
+                        height: 20px;
 
                         @include mediumScreen {
                             height: 20px;
@@ -271,6 +271,7 @@ footer {
 
         ul.fed {
             grid-area: fed;
+            grid-gap: 10px;
             padding-right: 10px;
             display: flex;
             justify-content: center;

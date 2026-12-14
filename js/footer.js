@@ -50,6 +50,11 @@
 					        <img src="images/entidade-formadora-de-futebol-certificada-fbf.png">
                             </a>
                         </li>
+                        <li>
+                            <a href="#" title="Associação de Futebol da Madeira" target="_blank">
+					        <img src="images/AFMadeira.png">
+                            </a>
+                        </li>
                     </ul>
                     <ul class="socials">
                         <li>

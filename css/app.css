@@ -2436,7 +2436,7 @@ footer .footer-extras {
   -ms-grid-columns: 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr;
   grid-template-columns: repeat(12, 1fr);
   -ms-grid-rows: auto 10px auto;
-      grid-template-areas: "livros livros livros livros livros livros livros livros livros livros livros livros" "dev dev dev dev dev dev dev dev fed fed socials socials";
+      grid-template-areas: "livros livros livros livros livros livros livros livros livros livros livros livros" "dev dev dev dev dev dev fed fed fed fed socials socials";
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
@@ -2456,7 +2456,7 @@ footer .footer-extras {
             justify-content: center;
     -ms-grid-columns: 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr;
     grid-template-columns: repeat(12, 1fr);
-        grid-template-areas: "dev dev livros livros livros livros livros livros livros fed fed socials";
+        grid-template-areas: "dev dev livros livros livros livros livros fed fed fed fed socials";
   }
 }
 footer .footer-extras ul {
@@ -2550,7 +2550,7 @@ footer .footer-extras ul.livros {
 footer .footer-extras ul.dev {
   -ms-grid-row: 3;
   -ms-grid-column: 1;
-  -ms-grid-column-span: 15;
+  -ms-grid-column-span: 11;
   grid-area: dev;
   text-align: center;
   display: -webkit-box;
@@ -2640,7 +2640,7 @@ footer .footer-extras ul.socials li a {
           justify-content: center;
 }
 footer .footer-extras ul.socials li a img {
-  height: 10px;
+  height: 20px;
 }
 @media (min-width: 768px) {
   footer .footer-extras ul.socials li a img {
@@ -2649,9 +2649,10 @@ footer .footer-extras ul.socials li a img {
 }
 footer .footer-extras ul.fed {
   -ms-grid-row: 3;
-  -ms-grid-column: 17;
-  -ms-grid-column-span: 3;
+  -ms-grid-column: 13;
+  -ms-grid-column-span: 7;
   grid-area: fed;
+  grid-gap: 10px;
   padding-right: 10px;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -2664,7 +2665,7 @@ footer .footer-extras ul.fed {
   footer .footer-extras ul.livros {
     -ms-grid-row: 1;
     -ms-grid-column: 5;
-    -ms-grid-column-span: 13;
+    -ms-grid-column-span: 9;
   }
   footer .footer-extras ul.dev {
     -ms-grid-row: 1;
@@ -2678,8 +2679,8 @@ footer .footer-extras ul.fed {
   }
   footer .footer-extras ul.fed {
     -ms-grid-row: 1;
-    -ms-grid-column: 19;
-    -ms-grid-column-span: 3;
+    -ms-grid-column: 15;
+    -ms-grid-column-span: 7;
   }
 }
 @media (min-width: 768px) {
