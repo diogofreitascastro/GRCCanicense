@@ -1555,15 +1555,15 @@ table.classificacao tbody tr:nth-child(even) {
   grid-gap: 20px;
   -ms-grid-columns: 1fr;
   grid-template-columns: repeat(1, 1fr);
-  -ms-grid-rows: auto 20px auto 20px auto 20px auto;
-      grid-template-areas: "name" "email" "message" "submit";
+  -ms-grid-rows: auto 20px auto 20px auto 20px auto 20px auto 20px auto 20px auto;
+      grid-template-areas: "name" "phone" "email" "selector" "message" "file" "submit";
 }
 @media (min-width: 768px) {
   .section-wrapper.contact .form-wrapper {
     -ms-grid-columns: 1fr 20px 1fr;
     grid-template-columns: repeat(2, 1fr);
-    -ms-grid-rows: auto 20px auto 20px auto;
-        grid-template-areas: "name email" "message message" "submit submit";
+    -ms-grid-rows: auto 20px auto 20px auto 20px auto 20px auto 20px auto;
+        grid-template-areas: "name phone" "email email" "selector selector" "message message" "file file" "submit submit";
   }
 }
 .section-wrapper.contact .form-wrapper h1,
@@ -1583,7 +1583,7 @@ table.classificacao tbody tr:nth-child(even) {
   margin-bottom: 0;
 }
 .section-wrapper.contact .form-wrapper .email-wrapper {
-  -ms-grid-row: 3;
+  -ms-grid-row: 5;
   -ms-grid-column: 1;
   grid-area: email;
 }
@@ -1591,8 +1591,22 @@ table.classificacao tbody tr:nth-child(even) {
   border-radius: 5px;
   margin-bottom: 0;
 }
+.section-wrapper.contact .form-wrapper .phone-wrapper {
+  -ms-grid-row: 3;
+  -ms-grid-column: 1;
+  grid-area: phone;
+}
+.section-wrapper.contact .form-wrapper .phone-wrapper input {
+  border-radius: 5px;
+  margin-bottom: 0;
+}
+.section-wrapper.contact .form-wrapper .selector-wrapper {
+  -ms-grid-row: 7;
+  -ms-grid-column: 1;
+  grid-area: selector;
+}
 .section-wrapper.contact .form-wrapper .message-wrapper {
-  -ms-grid-row: 5;
+  -ms-grid-row: 9;
   -ms-grid-column: 1;
   grid-area: message;
 }
@@ -1601,8 +1615,16 @@ table.classificacao tbody tr:nth-child(even) {
   border-radius: 5px;
   margin-bottom: 0;
 }
+.section-wrapper.contact .form-wrapper .file-wrapper {
+  -ms-grid-row: 11;
+  -ms-grid-column: 1;
+  grid-area: file;
+}
+.section-wrapper.contact .form-wrapper .file-wrapper input[type=file] {
+  margin-bottom: 0;
+}
 .section-wrapper.contact .form-wrapper .button-wrapper {
-  -ms-grid-row: 7;
+  -ms-grid-row: 13;
   -ms-grid-column: 1;
   background: #1D2756;
   grid-area: submit;
@@ -1617,16 +1639,31 @@ table.classificacao tbody tr:nth-child(even) {
     -ms-grid-column: 1;
   }
   .section-wrapper.contact .form-wrapper .email-wrapper {
-    -ms-grid-row: 1;
-    -ms-grid-column: 3;
-  }
-  .section-wrapper.contact .form-wrapper .message-wrapper {
     -ms-grid-row: 3;
     -ms-grid-column: 1;
     -ms-grid-column-span: 3;
   }
-  .section-wrapper.contact .form-wrapper .button-wrapper {
+  .section-wrapper.contact .form-wrapper .phone-wrapper {
+    -ms-grid-row: 1;
+    -ms-grid-column: 3;
+  }
+  .section-wrapper.contact .form-wrapper .selector-wrapper {
     -ms-grid-row: 5;
+    -ms-grid-column: 1;
+    -ms-grid-column-span: 3;
+  }
+  .section-wrapper.contact .form-wrapper .message-wrapper {
+    -ms-grid-row: 7;
+    -ms-grid-column: 1;
+    -ms-grid-column-span: 3;
+  }
+  .section-wrapper.contact .form-wrapper .file-wrapper {
+    -ms-grid-row: 9;
+    -ms-grid-column: 1;
+    -ms-grid-column-span: 3;
+  }
+  .section-wrapper.contact .form-wrapper .button-wrapper {
+    -ms-grid-row: 11;
     -ms-grid-column: 1;
     -ms-grid-column-span: 3;
   }
@@ -2122,8 +2159,8 @@ table.classificacao tbody tr:nth-child(even) {
   border-color: transparent;
 }
 .cal-day--has-games {
-  border-color: #0f8fc6;
-  background: rgb(239.661971831, 249.5774647887, 253.838028169);
+  /*border-color: $lightbloo;*/
+  background: rgb(192.2535211268, 232.8169014085, 250.2464788732);
 }
 .cal-day--has-games::after {
   content: "";
@@ -2133,8 +2170,8 @@ table.classificacao tbody tr:nth-child(even) {
   height: calc(170px - 41px - 120px);
 }
 .cal-day--today {
-  border-color: #f59e42;
-  background-color: rgb(253.9698492462, 245.0075376884, 235.5301507538);
+  /*border-color: $cal-today;*/
+  background-color: rgb(251.4070351759, 220.148241206, 187.0929648241);
 }
 
 .cal-day-number {

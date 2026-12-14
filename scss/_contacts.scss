@@ -39,14 +39,20 @@
         grid-gap: 20px;
         grid-template-columns: repeat(1, 1fr);
         grid-template-areas: "name"
+            "phone"
             "email"
+            "selector"
             "message"
+            "file"
             "submit";
 
         @include mediumScreen {
             grid-template-columns: repeat(2, 1fr);
-            grid-template-areas: "name email"
+            grid-template-areas: "name phone"
+                "email email"
+                "selector selector"
                 "message message"
+                "file file"
                 "submit submit";
         }
 
@@ -76,12 +82,33 @@
             }
         }
 
+        .phone-wrapper {
+            grid-area: phone;
+
+            input {
+                border-radius: 5px;
+                margin-bottom: 0;
+            }
+        }
+
+        .selector-wrapper {
+            grid-area: selector;
+        }
+
         .message-wrapper {
             grid-area: message;
 
             #message {
                 padding-bottom: 110px;
                 border-radius: 5px;
+                margin-bottom: 0;
+            }
+        }
+
+        .file-wrapper {
+            grid-area: file;
+
+            input[type="file"] {
                 margin-bottom: 0;
             }
         }
