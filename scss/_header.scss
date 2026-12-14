@@ -170,7 +170,7 @@ header {
 		position: fixed;
 		top: 80px;
 		right: 0;
-		z-index: 3;
+		z-index: 999;
 
 		background-color: rgba($bg-color, .70);
 		transition: .2s ease;
