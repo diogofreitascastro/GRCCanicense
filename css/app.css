@@ -2657,9 +2657,8 @@ footer .footer-extras ul.fed {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  -ms-flex-pack: distribute;
+      justify-content: space-around;
 }
 @media (min-width: 768px){
   footer .footer-extras ul.livros {
@@ -2688,6 +2687,17 @@ footer .footer-extras ul.fed {
     padding-right: 10px;
     border-right: 1px solid rgba(241, 241, 241, 0.25);
   }
+}
+footer .footer-extras ul.fed {
+  /*li {
+      padding-right: 10px;
+      border-right: 1px solid rgba($bg-color, 0.25);
+
+      &:last-child {
+          border: none;
+          padding: none;
+      }
+  }*/
 }
 footer .footer-extras ul.fed img {
   display: -webkit-box;

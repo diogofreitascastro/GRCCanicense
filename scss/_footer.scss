@@ -274,12 +274,22 @@ footer {
             grid-gap: 10px;
             padding-right: 10px;
             display: flex;
-            justify-content: center;
+            justify-content: space-around;
 
             @include mediumScreen {
                 padding-right: 10px;
                 border-right: 1px solid rgba($bg-color, 0.25);
             }
+
+            /*li {
+                padding-right: 10px;
+                border-right: 1px solid rgba($bg-color, 0.25);
+
+                &:last-child {
+                    border: none;
+                    padding: none;
+                }
+            }*/
 
             img {
                 display: flex;
