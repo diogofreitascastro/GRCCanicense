@@ -1850,6 +1850,7 @@ h2[id] {
   gap: 10px;
   margin: 12px 0 24px;
   text-transform: uppercase;
+  font-weight: bold;
 }
 .section-menu a {
   padding: 8px 16px;
