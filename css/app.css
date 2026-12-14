@@ -10,6 +10,13 @@
   src: url("../Gilroy-Bold.ttf");
   font-weight: bold;
 }
+@font-face {
+  font-family: Sportecs;
+  src: url("../Sportecs-Bold.woff2") format("woff2"), url("../Sportecs-Bold.woff") format("woff"), url("../Sportecs-Bold.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 /* MIXINS */
 /* QUERIES */
 /*edited*/
