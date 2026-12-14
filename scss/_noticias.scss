@@ -87,7 +87,7 @@
         color: $bg-color;
         font-size: .85rem;
         font-weight: bold;
-        transition: background .3s ease;
+        transition: $smooth-bg;
 
         &:hover {
             background: $lightbloo;

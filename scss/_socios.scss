@@ -9,7 +9,7 @@
             a {
                 &:hover {
                     h2.center-big {
-                        background-color: $bloo;
+                        background-color: $lightbloo;
                     }
                 }
             }
@@ -17,10 +17,11 @@
 
         h2.center-big {
             padding: 10px 20px;
-            background-color: $lightbloo;
+            background-color: $bloo;
             color: $bg-color;
             width: fit-content;
             border-radius: 5px;
+            transition: $smooth-bg;
         }
     }
 

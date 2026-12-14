@@ -1058,8 +1058,9 @@ main .carousel-btn {
   font-size: 0.85rem;
   font-weight: bold;
   text-decoration: none;
-  -webkit-transition: background 0.3s ease, color 0.3s ease, opacity 0.4s ease;
-  transition: background 0.3s ease, color 0.3s ease, opacity 0.4s ease;
+  -webkit-transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s;
+  border-radius: 5px;
 }
 main .carousel-btn:hover {
   background: #0f8fc6;
@@ -1092,8 +1093,8 @@ main .carousel-arrow {
   font-size: 1.1rem;
   line-height: 1;
   cursor: pointer;
-  -webkit-transition: background 0.3s ease, color 0.3s ease;
-  transition: background 0.3s ease, color 0.3s ease;
+  -webkit-transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 main .carousel-arrow:hover {
   background: #f1f1f1;
@@ -1123,10 +1124,8 @@ main .carousel-dots .dot {
   background: #f1f1f1;
   opacity: 0.5;
   cursor: pointer;
-  -webkit-transition: background 0.3s ease, -webkit-transform 0.3s ease;
-  transition: background 0.3s ease, -webkit-transform 0.3s ease;
-  transition: background 0.3s ease, transform 0.3s ease;
-  transition: background 0.3s ease, transform 0.3s ease, -webkit-transform 0.3s ease;
+  -webkit-transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 main .carousel-dots .dot:hover {
   -webkit-transform: scale(1.2);
@@ -1833,12 +1832,8 @@ main .carousel-dots .dot.active {
     gap: 20px;
   }
 }
-html {
-  scroll-behavior: smooth;
-}
-
 h2[id] {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 60px;
 }
 
 .section-menu {
@@ -1847,13 +1842,13 @@ h2[id] {
   display: flex;
   -ms-flex-wrap: wrap;
       flex-wrap: wrap;
-  gap: 10px;
-  margin: 12px 0 24px;
+  gap: 20px;
+  margin: 10px 0 25px;
   text-transform: uppercase;
   font-weight: bold;
 }
 .section-menu a {
-  padding: 8px 16px;
+  padding: 10px 15px;
   border-radius: 5px;
   background: #1D2756;
   font-size: 0.9rem;
@@ -2122,16 +2117,18 @@ table.classificacao tbody tr:nth-child(even) {
           justify-content: center;
 }
 .section-wrapper.socio-wrapper .become-partner-wrapper a:hover h2.center-big {
-  background-color: #1D2756;
+  background-color: #0f8fc6;
 }
 .section-wrapper.socio-wrapper h2.center-big {
   padding: 10px 20px;
-  background-color: #0f8fc6;
+  background-color: #1D2756;
   color: #f1f1f1;
   width: -webkit-fit-content;
   width: -moz-fit-content;
   width: fit-content;
   border-radius: 5px;
+  -webkit-transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 .section-wrapper .beneficios-wrapper {
   display: -ms-grid;
@@ -2777,8 +2774,8 @@ table.classificacao tbody tr:nth-child(even) {
   color: #f1f1f1;
   font-size: 0.85rem;
   font-weight: bold;
-  -webkit-transition: background 0.3s ease;
-  transition: background 0.3s ease;
+  -webkit-transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 .section-wrapper.noticias .noticia-link:hover {
   background: #0f8fc6;
