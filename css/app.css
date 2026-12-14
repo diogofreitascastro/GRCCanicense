@@ -1150,10 +1150,7 @@ main .carousel-dots .dot.active {
   --cc-cartao: #f2f2f2;
   --cc-num: #0f8fc6;
   --cc-azul-porto: #003f8a;
-  --cc-texto: #111;
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 20px 16px;
+  --cc-texto: #010101;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   color: var(--cc-texto);
 }
