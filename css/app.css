@@ -2163,7 +2163,7 @@ table.classificacao tbody tr:nth-child(even) {
 }
 .cal-day--has-games {
   /*border-color: $lightbloo;*/
-  background: rgb(192.2535211268, 232.8169014085, 250.2464788732);
+  background: #e1e1e1;
 }
 .cal-day--has-games::after {
   content: "";
@@ -2174,7 +2174,7 @@ table.classificacao tbody tr:nth-child(even) {
 }
 .cal-day--today {
   /*border-color: $cal-today;*/
-  background-color: rgb(251.4070351759, 220.148241206, 187.0929648241);
+  background-color: rgb(192.2535211268, 232.8169014085, 250.2464788732);
 }
 
 .cal-day-number {
