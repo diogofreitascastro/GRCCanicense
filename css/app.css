@@ -1849,6 +1849,7 @@ h2[id] {
       flex-wrap: wrap;
   gap: 10px;
   margin: 12px 0 24px;
+  text-transform: uppercase;
 }
 .section-menu a {
   padding: 8px 16px;
