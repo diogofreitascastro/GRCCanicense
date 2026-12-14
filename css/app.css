@@ -1146,7 +1146,7 @@ main .carousel-dots .dot.active {
 .plantel-cc {
   --cc-cor: #1D2756;
   --cc-claro: #0f8fc6;
-  --cc-vermelho: #e03a3e;
+  /*--cc-vermelho: #e03a3e;*/
   --cc-cartao: #f2f2f2;
   --cc-num: #0f8fc6;
   --cc-azul-porto: #003f8a;
@@ -1175,7 +1175,7 @@ main .carousel-dots .dot.active {
   font-weight: 800;
   font-size: 1rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  /*letter-spacing: .05em;*/
   color: #010101;
   border-bottom: 3px solid #0f8fc6;
   padding-bottom: 4px;
@@ -1833,6 +1833,38 @@ main .carousel-dots .dot.active {
     gap: 20px;
   }
 }
+html {
+  scroll-behavior: smooth;
+}
+
+h2[id] {
+  scroll-margin-top: 90px;
+}
+
+.section-menu {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 24px;
+}
+.section-menu a {
+  padding: 8px 16px;
+  border-radius: 5px;
+  background: #1D2756;
+  font-size: 0.9rem;
+  text-decoration: none;
+  -webkit-transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s;
+  color: #f1f1f1;
+}
+.section-menu a:hover {
+  background: #0f8fc6;
+  color: #f1f1f1;
+}
+
 .section-wrapper.next-games {
   padding-top: 15px;
 }

@@ -14,7 +14,7 @@ $background-color-1: #fff;
 .plantel-cc {
     --cc-cor: #1D2756;
     --cc-claro: #0f8fc6;
-    --cc-vermelho: #e03a3e;
+    /*--cc-vermelho: #e03a3e;*/
     --cc-cartao: #f2f2f2;
     --cc-num: #0f8fc6;
     --cc-azul-porto: #003f8a;
@@ -45,7 +45,7 @@ $background-color-1: #fff;
         font-weight: 800;
         font-size: 1rem;
         text-transform: uppercase;
-        letter-spacing: .05em;
+        /*letter-spacing: .05em;*/
         color: $text-color;
         border-bottom: 3px solid $lightbloo;
         padding-bottom: 4px;
@@ -748,4 +748,30 @@ $background-color-1: #fff;
             gap: 20px;
         }
     }
+}
+
+html { scroll-behavior: smooth; }
+
+h2[id] { scroll-margin-top: 90px; } // ajusta à altura do teu header fixo
+
+.section-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 24px;
+
+  a {
+    padding: 8px 16px;
+    border-radius: 5px;
+    background: $bloo;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+    color: $bg-color;
+
+    &:hover {
+      background: $lightbloo;   // troca pelas cores do clube
+      color: $bg-color;
+    }
+  }
 }

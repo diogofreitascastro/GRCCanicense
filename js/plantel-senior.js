@@ -157,3 +157,25 @@
         });
     }
 })();
+
+document.addEventListener('DOMContentLoaded', function () {
+  var menu = document.getElementById('section-menu');
+  if (!menu) return;
+
+  document.querySelectorAll('h2').forEach(function (h2) {
+    var texto = h2.textContent.trim();
+    if (texto === 'Seniores') return; // só ignora o título da página
+
+    // Cria um id a partir do texto, se ainda não tiver (ex.: "Plantel 2026/27" -> "plantel-2026-27")
+    if (!h2.id) {
+      h2.id = texto.toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    }
+
+    var a = document.createElement('a');
+    a.href = '#' + h2.id;
+    a.textContent = texto;
+    menu.appendChild(a);
+  });
+});
