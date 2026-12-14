@@ -477,21 +477,21 @@ body {
   }
 }
 .section-container:last-child {
-  padding-bottom: 130px;
+  padding-bottom: 150px;
 }
 @media (min-width: 768px) {
   .section-container:last-child {
-    padding-bottom: 120px;
+    padding-bottom: 140px;
   }
 }
 @media (min-width: 992px) {
   .section-container:last-child {
-    padding-bottom: 140px;
+    padding-bottom: 160px;
   }
 }
 @media (min-width: 1200px) {
   .section-container:last-child {
-    padding-bottom: 140px;
+    padding-bottom: 160px;
   }
 }
 .section-container .section-wrapper {
@@ -988,7 +988,7 @@ main .carousel-wrapper.fade-out {
 main .carousel {
   position: relative;
   width: 100%;
-  height: calc(100vh - 80px - 100px);
+  height: calc(100vh - 80px - 120px);
   overflow: hidden;
   background: #1D2756;
 }
@@ -1002,17 +1002,17 @@ main .carousel::after {
 }
 @media (min-width: 768px) {
   main .carousel {
-    height: calc(100vh - 80px - 90px);
+    height: calc(100vh - 80px - 110px);
   }
 }
 @media (min-width: 992px) {
   main .carousel {
-    height: calc(100vh - 80px - 90px);
+    height: calc(100vh - 80px - 110px);
   }
 }
 @media (min-width: 1200px) {
   main .carousel {
-    height: calc(100vh - 80px - 90px);
+    height: calc(100vh - 80px - 110px);
   }
 }
 main .carousel .slide {
@@ -1084,7 +1084,7 @@ main .carousel-arrow {
   padding: 0;
   border: 0;
   border-radius: 5px;
-  background: rgba(29, 39, 86, 0.75);
+  background: transparent;
   color: #f1f1f1;
   font-size: 1.1rem;
   line-height: 1;
@@ -2438,7 +2438,7 @@ footer .footer-extras {
             justify-content: center;
     -ms-grid-columns: 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr 10px 1fr;
     grid-template-columns: repeat(12, 1fr);
-        grid-template-areas: "dev dev livros livros livros livros livros livros livros livros fed socials";
+        grid-template-areas: "dev dev livros livros livros livros livros livros livros fed fed socials";
   }
 }
 footer .footer-extras ul {
@@ -2495,12 +2495,13 @@ footer .footer-extras ul.livros {
   text-align: center;
   font-size: 0.4rem;
   grid-gap: 10px;
+  height: 20px;
 }
 @media (min-width: 768px) {
   footer .footer-extras ul.livros {
     padding: 0 20px;
-    border-right: 1px solid rgba(241, 241, 241, 0.15);
-    height: 20px;
+    border-right: 1px solid rgba(241, 241, 241, 0.25);
+    height: 40px;
   }
   footer .footer-extras ul.livros li {
     height: 100%;
@@ -2548,10 +2549,11 @@ footer .footer-extras ul.dev {
           flex-flow: row;
   grid-gap: 10px;
   font-size: 0.4rem;
+  height: 20px;
 }
 @media (min-width: 768px) {
   footer .footer-extras ul.dev {
-    height: 20px;
+    height: 40px;
   }
   footer .footer-extras ul.dev li {
     height: 100%;
@@ -2572,15 +2574,17 @@ footer .footer-extras ul.dev {
   }
 }
 footer .footer-extras ul.dev li {
+  color: #f1f1f1;
+  opacity: 0.5;
   padding-right: 10px;
-  border-right: 1px solid rgba(241, 241, 241, 0.15);
+  border-right: 1px solid rgba(241, 241, 241, 0.5);
 }
 footer .footer-extras ul.dev li:last-child {
   border: none;
 }
 @media (min-width: 768px) {
   footer .footer-extras ul.dev li:last-child {
-    border-right: 1px solid rgba(241, 241, 241, 0.15);
+    border-right: 1px solid rgba(241, 241, 241, 0.5);
   }
 }
 footer .footer-extras ul.socials {
@@ -2633,7 +2637,6 @@ footer .footer-extras ul.fed {
   -ms-grid-column: 17;
   -ms-grid-column-span: 3;
   grid-area: fed;
-  border-right: 1px solid rgba(241, 241, 241, 0.15);
   padding-right: 10px;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -2646,7 +2649,7 @@ footer .footer-extras ul.fed {
   footer .footer-extras ul.livros {
     -ms-grid-row: 1;
     -ms-grid-column: 5;
-    -ms-grid-column-span: 15;
+    -ms-grid-column-span: 13;
   }
   footer .footer-extras ul.dev {
     -ms-grid-row: 1;
@@ -2660,13 +2663,14 @@ footer .footer-extras ul.fed {
   }
   footer .footer-extras ul.fed {
     -ms-grid-row: 1;
-    -ms-grid-column: 21;
-    -ms-grid-column-span: 1;
+    -ms-grid-column: 19;
+    -ms-grid-column-span: 3;
   }
 }
 @media (min-width: 768px) {
   footer .footer-extras ul.fed {
     padding-right: 10px;
+    border-right: 1px solid rgba(241, 241, 241, 0.25);
   }
 }
 footer .footer-extras ul.fed img {
@@ -2679,11 +2683,11 @@ footer .footer-extras ul.fed img {
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
-  height: 10px;
+  height: 20px;
 }
 @media (min-width: 768px) {
   footer .footer-extras ul.fed img {
-    height: 20px;
+    height: 40px;
   }
 }
 

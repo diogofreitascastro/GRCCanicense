@@ -120,7 +120,7 @@ footer {
             flex-flow: row;
             justify-content: center;
             grid-template-columns: repeat(12, 1fr);
-            grid-template-areas: "dev dev livros livros livros livros livros livros livros livros fed socials";
+            grid-template-areas: "dev dev livros livros livros livros livros livros livros fed fed socials";
         }
 
         ul {
@@ -170,10 +170,12 @@ footer {
             font-size: 0.4rem;
             grid-gap: 10px;
 
+            height: 20px;
+
             @include mediumScreen {
                 padding: 0 20px;
-                border-right: 1px solid rgba($bg-color, 0.15);
-                height: 20px;
+                border-right: 1px solid rgba($bg-color, 0.25);
+                height: 40px;
 
                 li {
                     height: 100%;
@@ -202,8 +204,10 @@ footer {
             grid-gap: 10px;
             font-size: 0.4rem;
 
+            height: 20px;
+
             @include mediumScreen {
-                height: 20px;
+                height: 40px;
 
                 li {
                     height: 100%;
@@ -218,14 +222,16 @@ footer {
             }
 
             li {
+                color: $bg-color;
+                opacity: 0.5;
                 padding-right: 10px;
-                border-right: 1px solid rgba($bg-color, 0.15);
+                border-right: 1px solid rgba($bg-color, 0.5);
 
                 &:last-child {
                     border: none;
 
                     @include mediumScreen {
-                        border-right: 1px solid rgba($bg-color, 0.15);
+                        border-right: 1px solid rgba($bg-color, 0.5);
                     }
                 }
             }
@@ -262,23 +268,23 @@ footer {
 
         ul.fed {
             grid-area: fed;
-            border-right: 1px solid rgba($bg-color, 0.15);
             padding-right: 10px;
             display: flex;
             justify-content: center;
 
             @include mediumScreen {
                 padding-right: 10px;
+                border-right: 1px solid rgba($bg-color, 0.25);
             }
 
             img {
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                height: 10px;
+                height: 20px;
 
                 @include mediumScreen {
-                    height: 20px;
+                    height: 40px;
                 }
             }
         }
