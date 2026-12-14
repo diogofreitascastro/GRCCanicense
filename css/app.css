@@ -2304,11 +2304,6 @@ iframe {
 .section-wrapper.bilhar .hero-image-wrapper img, .section-wrapper.atletismo .hero-image-wrapper img, .section-wrapper.padel .hero-image-wrapper img {
   max-height: 400px;
 }
-.section-wrapper ul {
-  margin-left: 20px;
-  list-style-type: circle;
-}
-
 footer {
   background-color: #1D2756;
   position: fixed;
