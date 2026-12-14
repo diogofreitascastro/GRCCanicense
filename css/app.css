@@ -2599,6 +2599,7 @@ footer .footer-extras ul.socials {
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
+  height: 20px;
 }
 @media (min-width: 768px) {
   footer .footer-extras ul.socials {
@@ -2611,6 +2612,7 @@ footer .footer-extras ul.socials {
     -webkit-box-pack: center;
         -ms-flex-pack: center;
             justify-content: center;
+    height: 40px;
   }
 }
 footer .footer-extras ul.socials li a {
