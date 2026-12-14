@@ -20,6 +20,7 @@
                         <img src="images/sponsors/TACOBELL_WHITE.svg" alt="Taco Bell">
                     </div>-->
                     <div class="sponsors-wrapper">
+                    <h4>Parceiros<h4>
                         <ul id="sponsors"></ul>
                     </div>
                 </div>
