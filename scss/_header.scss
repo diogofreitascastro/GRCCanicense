@@ -10,7 +10,7 @@ header {
 		background-color: $bloo;
 		width: 100%;
 		height: $main-menu-height;
-		z-index: 3;
+		z-index: 999;
 
 		position: fixed;
 		top: 0;

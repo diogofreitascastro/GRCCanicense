@@ -551,7 +551,7 @@ header .main-menu {
   background-color: #1D2756;
   width: 100%;
   height: 80px;
-  z-index: 3;
+  z-index: 999;
   position: fixed;
   top: 0;
   -webkit-transition: 0.2s ease;
@@ -1176,16 +1176,17 @@ main .carousel-dots .dot.active {
   font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--cc-cor);
+  color: #010101;
   border-bottom: 3px solid #0f8fc6;
   padding-bottom: 4px;
-  margin: 34px 0 18px;
+  margin-bottom: 10px;
 }
 .plantel-cc .cc-grid {
   display: -ms-grid;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 28px 36px;
+  margin-bottom: 20px;
 }
 .plantel-cc .cc-card {
   position: relative;
