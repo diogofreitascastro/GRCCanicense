@@ -1144,13 +1144,16 @@ main .carousel-dots .dot.active {
 }
 
 .plantel-cc {
-  --cc-cor: $text-color;
-  --cc-claro: #3a7bd5;
+  --cc-cor: #1D2756;
+  --cc-claro: #0f8fc6;
   --cc-vermelho: #e03a3e;
   --cc-cartao: #f2f2f2;
-  --cc-num: #399be9;
+  --cc-num: #0f8fc6;
   --cc-azul-porto: #003f8a;
   --cc-texto: #111;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px 16px;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   color: var(--cc-texto);
 }
@@ -1176,17 +1179,16 @@ main .carousel-dots .dot.active {
   font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #010101;
+  color: var(--cc-cor);
   border-bottom: 3px solid #0f8fc6;
   padding-bottom: 4px;
-  margin-bottom: 10px;
+  margin: 34px 0 18px;
 }
 .plantel-cc .cc-grid {
   display: -ms-grid;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 28px 36px;
-  margin-bottom: 20px;
 }
 .plantel-cc .cc-card {
   position: relative;
@@ -1830,7 +1832,7 @@ main .carousel-dots .dot.active {
     -webkit-box-pack: center;
         -ms-flex-pack: center;
             justify-content: center;
-    gap: 18px;
+    gap: 20px;
   }
 }
 .section-wrapper.next-games {
