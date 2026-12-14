@@ -1,6 +1,29 @@
 @use "variables" as *;
 
 .section-wrapper {
+    &.socio-wrapper {
+        .become-partner-wrapper {
+            display: flex;
+            justify-content: center;
+            
+            a {
+                &:hover {
+                    h2.center-big {
+                        background-color: $bloo;
+                    }
+                }
+            }
+        }
+
+        h2.center-big {
+            padding: 10px 20px;
+            background-color: $lightbloo;
+            color: $bg-color;
+            width: fit-content;
+            border-radius: 5px;
+        }
+    }
+
     .beneficios-wrapper {
         display: grid;
         grid-gap: 20px;

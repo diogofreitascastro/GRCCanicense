@@ -132,6 +132,7 @@
             span {
                 font-size: 1.5em;
                 font-weight: bold;
+                text-wrap: nowrap;
 
                 @include mediumScreen {
                     font-size: 2em;
