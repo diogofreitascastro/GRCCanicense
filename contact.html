@@ -64,7 +64,7 @@
                     <h2>Envia-nos uma mensagem!</h2>
                 </div>
                 <form target="_blank" action="https://formsubmit.co/geral@grccanicense.pt" method="POST"
-                    class="form-wrapper">
+                    class="form-wrapper" enctype="multipart/form-data">
                     <input type="hidden" name="_captcha" value="false">
                     <input type="hidden" name="_template" value="table">
                     <div class="your-name-wrapper">
@@ -91,9 +91,9 @@
                         <h3>Mensagem</h3>
                         <textarea name="message" id="message" placeholder="Escreva a sua mensagem" required></textarea>
                     </div>
-                    <!--<div class="file-wrapper">
+                    <div class="file-wrapper">
                         <input type="file" name="attachment" accept="image/png, image/jpeg">
-                    </div>-->
+                    </div>
                     <div class="button-wrapper">
                         <button type="submit" class="button-inner">ENVIAR MENSAGEM</button>
                     </div>
