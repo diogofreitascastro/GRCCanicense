@@ -1,5 +1,16 @@
 $(document).ready(function () {
 
+	/* make header smaller on scroll
+	   (registered first, so nothing below can prevent it from running) */
+
+	function atualizarHeader() {
+		$(".main-menu, .drop-down-menu").toggleClass("scrolled", $(window).scrollTop() >= 30);
+	}
+
+	$(window).on('scroll', atualizarHeader);
+	atualizarHeader(); // correct state on load (e.g. page reloaded already scrolled)
+
+
 	/* dropdown menu */
 
 	$('.hamburger').click(function () {
@@ -31,7 +42,9 @@ $(document).ready(function () {
 			.children('a').attr('aria-expanded', 'false');
 	});
 
-	// Arrow scroll
+
+	/* Arrow scroll */
+
 	(function () {
 		const arrow = document.querySelector('.ca3-scroll-down-link');
 		if (!arrow) return;
@@ -63,22 +76,14 @@ $(document).ready(function () {
 	})();
 
 
+	/* carousel: only on pages that define it (index) */
+
 	// starts once the news are on the page (covers both load orders)
-	if (window.noticiasProntas) {
-		iniciarCarrossel();
-	} else {
-		document.addEventListener('noticias-prontas', iniciarCarrossel, { once: true });
-	}
-
-	/* make header smaller on scroll */
-
-	$(window).scroll(function () {
-		var scroll = $(window).scrollTop();
-
-		if (scroll >= 30) {
-			$(".main-menu, .drop-down-menu").addClass("scrolled");
+	if (typeof iniciarCarrossel === 'function') {
+		if (window.noticiasProntas) {
+			iniciarCarrossel();
 		} else {
-			$(".main-menu, .drop-down-menu").removeClass("scrolled");
+			document.addEventListener('noticias-prontas', iniciarCarrossel, { once: true });
 		}
-	});
+	}
 });
