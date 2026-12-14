@@ -2347,6 +2347,7 @@ iframe {
 .section-wrapper.bilhar ul, .section-wrapper.atletismo ul, .section-wrapper.padel ul {
   margin-left: 20px;
   list-style-type: disc;
+  margin-bottom: 10px;
 }
 
 footer {
