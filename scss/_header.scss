@@ -265,7 +265,7 @@ header {
 
 		&.open {
 			display: block;
-			z-index: 3;
+			z-index: 999;
 		}
 	}
 }

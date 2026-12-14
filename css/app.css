@@ -714,7 +714,7 @@ header .drop-down-menu {
   position: fixed;
   top: 80px;
   right: 0;
-  z-index: 3;
+  z-index: 999;
   background-color: rgba(241, 241, 241, 0.7);
   -webkit-transition: 0.2s ease;
   transition: 0.2s ease;
@@ -800,7 +800,7 @@ header .drop-down-menu ul li.has-submenu.open > a::after {
 }
 header .drop-down-menu.open {
   display: block;
-  z-index: 3;
+  z-index: 999;
 }
 
 /* Icon 1 */
