@@ -41,10 +41,7 @@
                     </ul>
                     <ul class="dev">
                         <li>
-                            concor_ência™ PUBLICIDADE
-                        </li>
-                        <li>
-                            Diogo Castro ©
+                            © concor_ência™ PUBLICIDADE  |  Diogo Castro
                         </li>
                     </ul>
                     <ul class="fed">

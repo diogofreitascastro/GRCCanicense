@@ -1,0 +1,23 @@
+@use "variables" as *;
+
+.section-wrapper {
+    &.bilhar,
+    &.atletismo,
+    &.padel {
+        .hero-image-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+
+            img {
+                max-height: 400px;
+            }
+        }
+    }
+
+    ul {
+        margin-left: 20px;
+        list-style-type: circle;
+    }
+}

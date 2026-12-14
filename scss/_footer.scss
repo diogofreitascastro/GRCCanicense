@@ -8,7 +8,7 @@ footer {
     z-index: 3;
 
     .section-container.footer {
-        padding: 10px 10px 10px;
+        padding: 25px 10px 10px;
 
         section.section-wrapper.footer2 {
             max-width: 100%;
@@ -175,6 +175,7 @@ footer {
             @include mediumScreen {
                 padding: 0 20px;
                 border-right: 1px solid rgba($bg-color, 0.25);
+                border-left: 1px solid rgba($bg-color, 0.25);
                 height: 40px;
 
                 li {
@@ -225,13 +226,11 @@ footer {
                 color: $bg-color;
                 opacity: 0.5;
                 padding-right: 10px;
-                border-right: 1px solid rgba($bg-color, 0.5);
 
                 &:last-child {
                     border: none;
 
                     @include mediumScreen {
-                        border-right: 1px solid rgba($bg-color, 0.5);
                     }
                 }
             }

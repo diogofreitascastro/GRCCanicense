@@ -236,6 +236,10 @@ body {
 		max-width: 500px;
 		margin: auto;
 
+		p {
+			margin-bottom: 10px;
+		}
+
 		@include mediumScreen {
 			max-width: 1400px;
 		}
