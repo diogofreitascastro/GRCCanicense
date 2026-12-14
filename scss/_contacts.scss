@@ -93,6 +93,10 @@
 
         .selector-wrapper {
             grid-area: selector;
+
+            select {
+                border-radius: 5px;
+            }
         }
 
         .message-wrapper {

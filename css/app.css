@@ -1605,6 +1605,9 @@ table.classificacao tbody tr:nth-child(even) {
   -ms-grid-column: 1;
   grid-area: selector;
 }
+.section-wrapper.contact .form-wrapper .selector-wrapper select {
+  border-radius: 5px;
+}
 .section-wrapper.contact .form-wrapper .message-wrapper {
   -ms-grid-row: 9;
   -ms-grid-column: 1;
