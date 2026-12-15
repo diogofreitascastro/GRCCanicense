@@ -785,36 +785,6 @@ h2[id] {
 // Título com seta + menu, sempre na mesma linha.
 // Computador: o menu sai à frente do título.
 // Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
-// Título com seta + menu, sempre na mesma linha.
-// Computador: o menu sai à frente do título.
-// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
-// Título com seta + menu, sempre na mesma linha.
-// Computador: o menu sai à frente do título.
-// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
-// Título com seta + menu, sempre na mesma linha.
-// Computador: o menu sai à frente do título.
-// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
-// Título com seta + menu, sempre na mesma linha.
-// Computador: o menu sai à frente do título.
-// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
-// Título com seta + menu, sempre na mesma linha.
-// Computador: o menu sai à frente do título.
-// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
-// Título com seta + menu, sempre na mesma linha.
-// Computador: o menu sai à frente do título.
-// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
-// Título com seta + menu, sempre na mesma linha.
-// Computador: o menu sai à frente do título.
-// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
-// Título com seta + menu, sempre na mesma linha.
-// Computador: o menu sai à frente do título.
-// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
-// Título com seta + menu, sempre na mesma linha.
-// Computador: o menu sai à frente do título.
-// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
-// Título com seta + menu, sempre na mesma linha.
-// Computador: o menu sai à frente do título.
-// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
 .section-dropdown {
     position: relative;
     display: flex;
@@ -830,7 +800,7 @@ h2[id] {
         bottom: 12px; // alinhada com a base do retângulo azul
         width: 0;
         height: 1px;
-        background: $white;
+        background: transparent;
         transition: width .35s ease;
     }
 
