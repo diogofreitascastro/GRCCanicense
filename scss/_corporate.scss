@@ -2,12 +2,12 @@
 
 .section-wrapper.corporate {
     .partners-wrapper {
-        display: grid;
+        display: flex;
         grid-template-columns: repeat(2, 1fr);
         grid-gap: 20px;
         flex: 1 1 0;
         flex-wrap: wrap;
-        margin-bottom: 10px;
+        margin-bottom: 30px;
 
         img {
             align-self: anchor-center;
