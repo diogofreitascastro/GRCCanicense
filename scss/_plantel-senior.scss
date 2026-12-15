@@ -759,132 +759,336 @@ h2[id] {
     scroll-margin-top: 70px;
 }
 
+// painéis: cada secção é uma "página" que desliza
+.paineis {
+    &__topo {
+        position: relative;
+        z-index: 50; // o menu fica por cima dos painéis
+    }
+
+    // corta o que sai do ecrã, só durante o movimento
+    &.a-deslizar {
+        overflow-x: hidden;
+        overflow-x: clip;
+    }
+
+    .painel[hidden] {
+        display: none;
+    }
+
+    // todos os títulos à mesma altura
+    .painel.next-games {
+        padding-top: 0;
+    }
+}
+
+// Título com seta + menu, sempre na mesma linha.
+// Computador: o menu sai à frente do título.
+// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
+// Título com seta + menu, sempre na mesma linha.
+// Computador: o menu sai à frente do título.
+// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
+// Título com seta + menu, sempre na mesma linha.
+// Computador: o menu sai à frente do título.
+// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
+// Título com seta + menu, sempre na mesma linha.
+// Computador: o menu sai à frente do título.
+// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
+// Título com seta + menu, sempre na mesma linha.
+// Computador: o menu sai à frente do título.
+// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
+// Título com seta + menu, sempre na mesma linha.
+// Computador: o menu sai à frente do título.
+// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
+// Título com seta + menu, sempre na mesma linha.
+// Computador: o menu sai à frente do título.
+// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
+// Título com seta + menu, sempre na mesma linha.
+// Computador: o menu sai à frente do título.
+// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
+// Título com seta + menu, sempre na mesma linha.
+// Computador: o menu sai à frente do título.
+// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
+// Título com seta + menu, sempre na mesma linha.
+// Computador: o menu sai à frente do título.
+// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
+// Título com seta + menu, sempre na mesma linha.
+// Computador: o menu sai à frente do título.
+// Telemóvel/tablet: o título recolhe para a esquerda e dá o lugar ao menu.
 .section-dropdown {
     position: relative;
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    // linha branca: de baixo de "Seniores" até ao fim do menu, só com o menu aberto.
+    // O retângulo azul corre por cima dela.
+    &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 12px; // alinhada com a base do retângulo azul
+        width: 0;
+        height: 1px;
+        background: $white;
+        transition: width .35s ease;
+    }
+
+    &.menu-aberto::before {
+        width: var(--linha-l, 100%);
+        transition-duration: .4s;
+    }
+
+    .title-with-bar {
+        flex: 0 0 auto;
+
+        // a barra cresce da esquerda para a direita
+        &::after {
+            transition: width .3s ease, left .3s ease;
+        }
+    }
 
     &__toggle {
         display: flex;
         align-items: center;
-        gap: 10px;
         background: none;
         border: 0;
         padding: 0;
         cursor: pointer;
         color: inherit;
         text-transform: uppercase;
+        transition: color .3s ease;
+    }
 
-        h2 {
-            margin: 0;
+    // palavra "Seniores": a coluna da grelha vai de 1fr a 0fr para a recolher
+    &__titulo {
+        display: grid;
+        grid-template-columns: 1fr;
+
+        &,
+        span {
+            font: inherit; // mantém o bold do título
+        }
+
+        span {
+            display: flex;
+            justify-content: flex-end; // ao recolher, a palavra sai pela esquerda
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            padding-right: 10px;
         }
     }
 
+    // a setinha aponta para a direita e roda quando o menu abre
     &__arrow {
+        flex: 0 0 auto;
+        transform: rotate(-90deg);
         transition: transform .25s ease;
     }
 
     &__toggle[aria-expanded="true"] &__arrow {
-        transform: rotate(180deg);
+        transform: rotate(90deg);
     }
 
+    // logo após o clique: a barra completa-se antes de o menu abrir
+    &.barra-cheia {
+        .title-with-bar::after {
+            width: 100%;
+        }
+
+        .section-dropdown__toggle {
+            color: $lightbloo;
+        }
+    }
+
+    // o mesmo ao passar o rato (só em aparelhos com rato);
+    // com o menu aberto, o título fica no estado original
+    @media (hover: hover) {
+        &:not(.menu-aberto) .title-with-bar:hover::after {
+            width: 100%;
+        }
+
+        &:not(.menu-aberto) .title-with-bar:hover .section-dropdown__toggle {
+            color: $lightbloo;
+        }
+    }
+
+    // menu em linha: destapa-se da esquerda para a direita e,
+    // se não couber (ou se tiver mais opções), desliza na horizontal
     &__menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        min-width: 230px;
-        background: $white;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
-        z-index: 50;
+        position: relative;
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        gap: 20px;
+        margin: -10px 0 10px; // compensa a área de toque das opções
+        padding-right: 24px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        font-size: 14px;
         text-transform: uppercase;
+        mask-image: linear-gradient(to right, transparent, #000 var(--esbate-esq, 0px), #000 calc(100% - 24px), transparent); // esbate os lados: há mais para ver
+        visibility: hidden;
+        clip-path: inset(0 100% 0 0);
+        transition: clip-path .35s ease, visibility 0s .35s;
 
-        &[hidden] {
+        // há opções escondidas à esquerda
+        &.deslizado {
+            --esbate-esq: 24px;
+        }
+
+        &::-webkit-scrollbar {
             display: none;
         }
 
-        a {
-            display: block;
-            padding: 12px 18px;
-            color: $text-color;
-            text-decoration: none;
-            border-bottom: 1px solid #f1f1f1;
-
-            &:last-child {
-                border: none;
-            }
-
-            &:hover {
-                background: #f1f1f1;
-                font-weight: bold;
-            }
+        &.aberto {
+            visibility: visible;
+            clip-path: inset(0 0 0 0);
+            transition: clip-path .4s ease, visibility 0s;
         }
-    }
-}
 
-@media (min-width: 992px) {
-
-    .section-dropdown {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-
-        // o título deixa de ocupar a largura toda
-        .title-with-bar {
+        a {
             flex: 0 0 auto;
-            margin: 0;
-        }
-
-        // a setinha passa a apontar para a direita (e roda quando abre)
-        .section-dropdown__arrow {
-            transform: rotate(-90deg);
-            transition: transform .25s;
-        }
-
-        .section-dropdown__toggle[aria-expanded="true"] .section-dropdown__arrow {
-            transform: rotate(90deg); // ou 0deg, se preferires que "feche" para a esquerda
-        }
-    }
-
-    // menu ao lado do título, em linha
-    .section-dropdown__menu {
-        position: static; // anula o absolute/top do menu pendente
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 15px;
-        padding: 0;
-        background: none;
-        border: 0;
-        box-shadow: none;
-        animation: dropdown-right .25s ease;
-
-        &[hidden] {
-            display: none;
-        }
-
-        // garante que o atributo hidden continua a esconder
-
-        a {
+            display: block;
+            padding: 10px 0;
+            line-height: 24px;
             white-space: nowrap;
-            padding: 0 10px;
+            color: $lightbloo; // igual à barra por baixo do título
+            text-decoration: none;
 
-            &:hover {
-                background: transparent;
+            // texto invisível em bold: reserva a largura e evita que o menu salte
+            &::after {
+                content: attr(data-texto);
+                display: block;
+                height: 0;
+                overflow: hidden;
+                visibility: hidden;
+                font-weight: bold;
+            }
+
+            // secção que está a ser vista
+            &:hover,
+            &[aria-current] {
                 font-weight: bold;
             }
         }
     }
-}
 
-@keyframes dropdown-right {
-    from {
-        opacity: 0;
-        transform: translateX(-10px);
+    // retângulo azul que vai para baixo da opção escolhida (em todos os ecrãs)
+    &__barra {
+        position: absolute;
+        left: 0;
+        bottom: 2px; // mesma linha da barra do título
+        width: 0;
+        height: 5px;
+        background: $lightbloo;
+        transition: left .35s ease, width .35s ease;
     }
 
-    to {
-        opacity: 1;
-        transform: translateX(0);
+    // telemóvel e tablet: "Seniores" recolhe e fica a seta; a barra passa para o menu
+    @media (max-width: 991.98px) {
+
+        // ao fechar: primeiro recolhe o menu (.35s), depois sai a palavra
+        &__titulo {
+            transition: grid-template-columns .35s ease .3s;
+        }
+
+        .title-with-bar::after {
+            transition: width .3s ease .3s, left .3s ease .3s;
+        }
+
+        &.barra-cheia .title-with-bar::after,
+        &.menu-aberto .title-with-bar::after {
+            transition-delay: 0s;
+        }
+
+        // em "Plantel" a palavra "Seniores" fica à vista; nas outras opções recolhe
+        &.menu-aberto .section-dropdown__titulo {
+            transition-delay: 0s;
+        }
+
+        // ponta da barra por baixo da seta, antes de passar para o menu
+        &.menu-aberto:not(.no-plantel):not(.barra-no-menu) .title-with-bar::after {
+            width: 22px;
+        }
+
+        &.menu-aberto:not(.no-plantel) {
+            .section-dropdown__titulo {
+                grid-template-columns: 0fr;
+
+                span {
+                    padding-right: 0;
+                }
+            }
+        }
+    }
+
+    @media (min-width: 992px) {
+        gap: 26px;
+
+        &__menu {
+            gap: 30px;
+            font-size: 16px;
+        }
+
+        &__barra {
+            bottom: 0; // mesma linha da barra do título
+        }
+    }
+
+    // 1) a barra sai de baixo do título  2) entra no menu e desliza até à opção
+    &.barra-no-menu {
+        .title-with-bar::after {
+            left: calc(100% + 14px); // início do menu
+            width: 0;
+            transition: width .2s ease-in, left .2s ease-in;
+
+            @media (min-width: 992px) {
+                left: calc(100% + 26px);
+            }
+        }
+
+        .section-dropdown__barra {
+            left: var(--barra-x, 0);
+            width: var(--barra-l, 0);
+            transition-delay: .12s;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        &::before,
+        .title-with-bar::after,
+        &__barra,
+        &__titulo,
+        &__menu,
+        &__menu.aberto {
+            transition: none !important;
+        }
+    }
+}
+
+// menus criados na folha Google: cada linha da folha é um bloco
+.painel__bloco {
+    margin-bottom: 30px;
+
+    p {
+        white-space: pre-line; // respeita as mudanças de linha da célula
+        text-align: left;
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin-bottom: 15px;
+    }
+
+    a {
+        color: $lightbloo;
+        font-weight: bold;
     }
 }
 
@@ -900,15 +1104,19 @@ h2[id] {
     }
 
     display: inline-flex;
+    flex-direction: row; // seta em cima, texto em baixo
     align-items: center;
-    gap: 6px;
-    padding: 12px 18px;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 15px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 50px;
     background: $bloo; // troca pela cor do clube
     color: $white;
     font: inherit;
-    font-size: 14px;
+    font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
     cursor: pointer;
 
 

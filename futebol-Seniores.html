@@ -27,14 +27,15 @@
 <body>
     <header id="header"></header>
     <main>
-        <div class="section-container">
-            <section class="section-wrapper plantel-cc">
-
+        <!-- Cada .painel é uma "página" do menu: só uma está visível de cada vez.
+             data-painel = endereço (#...), data-menu = texto que aparece no menu -->
+        <div class="section-container paineis">
+            <div class="section-wrapper paineis__topo">
                 <div class="section-dropdown">
                     <h2 class="title-with-bar">
                         <button class="section-dropdown__toggle" type="button" aria-expanded="false"
                             aria-controls="section-menu">
-                            Seniores
+                            <span class="section-dropdown__titulo"><span>Seniores</span></span>
                             <svg class="section-dropdown__arrow" viewBox="0 0 24 24" width="22" height="22"
                                 aria-hidden="true">
                                 <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -42,28 +43,29 @@
                             </svg>
                         </button>
                     </h2>
-                    <nav class="section-dropdown__menu" id="section-menu" aria-label="Secções da página" hidden></nav>
+                    <nav class="section-dropdown__menu" id="section-menu" aria-label="Secções da página"></nav>
                 </div>
+            </div>
 
+            <section class="section-wrapper painel plantel-cc" data-painel="plantel" data-menu="Plantel">
                 <h2>Plantel 2026/27</h2>
                 <div class="cc-conteudo"></div>
             </section>
 
-            <section class="section-wrapper next-games">
+            <section class="section-wrapper painel next-games" data-painel="proximos-jogos" data-menu="Próximos jogos"
+                hidden>
                 <h2>Próximos jogos</h2>
                 <div id="jogos" class="wrapper-next-games" data-escalao="Seniores"></div>
             </section>
-        </div>
 
-        <div class="section-container">
-            <section class="section-wrapper last-results">
+            <section class="section-wrapper painel last-results" data-painel="ultimos-resultados"
+                data-menu="Últimos Resultados" hidden>
                 <h2>Últimos Resultados</h2>
                 <div id="resultados" class="wrapper-last-results" data-escalao="Seniores"></div>
             </section>
-        </div>
 
-        <div class="section-container">
-            <section class="section-wrapper ranking">
+            <section class="section-wrapper painel ranking" data-painel="classificacao" data-menu="Classificação"
+                hidden>
                 <h2>Classificação</h2>
                 <h3>1º Divisão A.F.</h3>
                 <table class="classificacao" data-escalao="seniores">
