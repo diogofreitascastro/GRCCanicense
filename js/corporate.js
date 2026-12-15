@@ -2,7 +2,8 @@
     'use strict';
 
     const REPO = 'diogofreitascastro/GRCCanicense';
-    const MANIFEST_URL = 'js/sponsors.json';
+    // js/corporate.js
+    const MANIFEST_URL = 'js/corporate.json';
     const IMAGE_REGEX = /\.(png|jpe?g|svg|webp)$/i;
 
     // "03_TACOBELL_BLACK.svg" -> "TACOBELL"
