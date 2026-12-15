@@ -3309,9 +3309,8 @@ iframe {
 }
 
 .section-wrapper.corporate .partners-wrapper {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
+  display: -ms-grid;
+  display: grid;
   -ms-grid-columns: 1fr 20px 1fr;
   grid-template-columns: repeat(2, 1fr);
   grid-gap: 20px;
@@ -3326,6 +3325,8 @@ iframe {
   -ms-flex-item-align: anchor-center;
       -ms-grid-row-align: anchor-center;
       align-self: anchor-center;
+  -ms-grid-column-align: center;
+      justify-self: center;
   max-height: 60px;
 }
 @media (min-width: 768px) {
