@@ -4,3 +4,6 @@
 14:27:23:919 [CRITICAL]	SharedConnection - Failed to open WinHTTP Session. O parâmetro está incorreto.
 , last error code = 87 
 14:27:23:920 [ERROR]	Failed to Configure Secure Protocols. WinHTTP Incorrect Handle Type. last error code = 12018 
+17:17:46:105 [CRITICAL]	SharedConnection - Failed to open WinHTTP Session. O parâmetro está incorreto.
+, last error code = 87 
+17:17:46:106 [ERROR]	Failed to Configure Secure Protocols. WinHTTP Incorrect Handle Type. last error code = 12018 
