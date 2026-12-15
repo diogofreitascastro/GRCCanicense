@@ -2720,7 +2720,13 @@ table.classificacao tbody tr:nth-child(even) {
 .section-wrapper.about .historia-wrapper ul li,
 .section-wrapper.about .about-wrapper ul li {
   position: relative;
-  margin-bottom: 10px;
+  margin-bottom: 30px;
+}
+.section-wrapper.historia .historia-wrapper ul li:last-child,
+.section-wrapper.historia .about-wrapper ul li:last-child,
+.section-wrapper.about .historia-wrapper ul li:last-child,
+.section-wrapper.about .about-wrapper ul li:last-child {
+  margin-bottom: 0;
 }
 .section-wrapper.historia .historia-wrapper ul li h4,
 .section-wrapper.historia .about-wrapper ul li h4,
