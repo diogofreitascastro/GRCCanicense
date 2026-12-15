@@ -158,24 +158,105 @@
     }
 })();
 
+/* =====================================================================
+   DROPDOWN DAS SECÇÕES + BACK TO TOP (com scroll suave feito por JS)
+   ===================================================================== */
 document.addEventListener('DOMContentLoaded', function () {
-  var menu = document.getElementById('section-menu');
-  if (!menu) return;
 
-  document.querySelectorAll('h2').forEach(function (h2) {
-    var texto = h2.textContent.trim();
-    if (texto === 'Seniores') return; // só ignora o título da página
+    // --- scroll suave por JS (não depende do CSS scroll-behavior) ---
+    function scrollSuave(destino, duracao) {
+        duracao = duracao || 600;
+        var inicio = window.scrollY;
+        var distancia = destino - inicio;
+        var t0 = null;
 
-    // Cria um id a partir do texto, se ainda não tiver (ex.: "Plantel 2026/27" -> "plantel-2026-27")
-    if (!h2.id) {
-      h2.id = texto.toLowerCase()
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+        function easing(t) {
+            return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        }
+
+        function passo(ts) {
+            if (!t0) t0 = ts;
+            var p = Math.min((ts - t0) / duracao, 1);
+            window.scrollTo({ top: inicio + distancia * easing(p), behavior: 'instant' });
+            if (p < 1) requestAnimationFrame(passo);
+        }
+
+        requestAnimationFrame(passo);
     }
 
-    var a = document.createElement('a');
-    a.href = '#' + h2.id;
-    a.textContent = texto;
-    menu.appendChild(a);
-  });
+    // --- dropdown das secções ---
+    var menu = document.getElementById('section-menu');
+    var toggle = document.querySelector('.section-dropdown__toggle');
+
+    if (menu && toggle) {
+
+        // gerar as ligações a partir dos h2
+        document.querySelectorAll('h2').forEach(function (h2) {
+            var texto = h2.textContent.trim();
+            if (texto === 'Seniores') return;
+
+            if (!h2.id) {
+                h2.id = texto.toLowerCase()
+                    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                    .replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+            }
+
+            var a = document.createElement('a');
+            a.href = '#' + h2.id;
+            a.textContent = texto;
+            menu.appendChild(a);
+        });
+
+        // abrir/fechar
+        function fechar() {
+            menu.hidden = true;
+            toggle.setAttribute('aria-expanded', 'false');
+        }
+
+        toggle.addEventListener('click', function () {
+            var aberto = toggle.getAttribute('aria-expanded') === 'true';
+            menu.hidden = aberto;
+            toggle.setAttribute('aria-expanded', String(!aberto));
+        });
+
+        // clicar numa ligação: scroll suave até à secção e fechar o menu
+        menu.addEventListener('click', function (e) {
+            var a = e.target.closest('a[href^="#"]');
+            if (!a) return;
+
+            var alvo = document.getElementById(a.getAttribute('href').slice(1));
+            if (alvo) {
+                e.preventDefault();
+                var margem = parseInt(getComputedStyle(alvo).scrollMarginTop, 10) || 0;
+                var y = alvo.getBoundingClientRect().top + window.scrollY - margem;
+                scrollSuave(y);
+                history.replaceState(null, '', '#' + alvo.id);
+            }
+
+            fechar();
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.section-dropdown')) fechar();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') fechar();
+        });
+    }
+
+    // --- botão Back to top ---
+    var btn = document.getElementById('back-to-top');
+    if (btn) {
+        function atualizar() {
+            btn.classList.toggle('is-visible', window.scrollY > 300);
+        }
+
+        window.addEventListener('scroll', atualizar, { passive: true });
+        atualizar();
+
+        btn.addEventListener('click', function () {
+            scrollSuave(0);
+        });
+    }
 });

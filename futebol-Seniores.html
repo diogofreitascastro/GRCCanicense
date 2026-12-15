@@ -29,11 +29,26 @@
     <main>
         <div class="section-container">
             <section class="section-wrapper plantel-cc">
-                <h2 class="title-with-bar">Seniores</h2>
-                <nav class="section-menu" id="section-menu" aria-label="Secções da página"></nav>
+
+                <div class="section-dropdown">
+                    <h2 class="title-with-bar">
+                        <button class="section-dropdown__toggle" type="button" aria-expanded="false"
+                            aria-controls="section-menu">
+                            Seniores
+                            <svg class="section-dropdown__arrow" viewBox="0 0 24 24" width="22" height="22"
+                                aria-hidden="true">
+                                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </h2>
+                    <nav class="section-dropdown__menu" id="section-menu" aria-label="Secções da página" hidden></nav>
+                </div>
+
                 <h2>Plantel 2026/27</h2>
                 <div class="cc-conteudo"></div>
             </section>
+
             <section class="section-wrapper next-games">
                 <h2>Próximos jogos</h2>
                 <div id="jogos" class="wrapper-next-games" data-escalao="Seniores"></div>
@@ -65,6 +80,13 @@
         </div>
     </main>
     <footer id="footer"></footer>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Voltar ao topo">
+        Back to top
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+        </svg>
+    </button>
     <!-- SCRIPTS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>

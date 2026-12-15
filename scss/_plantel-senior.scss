@@ -751,32 +751,120 @@ $background-color-1: #fff;
     }
 }
 
-h2[id] { scroll-margin-top: 60px; } // ajusta à altura do teu header fixo
+html {
+    scroll-behavior: auto;
+}
 
-.section-menu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 10px 0 25px;
-  text-transform: uppercase;
-  font-weight: bold;
+// compensa o header fixo ao saltar para a secção
+h2[id] {
+    scroll-margin-top: 90px;
+}
 
-  @include largeScreen {
-    gap: 20px;
-  }
+.section-dropdown {
+    position: relative;
+    display: inline-block;
 
-  a {
-    padding: 10px 15px;
-    border-radius: 5px;
-    background: $bloo;
-    font-size: 0.9rem;
-    text-decoration: none;
-    transition: $smooth-bg;
-    color: $bg-color;
+    &__toggle {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        color: inherit;
+        text-transform: uppercase;
+
+        h2 {
+            margin: 0;
+        }
+    }
+
+    &__arrow {
+        transition: transform .25s ease;
+    }
+
+    &__toggle[aria-expanded="true"] &__arrow {
+        transform: rotate(180deg);
+    }
+
+    &__menu {
+        position: absolute;
+        top: calc(100% + 5px);
+        left: 0;
+        min-width: 230px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+        z-index: 50;
+        text-transform: uppercase;
+
+        &[hidden] {
+            display: none;
+        }
+
+        a {
+            display: block;
+            padding: 12px 18px;
+            color: $text-color;
+            text-decoration: none;
+            border-bottom: 1px solid #f1f1f1;
+
+            &:last-child {
+                border: none;
+            }
+
+            &:hover {
+                background: $white;
+            }
+        }
+    }
+}
+
+.back-to-top {
+    position: fixed;
+    right: 20px;
+    // respeita a barra inferior dos telemóveis (iPhone / modo app)
+    bottom: calc(20px + $footer-small);
+    z-index: 60;
+
+    @include mediumScreen {
+        bottom: calc(20px + $footer-medium);
+    }
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: $bloo; // troca pela cor do clube
+    color: $white;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+
+
+    // escondido por defeito
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity .25s ease,
+    transform .25s ease,
+    visibility .25s;
+
+    &.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        display: inline-flex !important;
+    }
 
     &:hover {
-      background: $lightbloo;   // troca pelas cores do clube
-      color: $bg-color;
+        background: $lightbloo;
     }
-  }
+
+    &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+    }
 }
