@@ -190,10 +190,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (menu && toggle) {
 
-        // gerar as ligações a partir dos h2
+        // gerar as ligações a partir dos h2 (ignora "Seniores" e "Plantel ...")
         document.querySelectorAll('h2').forEach(function (h2) {
             var texto = h2.textContent.trim();
-            if (texto === 'Seniores') return;
+            if (texto === 'Seniores' || texto.indexOf('Plantel') === 0) return;
 
             if (!h2.id) {
                 h2.id = texto.toLowerCase()

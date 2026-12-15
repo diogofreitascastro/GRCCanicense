@@ -867,3 +867,66 @@ h2[id] {
         outline-offset: 2px;
     }
 }
+
+@media (min-width: 992px) {
+
+    .section-dropdown {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        // o título deixa de ocupar a largura toda
+        .title-with-bar {
+            flex: 0 0 auto;
+            margin: 0;
+        }
+
+        // a setinha passa a apontar para a direita (e roda quando abre)
+        .section-dropdown__arrow {
+            transform: rotate(-90deg);
+            transition: transform .25s;
+        }
+
+        .section-dropdown__toggle[aria-expanded="true"] .section-dropdown__arrow {
+            transform: rotate(90deg); // ou 0deg, se preferires que "feche" para a esquerda
+        }
+    }
+
+    // menu ao lado do título, em linha
+    .section-dropdown__menu {
+        position: static; // anula o absolute/top do menu pendente
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+        animation: dropdown-right .25s ease;
+
+        &[hidden] {
+            display: none;
+        }
+
+        // garante que o atributo hidden continua a esconder
+
+        a {
+            white-space: nowrap;
+            padding: 0 10px;
+        }
+    }
+}
+
+@keyframes dropdown-right {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}

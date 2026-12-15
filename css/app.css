@@ -1991,6 +1991,88 @@ h2[id] {
   outline-offset: 2px;
 }
 
+@media (min-width: 992px) {
+  .section-dropdown {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 16px;
+  }
+  .section-dropdown .title-with-bar {
+    -webkit-box-flex: 0;
+        -ms-flex: 0 0 auto;
+            flex: 0 0 auto;
+    margin: 0;
+  }
+  .section-dropdown .section-dropdown__arrow {
+    -webkit-transform: rotate(-90deg);
+            transform: rotate(-90deg);
+    -webkit-transition: -webkit-transform 0.25s;
+    transition: -webkit-transform 0.25s;
+    transition: transform 0.25s;
+    transition: transform 0.25s, -webkit-transform 0.25s;
+  }
+  .section-dropdown .section-dropdown__toggle[aria-expanded=true] .section-dropdown__arrow {
+    -webkit-transform: rotate(90deg);
+            transform: rotate(90deg);
+  }
+  .section-dropdown__menu {
+    position: static;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 0;
+    background: none;
+    border: 0;
+    -webkit-box-shadow: none;
+            box-shadow: none;
+    -webkit-animation: dropdown-right 0.25s ease;
+            animation: dropdown-right 0.25s ease;
+  }
+  .section-dropdown__menu[hidden] {
+    display: none;
+  }
+  .section-dropdown__menu a {
+    white-space: nowrap;
+    padding: 0 10px;
+  }
+}
+@-webkit-keyframes dropdown-right {
+  from {
+    opacity: 0;
+    -webkit-transform: translateX(-10px);
+            transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: translateX(0);
+            transform: translateX(0);
+  }
+}
+@keyframes dropdown-right {
+  from {
+    opacity: 0;
+    -webkit-transform: translateX(-10px);
+            transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: translateX(0);
+            transform: translateX(0);
+  }
+}
 .section-wrapper.next-games {
   padding-top: 15px;
 }
