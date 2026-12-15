@@ -1,7 +1,8 @@
 @use "variables" as *;
 
 .section-wrapper.historia,
-.section-wrapper.about {
+.section-wrapper.about,
+.section-wrapper.palmares {
     @include small-wrapper;
 
     .historia-wrapper,
@@ -71,7 +72,49 @@
                 }
             }
         }
+    }
 
-        
+    /* Palmarés */
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+
+        li {
+            display: inline-block;
+            vertical-align: top;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: $text-color;
+            line-height: 20px;
+            list-style: none;
+            margin: 0px;
+            width: 150px;
+
+            @include mediumScreen {
+                width: 190px;
+            }
+
+            span {
+                display: block;
+                font-size: 34px;
+                color: $lightbloo;
+                font-weight: bold;
+                margin-bottom: 5px;
+            }
+
+            p {
+                text-align: center;
+            }
+
+            img {
+                max-height: 100px;
+                max-width: 100%;
+                margin-bottom: 10px;
+            }
+        }
     }
 }

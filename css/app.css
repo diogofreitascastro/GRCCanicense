@@ -2552,14 +2552,17 @@ table.classificacao tbody tr:nth-child(even) {
 }
 
 .section-wrapper.historia,
-.section-wrapper.about {
+.section-wrapper.about,
+.section-wrapper.palmares {
   max-width: 850px;
   margin: auto;
 }
 .section-wrapper.historia .historia-wrapper,
 .section-wrapper.historia .about-wrapper,
 .section-wrapper.about .historia-wrapper,
-.section-wrapper.about .about-wrapper {
+.section-wrapper.about .about-wrapper,
+.section-wrapper.palmares .historia-wrapper,
+.section-wrapper.palmares .about-wrapper {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -2575,39 +2578,51 @@ table.classificacao tbody tr:nth-child(even) {
 .section-wrapper.historia .historia-wrapper img,
 .section-wrapper.historia .about-wrapper img,
 .section-wrapper.about .historia-wrapper img,
-.section-wrapper.about .about-wrapper img {
+.section-wrapper.about .about-wrapper img,
+.section-wrapper.palmares .historia-wrapper img,
+.section-wrapper.palmares .about-wrapper img {
   max-width: 100px;
 }
 .section-wrapper.historia .historia-wrapper > *,
 .section-wrapper.historia .about-wrapper > *,
 .section-wrapper.about .historia-wrapper > *,
-.section-wrapper.about .about-wrapper > * {
+.section-wrapper.about .about-wrapper > *,
+.section-wrapper.palmares .historia-wrapper > *,
+.section-wrapper.palmares .about-wrapper > * {
   width: 100%;
 }
 .section-wrapper.historia .historia-wrapper > * h3,
 .section-wrapper.historia .about-wrapper > * h3,
 .section-wrapper.about .historia-wrapper > * h3,
-.section-wrapper.about .about-wrapper > * h3 {
+.section-wrapper.about .about-wrapper > * h3,
+.section-wrapper.palmares .historia-wrapper > * h3,
+.section-wrapper.palmares .about-wrapper > * h3 {
   -ms-flex-item-align: start;
       align-self: flex-start;
 }
 .section-wrapper.historia .historia-wrapper > * p,
 .section-wrapper.historia .about-wrapper > * p,
 .section-wrapper.about .historia-wrapper > * p,
-.section-wrapper.about .about-wrapper > * p {
+.section-wrapper.about .about-wrapper > * p,
+.section-wrapper.palmares .historia-wrapper > * p,
+.section-wrapper.palmares .about-wrapper > * p {
   margin-bottom: 10px;
 }
 .section-wrapper.historia .historia-wrapper > * p.quote,
 .section-wrapper.historia .about-wrapper > * p.quote,
 .section-wrapper.about .historia-wrapper > * p.quote,
-.section-wrapper.about .about-wrapper > * p.quote {
+.section-wrapper.about .about-wrapper > * p.quote,
+.section-wrapper.palmares .historia-wrapper > * p.quote,
+.section-wrapper.palmares .about-wrapper > * p.quote {
   font-style: italic;
   opacity: 0.75;
 }
 .section-wrapper.historia .historia-wrapper > * p.assinatura,
 .section-wrapper.historia .about-wrapper > * p.assinatura,
 .section-wrapper.about .historia-wrapper > * p.assinatura,
-.section-wrapper.about .about-wrapper > * p.assinatura {
+.section-wrapper.about .about-wrapper > * p.assinatura,
+.section-wrapper.palmares .historia-wrapper > * p.assinatura,
+.section-wrapper.palmares .about-wrapper > * p.assinatura {
   font-style: italic;
   opacity: 0.75;
   text-align: right;
@@ -2617,13 +2632,17 @@ table.classificacao tbody tr:nth-child(even) {
 .section-wrapper.historia .historia-wrapper,
 .section-wrapper.historia .about-wrapper,
 .section-wrapper.about .historia-wrapper,
-.section-wrapper.about .about-wrapper {
+.section-wrapper.about .about-wrapper,
+.section-wrapper.palmares .historia-wrapper,
+.section-wrapper.palmares .about-wrapper {
   /* História */
 }
 .section-wrapper.historia .historia-wrapper ul,
 .section-wrapper.historia .about-wrapper ul,
 .section-wrapper.about .historia-wrapper ul,
-.section-wrapper.about .about-wrapper ul {
+.section-wrapper.about .about-wrapper ul,
+.section-wrapper.palmares .historia-wrapper ul,
+.section-wrapper.palmares .about-wrapper ul {
   padding-left: 20px;
   position: relative;
   border-left: 2px solid rgba(15, 143, 198, 0.5);
@@ -2631,26 +2650,34 @@ table.classificacao tbody tr:nth-child(even) {
 .section-wrapper.historia .historia-wrapper ul li,
 .section-wrapper.historia .about-wrapper ul li,
 .section-wrapper.about .historia-wrapper ul li,
-.section-wrapper.about .about-wrapper ul li {
+.section-wrapper.about .about-wrapper ul li,
+.section-wrapper.palmares .historia-wrapper ul li,
+.section-wrapper.palmares .about-wrapper ul li {
   position: relative;
   margin-bottom: 10px;
 }
 .section-wrapper.historia .historia-wrapper ul li h4,
 .section-wrapper.historia .about-wrapper ul li h4,
 .section-wrapper.about .historia-wrapper ul li h4,
-.section-wrapper.about .about-wrapper ul li h4 {
+.section-wrapper.about .about-wrapper ul li h4,
+.section-wrapper.palmares .historia-wrapper ul li h4,
+.section-wrapper.palmares .about-wrapper ul li h4 {
   text-align: left;
 }
 .section-wrapper.historia .historia-wrapper ul li p,
 .section-wrapper.historia .about-wrapper ul li p,
 .section-wrapper.about .historia-wrapper ul li p,
-.section-wrapper.about .about-wrapper ul li p {
+.section-wrapper.about .about-wrapper ul li p,
+.section-wrapper.palmares .historia-wrapper ul li p,
+.section-wrapper.palmares .about-wrapper ul li p {
   margin-bottom: 10px;
 }
 .section-wrapper.historia .historia-wrapper ul li::after,
 .section-wrapper.historia .about-wrapper ul li::after,
 .section-wrapper.about .historia-wrapper ul li::after,
-.section-wrapper.about .about-wrapper ul li::after {
+.section-wrapper.about .about-wrapper ul li::after,
+.section-wrapper.palmares .historia-wrapper ul li::after,
+.section-wrapper.palmares .about-wrapper ul li::after {
   position: absolute;
   display: block;
   background: #0f8fc6;
@@ -2660,6 +2687,66 @@ table.classificacao tbody tr:nth-child(even) {
   height: 10px;
   width: 10px;
   border-radius: 50%;
+}
+.section-wrapper.historia,
+.section-wrapper.about,
+.section-wrapper.palmares {
+  /* Palmarés */
+}
+.section-wrapper.historia ul,
+.section-wrapper.about ul,
+.section-wrapper.palmares ul {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  gap: 20px;
+}
+.section-wrapper.historia ul li,
+.section-wrapper.about ul li,
+.section-wrapper.palmares ul li {
+  display: inline-block;
+  vertical-align: top;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #010101;
+  line-height: 20px;
+  list-style: none;
+  margin: 0px;
+  width: 150px;
+}
+@media (min-width: 768px) {
+  .section-wrapper.historia ul li,
+  .section-wrapper.about ul li,
+  .section-wrapper.palmares ul li {
+    width: 190px;
+  }
+}
+.section-wrapper.historia ul li span,
+.section-wrapper.about ul li span,
+.section-wrapper.palmares ul li span {
+  display: block;
+  font-size: 34px;
+  color: #0f8fc6;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.section-wrapper.historia ul li p,
+.section-wrapper.about ul li p,
+.section-wrapper.palmares ul li p {
+  text-align: center;
+}
+.section-wrapper.historia ul li img,
+.section-wrapper.about ul li img,
+.section-wrapper.palmares ul li img {
+  max-height: 100px;
+  max-width: 100%;
+  margin-bottom: 10px;
 }
 
 .section-wrapper.privacidade {
