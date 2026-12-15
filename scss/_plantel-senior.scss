@@ -799,8 +799,8 @@ h2[id] {
         left: 0;
         bottom: 12px; // alinhada com a base do retângulo azul
         width: 0;
-        height: 1px;
-        background: transparent;
+        height: 5px; // discutir isto
+        background: $white;
         transition: width .35s ease;
     }
 

@@ -1909,8 +1909,8 @@ h2[id] {
   left: 0;
   bottom: 12px;
   width: 0;
-  height: 1px;
-  background: transparent;
+  height: 5px;
+  background: #fff;
   -webkit-transition: width 0.35s ease;
   transition: width 0.35s ease;
 }
