@@ -1,8 +1,7 @@
 @use "variables" as *;
 
 .section-wrapper.historia,
-.section-wrapper.about,
-.section-wrapper.palmares {
+.section-wrapper.about {
     @include small-wrapper;
 
     .historia-wrapper,
@@ -73,9 +72,13 @@
             }
         }
     }
+}
 
-    /* Palmarés */
+/* Palmarés */
 
+.section-wrapper.palmares {
+    @include small-wrapper;
+    
     ul {
         display: flex;
         flex-wrap: wrap;
