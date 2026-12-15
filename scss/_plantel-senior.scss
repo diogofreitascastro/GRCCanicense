@@ -731,7 +731,7 @@ $background-color-1: #fff;
     }
 }
 
-@media (prefers-reduced-motion:reduce) {
+/*@media (prefers-reduced-motion:reduce) {
     .plantel-cc {
 
         .cc-rodar,
@@ -739,7 +739,7 @@ $background-color-1: #fff;
             transition: none;
         }
     }
-}
+}*/
 
 @media (max-width:560px) {
     .plantel-cc {

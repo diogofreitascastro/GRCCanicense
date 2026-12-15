@@ -1,0 +1,17 @@
+@use "variables" as *;
+
+.section-wrapper.corporate {
+    .partners-wrapper {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-gap: 20px;
+
+        @include mediumScreen {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        @include largeScreen {
+            grid-template-columns: repeat(6, 1fr);
+        }
+    }
+}
