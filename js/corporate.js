@@ -15,7 +15,7 @@
         return name
             .replace(/\.[^.]+$/, '')   // remove extensão
             .replace(/^\d+_/, '')      // remove prefixo "01_"
-            .replace(/_BLACK$/i, '')   // remove sufixo "_BLACK"
+            .replace(/_CORES$/i, '')   // remove sufixo "_CORES"
             .replace(/[_-]+/g, ' ')
             .trim();
     }
