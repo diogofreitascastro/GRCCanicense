@@ -2722,6 +2722,7 @@ table.classificacao tbody tr:nth-child(even) {
 .section-wrapper.about .historia-wrapper ul li h4,
 .section-wrapper.about .about-wrapper ul li h4 {
   text-align: left;
+  line-height: 1.2rem;
 }
 .section-wrapper.historia .historia-wrapper ul li p,
 .section-wrapper.historia .about-wrapper ul li p,
