@@ -208,6 +208,10 @@ body {
 		@include h2;
 	}
 
+	h3 {
+		@include h3;
+	}
+
 	&:first-child {
 		padding-top: 30px;
 

@@ -46,10 +46,9 @@ $background-color-1: #fff;
         font-size: 1rem;
         text-transform: uppercase;
         /*letter-spacing: .05em;*/
-        color: $text-color;
-        border-bottom: 3px solid $lightbloo;
-        padding-bottom: 4px;
         margin-bottom: 10px;
+
+        @include h3;
     }
 
     .cc-grid {
@@ -757,7 +756,7 @@ html {
 
 // compensa o header fixo ao saltar para a secção
 h2[id] {
-    scroll-margin-top: 90px;
+    scroll-margin-top: 70px;
 }
 
 .section-dropdown {
@@ -790,7 +789,7 @@ h2[id] {
 
     &__menu {
         position: absolute;
-        top: calc(100% + 5px);
+        top: 100%;
         left: 0;
         min-width: 230px;
         background: #fff;

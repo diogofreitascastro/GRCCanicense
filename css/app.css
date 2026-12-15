@@ -475,6 +475,23 @@ body {
     font-size: 1.25rem;
   }
 }
+.section-container h3 {
+  text-align: left;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  color: #0f8fc6;
+}
+@media (min-width: 768px) {
+  .section-container h3 {
+    font-size: 1rem;
+  }
+}
+@media (min-width: 992px) {
+  .section-container h3 {
+    font-size: 1.1rem;
+  }
+}
 .section-container:first-child {
   padding-top: 30px;
 }
@@ -1181,10 +1198,22 @@ main .carousel-dots .dot.active {
   font-size: 1rem;
   text-transform: uppercase;
   /*letter-spacing: .05em;*/
-  color: #010101;
-  border-bottom: 3px solid #0f8fc6;
-  padding-bottom: 4px;
   margin-bottom: 10px;
+  text-align: left;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  color: #0f8fc6;
+}
+@media (min-width: 768px) {
+  .plantel-cc .cc-sec {
+    font-size: 1rem;
+  }
+}
+@media (min-width: 992px) {
+  .plantel-cc .cc-sec {
+    font-size: 1.1rem;
+  }
 }
 .plantel-cc .cc-grid {
   display: -ms-grid;
@@ -1846,7 +1875,7 @@ html {
 }
 
 h2[id] {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 70px;
 }
 
 .section-dropdown {
@@ -1883,7 +1912,7 @@ h2[id] {
 }
 .section-dropdown__menu {
   position: absolute;
-  top: calc(100% + 5px);
+  top: 100%;
   left: 0;
   min-width: 230px;
   background: #fff;
@@ -2910,6 +2939,7 @@ table.classificacao tbody tr:nth-child(even) {
   -webkit-box-flex: 1;
       -ms-flex: 1;
           flex: 1;
+  margin-bottom: 0 !important;
 }
 
 .cal-nav {

@@ -135,6 +135,22 @@ $smooth-bg: background .2s, color .2s;
     }
 }
 
+@mixin h3 {
+    text-align: left;
+    font-size: 1rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    color: $lightbloo;
+
+    @include mediumScreen {
+        font-size: 1rem;
+    }
+
+    @include largeScreen {
+        font-size: 1.1rem;
+    }
+}
+
 
 @mixin random-cmyk {
     .random-cmyk {
