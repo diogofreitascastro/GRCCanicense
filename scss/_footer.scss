@@ -78,6 +78,7 @@ footer {
                 line-height: 15px;
                 text-transform: uppercase;
                 font-size: 0.4rem;
+                opacity: 0.5;
 
                 @include mediumScreen {
                     font-size: 0.6rem;
@@ -160,10 +161,8 @@ footer {
                 a:active {
                     color: $bg-color;
                     opacity: 0.5;
-
-                    img {
-                        height: 20px;
-                    }
+                    // (removido: img { height: 20px; }
+                    //  forçava 20px nos logos ao clicar/visitar e sobrepunha o ul.fed img)
                 }
 
                 a:hover {
