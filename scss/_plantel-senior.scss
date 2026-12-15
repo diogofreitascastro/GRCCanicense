@@ -792,7 +792,7 @@ h2[id] {
         top: 100%;
         left: 0;
         min-width: 230px;
-        background: #fff;
+        background: $white;
         box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
         z-index: 50;
         text-transform: uppercase;
@@ -813,58 +813,10 @@ h2[id] {
             }
 
             &:hover {
-                background: $white;
+                background: #f1f1f1;
+                font-weight: bold;
             }
         }
-    }
-}
-
-.back-to-top {
-    position: fixed;
-    right: 20px;
-    // respeita a barra inferior dos telemóveis (iPhone / modo app)
-    bottom: calc(20px + $footer-small);
-    z-index: 60;
-
-    @include mediumScreen {
-        bottom: calc(20px + $footer-medium);
-    }
-
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 12px 18px;
-    border: 0;
-    border-radius: 999px;
-    background: $bloo; // troca pela cor do clube
-    color: $white;
-    font: inherit;
-    font-size: 14px;
-    cursor: pointer;
-
-
-    // escondido por defeito
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    transition: opacity .25s ease,
-    transform .25s ease,
-    visibility .25s;
-
-    &.is-visible {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-        display: inline-flex !important;
-    }
-
-    &:hover {
-        background: $lightbloo;
-    }
-
-    &:focus-visible {
-        outline: 2px solid #fff;
-        outline-offset: 2px;
     }
 }
 
@@ -915,6 +867,11 @@ h2[id] {
         a {
             white-space: nowrap;
             padding: 0 10px;
+
+            &:hover {
+                background: transparent;
+                font-weight: bold;
+            }
         }
     }
 }
@@ -928,5 +885,54 @@ h2[id] {
     to {
         opacity: 1;
         transform: translateX(0);
+    }
+}
+
+.back-to-top {
+    position: fixed;
+    right: 20px;
+    // respeita a barra inferior dos telemóveis (iPhone / modo app)
+    bottom: calc(20px + $footer-small);
+    z-index: 60;
+
+    @include mediumScreen {
+        bottom: calc(20px + $footer-medium);
+    }
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: $bloo; // troca pela cor do clube
+    color: $white;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+
+
+    // escondido por defeito
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity .25s ease,
+    transform .25s ease,
+    visibility .25s;
+
+    &.is-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        display: inline-flex !important;
+    }
+
+    &:hover {
+        background: $lightbloo;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
     }
 }
