@@ -3361,8 +3361,8 @@ iframe {
 .section-wrapper.corporate .partners-wrapper {
   display: -ms-grid;
   display: grid;
-  -ms-grid-columns: 1fr 20px 1fr;
-  grid-template-columns: repeat(2, 1fr);
+  -ms-grid-columns: 1fr 20px 1fr 20px 1fr;
+  grid-template-columns: repeat(3, 1fr);
   grid-gap: 20px;
   -webkit-box-flex: 1;
       -ms-flex: 1 1 0px;
@@ -3381,8 +3381,8 @@ iframe {
 }
 @media (min-width: 768px) {
   .section-wrapper.corporate .partners-wrapper {
-    -ms-grid-columns: 1fr 20px 1fr 20px 1fr;
-    grid-template-columns: repeat(3, 1fr);
+    -ms-grid-columns: 1fr 20px 1fr 20px 1fr 20px 1fr;
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 @media (min-width: 992px) {
