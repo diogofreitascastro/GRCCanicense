@@ -196,6 +196,7 @@ a.loja-btn.loja-btn-claro {
   .loja-hero-inner {
     position: relative;
     min-height: 100%;
+    max-height: calc(100vh - 80 - $footer-small);
   }
 }
 

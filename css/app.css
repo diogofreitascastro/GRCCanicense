@@ -2675,6 +2675,7 @@ a.loja-btn.loja-btn-claro:hover {
 .hero-slide .loja-hero-inner {
   position: relative;
   min-height: 100%;
+  max-height: calc(100vh - 140px);
 }
 
 .hero-slide.claro {
