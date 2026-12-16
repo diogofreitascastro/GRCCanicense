@@ -1,0 +1,16 @@
+chave,valor,notas
+titular,Grupo Recreativo Cruzado Canicense,Nome do titular da conta
+nif,000 000 000,POR PREENCHER
+iban,PT50 0000 0000 0000 0000 0000 0,POR PREENCHER. Vazio = esconde a transferência
+mb way,000 000 000,POR PREENCHER. Vazio = esconde o MB WAY
+mb way automatico,não,sim = pede o pagamento no telemóvel do cliente. Precisa de contrato com a Ifthenpay (ver Instruções)
+email,geral@grccanicense.pt,Recebe as encomendas e as respostas dos clientes
+morada,"Rua Padre Agostinho Freitas, nº 7, 9125-020 Caniço","Local de levantamento, sai no email"
+telefone,291 934 017,Telefone fixo. Sai na loja e no email
+telemovel,900 000 000,"POR PREENCHER. Ao tocar, pergunta se quer ligar, enviar mensagem ou WhatsApp. Vazio = não aparece"
+segundos destaques,6,Tempo de cada imagem do topo
+preco nome,15,"Valor a somar, em euros"
+preco nome e numero,20,"Valor a somar, em euros"
+efeito camisolas,simples,3d = roda com volume | simples = só vira | especial = dá volta e meia com fundo azul e riscas
+aviso pagamento,As encomendas só são processadas depois de comprovado o recebimento do pagamento.,Texto mostrado na loja e no email
+aviso personalizacao,"Confirma bem o nome e o número: em caso de erro, a personalização é da inteira responsabilidade do cliente.",Texto mostrado na loja e no email

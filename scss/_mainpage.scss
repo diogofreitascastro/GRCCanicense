@@ -143,17 +143,20 @@ main {
         cursor: pointer;
         transition: $smooth-bg;
 
-        &:hover {
-            background: $bg-color;
-            color: $text-color;
-        }
-
         &.prev {
             left: 0.5rem;
+
+            &:hover {
+                left: 0.3rem;
+            }
         }
 
         &.next {
             right: 0.5rem;
+
+            &:hover {
+                right: 0.3rem;
+            }
         }
     }
 

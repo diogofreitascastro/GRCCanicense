@@ -1,0 +1,33 @@
+separador,referencia,nome,descricao,preco,stock unico,stock S,stock M,stock L,stock XL,stock XXL,stock 35-38,stock 39-42,stock 43-46,visivel,personalizar,escolha extra,imagem,costas,fundo,largo,ilustracao
+Equipamento oficial,OF-01,Camisola Azul,Equipamento principal (oficial),35,,10,10,10,10,10,,,,sim,branco,,camisola-azul-frente.webp,camisola-azul-costas.webp,#d5e3f1,,
+Equipamento oficial,OF-02,Camisola Laranja,Equipamento alternativo,35,,10,10,10,10,10,,,,sim,preto,,camisola-laranja-frente.webp,camisola-laranja-costas.webp,#fae2c3,,
+Equipamento oficial,OF-03,Camisola Preta,Equipamento de guarda-redes,35,,10,10,10,10,10,,,,sim,branco,,camisola-preta-frente.webp,camisola-preta-costas.webp,#d9d9de,,
+Equipamento oficial,OF-04,Cachecol,"Cachecol comemorativo da tomada de posse da atual direção. Simboliza o abraçar de um novo projeto e de uma nova visão para o clube, com o orgulho de quem é Cruzado desde 1938. Põe-no ao pescoço e abraça connosco este novo capítulo.",25,20,,,,,,,,,sim,,,cachecol.webp,,#ffffff,sim,
+Treino,TR-01,Kit de treino completo,"Camisola, calção e meias",35,,10,10,10,10,10,,,,sim,,Tamanho das meias: 35-38 | 39-42 | 43-46,treino-kit.svg,,#dfe6ef,sim,sim
+Treino,TR-02,Camisola de treino,Azul claro,18,,10,10,10,10,10,,,,sim,,,treino-camisola.svg,,#e4ebf3,,sim
+Treino,TR-03,Calção de treino,Azul claro,12,,10,10,10,10,10,,,,sim,,,treino-calcao.svg,,#e4ebf3,,sim
+Treino,TR-04,Meias,"Brancas, a partir dos 12 anos",7,,,,,,,10,10,10,sim,,,treino-meias.svg,,#cfdbe8,,sim
+Treino,TR-05,Sweat,Azul claro,28,,10,10,10,10,10,,,,sim,,,treino-sweat.svg,,#e4ebf3,,sim
+Modalidades,MO-01,Camisola de Trail,Atletismo e trail running,25,,10,10,10,10,10,,,,sim,,,mod-trail.svg,,#cfdbe8,,sim
+Modalidades,MO-02,Polo de Bilhar,Pool e Pool Português,25,,10,10,10,10,10,,,,sim,,,mod-bilhar.svg,,#e4ebf3,,sim
+Modalidades,MO-03,Camisola de Padel,Padel,25,,10,10,10,10,10,,,,sim,,,mod-padel.svg,,#e4ebf3,,sim
+Modalidades,MO-04,Camisola Masters +35,"Futebol, Masters +35",30,,10,10,10,10,10,,,,sim,,,mod-masters.svg,,#e4ebf3,,sim
+Modalidades,MO-05,Camisola Veteranos +45,"Futebol, Veteranos +45",30,,10,10,10,10,10,,,,sim,,,mod-veteranos.svg,,#e4ebf3,,sim
+Modalidades,MO-06,Camisola Walking Football,Walking Football +55,30,,10,10,10,10,10,,,,sim,,,mod-walking.svg,,#e4ebf3,,sim
+Modalidades,MO-07,Boné de Trail,Leve e respirável,15,20,,,,,,,,,sim,,,trail-bone.svg,,#e4ebf3,,sim
+Modalidades,MO-08,Colete de Hidratação,"Para trail, com dois bolsos para flasks",45,,10,10,10,10,10,,,,sim,,,trail-colete.svg,,#e4ebf3,,sim
+Modalidades,MO-09,Corta-vento,"Para trail, com capuz",35,,10,10,10,10,10,,,,sim,,,trail-corta-vento.svg,,#e4ebf3,,sim
+Modalidades,MO-10,Gola Tubular,Para o pescoço ou a cabeça,8,20,,,,,,,,,sim,,,trail-gola.svg,,#e4ebf3,,sim
+Modalidades,MO-11,Cinto Porta-dorsal,Segura o dorsal sem alfinetes,9,20,,,,,,,,,sim,,,trail-dorsal.svg,,#e4ebf3,,sim
+Modalidades,MO-12,Flask 500 ml,Garrafa flexível para o colete,12,20,,,,,,,,,sim,,,trail-flask.svg,,#e4ebf3,,sim
+Institucional e saída,IN-01,Fato de treino,Casaco e calça,48,,10,10,10,10,10,,,,sim,,,fato-treino.svg,,#e4ebf3,,sim
+Institucional e saída,IN-02,Pólo,Branco com gola azul,20,,10,10,10,10,10,,,,sim,,,polo.svg,,#d5e3f1,,sim
+Adeptos,AD-01,Camisola de Adepto,Com o logo do clube estampado,15,,10,10,10,10,10,,,,sim,,,fan-camisola.svg,,#cfdbe8,,sim
+Adeptos,AD-02,Pólo de Adepto,Com o logo do clube bordado,22,,10,10,10,10,10,,,,sim,,,fan-polo.svg,,#e4ebf3,,sim
+Adeptos,AD-03,Kispo,Com o logo do clube no peito,55,,10,10,10,10,10,,,,sim,,,fan-kispo.svg,,#e4ebf3,,sim
+Merchandising,ME-01,Garrafa de água,,8,20,,,,,,,,,sim,,,garrafa.svg,,#e4ebf3,,sim
+Merchandising,ME-02,Lanyard,,4,20,,,,,,,,,sim,,,lanyard.svg,,#e4ebf3,,sim
+Merchandising,ME-03,Caneta,,2,20,,,,,,,,,sim,,,caneta.svg,,#e4ebf3,,sim
+Merchandising,ME-04,Boné,,12,20,,,,,,,,,sim,,,bone.svg,,#e4ebf3,,sim
+Merchandising,ME-05,Bolsa,,22,20,,,,,,,,,sim,,,bolsa.svg,,#e4ebf3,,sim
+Merchandising,ME-06,Caderneta,,5,20,,,,,,,,,sim,,,caderneta.svg,,#e4ebf3,,sim
