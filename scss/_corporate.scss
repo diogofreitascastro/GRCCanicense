@@ -10,7 +10,7 @@ $border-left-color-1: #3c4779;
     --bloo: #1D2756;
     --light: #0f8fc6;
     --escuro: #0b6f9b;
-    padding-bottom: calc(var(--rodape, 130px) + 34px);
+    padding-bottom: calc(var(--rodape, 130px));
 
     *,
     *::before,
