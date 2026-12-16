@@ -309,10 +309,9 @@ async function carregarSocios() {
         menu.scrollTo({ left: opcoes[i].offsetLeft - 40, behavior: animar ? 'smooth' : 'instant' });
         if (!mudou) return;
 
+        // só rola quando o clique veio de fora do menu (botões do topo, "Pagar quota", etc.)
         const depois = () => {
-            if (!animar) return;
-            if (rolar) $id('zona').scrollIntoView({ behavior: 'instant' });
-            else window.scrollTo({ top: 0, behavior: 'instant' });
+            if (animar && rolar) $id('zona').scrollIntoView({ behavior: 'instant' });
         };
         if (!animar || semMovimento.matches || !novo.animate) { arrumar(); depois(); return; }
 
