@@ -1,0 +1,20 @@
+/* Treinos: acertos do menu de escalões. O menu e o resto da página vêm do app.css. */
+.tr .tr-topo > .tr-largura { padding-bottom: 34px; }
+.tr-menu { padding-top: 25px; scroll-margin-top: 60px; }
+.tr-menu .paineis__topo { z-index: auto; }
+.tr-menu h2.title-with-bar { position: relative; margin: 0 0 20px; font-size: 1.25rem; text-align: left; text-transform: uppercase; }
+.tr-menu h2.title-with-bar::after { content: ""; position: absolute; left: 0; bottom: -8px; width: 50px; height: 5px; background: #0f8fc6; }
+@media (min-width: 768px) { .tr-menu h2.title-with-bar { font-size: 1.5rem; } }
+@media (min-width: 992px) { .tr-menu h2.title-with-bar { font-size: 1.75rem; } }
+.tr .tr-menu .section-dropdown__toggle { min-height: 0; background: none; font-family: inherit; font-size: inherit; font-weight: inherit; line-height: 1; color: inherit; text-transform: uppercase; }
+.tr-menu .section-dropdown__titulo span { margin-top: -.3em; padding-top: .3em; }
+.tr-menu .section-dropdown::before { height: 1px; }
+.tr-menu .section-dropdown__menu a:focus-visible { outline-offset: -3px; }
+.tr-menu .section-dropdown__arrow { animation: seta-chama 2.6s ease-in-out infinite; }
+.tr-menu .section-dropdown__toggle:hover .section-dropdown__arrow { animation-duration: 1s; }
+.tr .tr-corpo { padding-top: 6px; overflow-x: clip; }
+.tr .tr-proximo { margin: 0 0 16px; font-family: Gilroy-Bold, sans-serif; font-size: 18px; line-height: 1.3; color: #0b6f9b; }
+.tr .tr-proximo.tr-alerta { color: #b5121b; }
+@media (min-width: 1024px) { .tr .tr-topo > .tr-largura { padding-bottom: 44px; } }
+@media print { .tr-menu, .tr .tr-proximo { display: none !important; } .tr .tr-topo > .tr-largura { padding-bottom: 0 !important; } }
+@media (prefers-reduced-motion: reduce) { .tr-menu .section-dropdown__arrow { animation: none; } }
