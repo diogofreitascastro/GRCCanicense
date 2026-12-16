@@ -1150,8 +1150,8 @@ main .carousel-dots .dot {
   background: #f1f1f1;
   opacity: 0.5;
   cursor: pointer;
-  -webkit-transition: background 0.2s, color 0.2s;
-  transition: background 0.2s, color 0.2s;
+  -webkit-transition: width 0.3s, opacity 0.3s;
+  transition: width 0.3s, opacity 0.3s;
 }
 main .carousel-dots .dot:hover {
   -webkit-transform: scale(1.2);
