@@ -1102,34 +1102,35 @@ main .carousel-btn[hidden] {
 }
 main .carousel-arrow {
   position: absolute;
-  top: 50%;
-  -webkit-transform: translateY(-50%);
-          transform: translateY(-50%);
   z-index: 2;
+  bottom: 50%;
   width: 44px;
-  height: 44px;
+  height: 60px;
   padding: 0;
   border: 0;
-  border-radius: 5px;
-  background: transparent;
+  background: none;
   color: #f1f1f1;
-  font-size: 1.1rem;
+  font-size: 2.2rem;
   line-height: 1;
   cursor: pointer;
-  -webkit-transition: background 0.2s, color 0.2s;
-  transition: background 0.2s, color 0.2s;
+  -webkit-transition: -webkit-transform 0.2s;
+  transition: -webkit-transform 0.2s;
+  transition: transform 0.2s;
+  transition: transform 0.2s, -webkit-transform 0.2s;
 }
 main .carousel-arrow.prev {
-  left: 0.5rem;
+  left: 16px;
 }
 main .carousel-arrow.prev:hover {
-  left: 0.3rem;
+  -webkit-transform: translateX(-3px);
+          transform: translateX(-3px);
 }
 main .carousel-arrow.next {
-  right: 0.5rem;
+  right: 16px;
 }
 main .carousel-arrow.next:hover {
-  right: 0.3rem;
+  -webkit-transform: translateX(3px);
+          transform: translateX(3px);
 }
 main .carousel-dots {
   position: absolute;
@@ -1145,7 +1146,7 @@ main .carousel-dots .dot {
   width: 10px;
   height: 10px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: 10px;
   background: #f1f1f1;
   opacity: 0.5;
   cursor: pointer;
@@ -1159,6 +1160,7 @@ main .carousel-dots .dot:hover {
 main .carousel-dots .dot.active {
   background: #f1f1f1;
   opacity: 1;
+  width: 22px;
 }
 @media (min-width: 992px) {
   main .carousel-dots {

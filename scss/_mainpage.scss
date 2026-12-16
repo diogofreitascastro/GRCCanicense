@@ -128,34 +128,32 @@ main {
 
     .carousel-arrow {
         position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 2; // acima do overlay (1)
+        z-index: 2; // above the overlay (1)
+        bottom: 50%;
         width: 44px;
-        height: 44px;
+        height: 60px;
         padding: 0;
         border: 0;
-        border-radius: 5px;
-        background: transparent;
-        color: $bg-color;
-        font-size: 1.1rem;
+        background: none;
+        color: $bg-color; // in the shop this is var(--controlos)
+        font-size: 2.2rem;
         line-height: 1;
         cursor: pointer;
-        transition: $smooth-bg;
+        transition: transform .2s;
 
         &.prev {
-            left: 0.5rem;
+            left: 16px;
 
             &:hover {
-                left: 0.3rem;
+                transform: translateX(-3px);
             }
         }
 
         &.next {
-            right: 0.5rem;
+            right: 16px;
 
             &:hover {
-                right: 0.3rem;
+                transform: translateX(3px);
             }
         }
     }
@@ -164,7 +162,7 @@ main {
         position: absolute;
         right: 1rem;
         bottom: 1rem;
-        z-index: 2; // acima do overlay (z-index: 1) e do título (2)
+        z-index: 2; // above the overlay (z-index: 1) and the title (2)
         display: flex;
         gap: 0.6rem;
 
@@ -172,7 +170,7 @@ main {
             width: 10px;
             height: 10px;
             padding: 0;
-            border-radius: 50%;
+            border-radius: 10px;
             background: $bg-color;
             opacity: 0.5;
             cursor: pointer;
@@ -185,6 +183,7 @@ main {
             &.active {
                 background: $bg-color;
                 opacity: 1;
+                width: 22px;
             }
         }
 
