@@ -1950,7 +1950,7 @@ h2[id] {
   left: 0;
   bottom: 12px;
   width: 0;
-  height: 5px;
+  height: 1px;
   background: #fff;
   -webkit-transition: width 0.35s ease;
   transition: width 0.35s ease;
