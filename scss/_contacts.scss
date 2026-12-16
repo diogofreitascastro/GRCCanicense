@@ -354,11 +354,7 @@ $background-color-4: #dfe3ee;
     display: grid;
     gap: 40px;
     padding-top: 40px;
-    padding-bottom: 170px;
-
-    @include mediumScreen {
-        padding-bottom: 180px;
-    }
+    padding-bottom: 50px;
 
     >* {
         min-width: 0;
@@ -539,6 +535,11 @@ $background-color-4: #dfe3ee;
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
         gap: 45px;
         padding-top: 50px;
+        padding-bottom: 170px;
+
+        @include mediumScreen {
+            padding-bottom: 180px;
+        }
     }
 
     .ct-mapa {

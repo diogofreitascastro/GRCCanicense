@@ -7,7 +7,7 @@
 
 // Endereço do programa da folha: começa por https://script.google.com/ e acaba em /exec
 // Enquanto estiver vazio, as mensagens seguem pelo FormSubmit, sem e-mail de confirmação do clube.
-const URL_CONTACTOS = 'https://script.google.com/macros/s/AKfycbwH5kyaj2CmVQUE4Q5rcT_xLlFGkmMmG_F_1y2IoQSoD_xvrute9_OYhu2xBh3HXmWK/exec';
+const URL_CONTACTOS = 'https://script.google.com/macros/s/AKfycbyRmG6mPlzD3UVfmjj2zK1DynFK4U20jWK24PvInV1qFdjTDyFsD2gSw_vihoxs8Z9G/exec';
 
 /* ---------- não é preciso mexer daqui para baixo ---------- */
 
@@ -39,6 +39,10 @@ const URL_CONTACTOS = 'https://script.google.com/macros/s/AKfycbwH5kyaj2CmVQUE4Q
                 const campo = n.dataset.ct;
                 if (!(campo in dados.pagina)) return;
                 const valor = dados.pagina[campo];
+                if (campo === 'Título') {
+                    if (valor) n.replaceChildren(...valor.split(/\r?\n/).filter(l => l.trim()).flatMap(l => [Object.assign(document.createElement('span'), { textContent: l.trim() }), ' ']));
+                    return;
+                }
                 n.textContent = valor;
                 if (campo === 'Telefone') n.href = 'tel:' + valor.replace(/[^\d+]/g, '').replace(/^(?=[29]\d{8}$)/, '+351');
                 if (campo === 'E-mail') n.href = 'mailto:' + valor;

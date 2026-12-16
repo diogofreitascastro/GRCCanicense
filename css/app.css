@@ -5214,12 +5214,7 @@ body:has(dialog[open]) {
   display: grid;
   gap: 40px;
   padding-top: 40px;
-  padding-bottom: 170px;
-}
-@media (min-width: 768px) {
-  .ct-colunas {
-    padding-bottom: 180px;
-  }
+  padding-bottom: 50px;
 }
 .ct-colunas > * {
   min-width: 0;
@@ -5402,7 +5397,15 @@ body:has(dialog[open]) {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: 45px;
     padding-top: 50px;
+    padding-bottom: 170px;
   }
+}
+@media (min-width: 992px) and (min-width: 768px) {
+  .ct-colunas {
+    padding-bottom: 180px;
+  }
+}
+@media (min-width: 992px) {
   .ct-mapa {
     padding-top: 34px;
     display: -webkit-box;
