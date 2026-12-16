@@ -11961,7 +11961,7 @@ body:has(dialog[open]) {
     grid-auto-columns: 1fr;
   }
   .tr .tr-topo > .tr-largura {
-    padding-bottom: 44px;
+    padding-bottom: 50px;
   }
   .tr .tr-filtro button {
     min-height: 88px;
@@ -12469,8 +12469,8 @@ body:has(dialog[open]) {
 }
 .co-topo .co-largura {
   position: relative;
-  padding-top: 40px;
-  padding-bottom: 44px;
+  padding-top: 34px;
+  padding-bottom: 68px;
 }
 .co-topo h1 {
   margin: 0;
@@ -12580,8 +12580,8 @@ body:has(dialog[open]) {
 }
 @media (min-width: 992px) {
   .co-topo .co-largura {
-    padding-top: 64px;
-    padding-bottom: 64px;
+    padding-top: 50px;
+    padding-bottom: 50px;
   }
   .co-topo p {
     font-size: 19px;
