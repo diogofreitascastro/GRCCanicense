@@ -11341,7 +11341,7 @@ body:has(dialog[open]) {
 }
 
 .tr-largura {
-  max-width: 1320px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -12456,7 +12456,7 @@ body:has(dialog[open]) {
 }
 
 .co-largura {
-  max-width: 1240px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 20px;
 }
