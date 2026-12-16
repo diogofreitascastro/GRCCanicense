@@ -1273,11 +1273,15 @@ a.loja-btn.loja-btn-claro {
   gap: 10px;
   margin-top: 22px;
 }
+<<<<<<< Updated upstream
 .enviado-botoes :is(button, a) {
   display: grid;
   place-items: center;
   text-align: center;
   text-decoration: none;
+=======
+.enviado-botoes button {
+>>>>>>> Stashed changes
   min-height: 52px;
   padding: 15px 28px;
   border: 0;
@@ -1287,6 +1291,7 @@ a.loja-btn.loja-btn-claro {
   text-transform: uppercase;
   cursor: pointer;
 }
+<<<<<<< Updated upstream
 .loja-enviado #enviado-texto .enviado-botoes {
   margin: 0 0 18px;
 }
@@ -1303,6 +1308,9 @@ a.loja-btn.loja-btn-claro {
 }
 .enviado-botoes :is(button, a):hover {
   color: #fff;
+=======
+.enviado-botoes button:hover {
+>>>>>>> Stashed changes
   background: #0b76a5;
 }
 .enviado-botoes .contorno {
@@ -1333,6 +1341,7 @@ a.loja-btn.loja-btn-claro {
 }
 @media (prefers-reduced-motion: reduce) {
   .loja-enviado[open], .enviado-visto path { animation: none; }
+<<<<<<< Updated upstream
 }
 
 /* estado do comprovativo: vermelho = falta, verde = enviado ou pago */
@@ -1398,14 +1407,35 @@ a.loja-btn.loja-btn-claro {
     font-family: $font-family-2;
     overflow-wrap: anywhere;
   }
+=======
+>>>>>>> Stashed changes
 }
 
-.loja {
-  .loja-sucesso {
-    &:focus {
-      outline: 0;
-    }
-  }
+/* estado do comprovativo: vermelho = falta, verde = enviado ou pago */
+.loja-carrinho form .loja-estado-pagamento,
+.loja-enviado .loja-estado-pagamento {
+  margin: 12px 0 18px;
+  padding: 13px 16px;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: #fff;
+}
+.loja-estado-pagamento strong {
+  display: block;
+  font: bold 17px/1.3 "Gilroy-Bold", sans-serif;
+  text-transform: uppercase;
+}
+.loja-carrinho form .vermelho,
+.loja-enviado .vermelho {
+  background: #c21d27;
+}
+.loja-carrinho form .verde,
+.loja-enviado .verde,
+.mbway-espera.paga {
+  background: #1b7a3d;
+  color: #fff;
 }
 
 .loja-cesto {
