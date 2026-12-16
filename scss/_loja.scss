@@ -1273,15 +1273,7 @@ a.loja-btn.loja-btn-claro {
   gap: 10px;
   margin-top: 22px;
 }
-<<<<<<< Updated upstream
-.enviado-botoes :is(button, a) {
-  display: grid;
-  place-items: center;
-  text-align: center;
-  text-decoration: none;
-=======
 .enviado-botoes button {
->>>>>>> Stashed changes
   min-height: 52px;
   padding: 15px 28px;
   border: 0;
@@ -1291,26 +1283,7 @@ a.loja-btn.loja-btn-claro {
   text-transform: uppercase;
   cursor: pointer;
 }
-<<<<<<< Updated upstream
-.loja-enviado #enviado-texto .enviado-botoes {
-  margin: 0 0 18px;
-}
-.enviado-botoes .destaque {
-  background: #0b76a5;
-}
-.loja-enviado canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 6px 0 16px;
-  border-radius: 14px;
-  box-shadow: 0 10px 24px rgba(29, 39, 86, 0.28);
-}
-.enviado-botoes :is(button, a):hover {
-  color: #fff;
-=======
 .enviado-botoes button:hover {
->>>>>>> Stashed changes
   background: #0b76a5;
 }
 .enviado-botoes .contorno {
@@ -1341,74 +1314,6 @@ a.loja-btn.loja-btn-claro {
 }
 @media (prefers-reduced-motion: reduce) {
   .loja-enviado[open], .enviado-visto path { animation: none; }
-<<<<<<< Updated upstream
-}
-
-/* estado do comprovativo: vermelho = falta, verde = enviado ou pago */
-.loja-carrinho form .loja-estado-pagamento,
-.loja-enviado .loja-estado-pagamento {
-  margin: 12px 0 18px;
-  padding: 13px 16px;
-  font-size: 15px;
-  line-height: 1.45;
-  text-align: left;
-  overflow-wrap: anywhere;
-  color: #fff;
-}
-.loja-estado-pagamento strong {
-  display: block;
-  font: bold 17px/1.3 "Gilroy-Bold", sans-serif;
-  text-transform: uppercase;
-}
-.loja-carrinho form .vermelho,
-.loja-enviado .vermelho {
-  background: #c21d27;
-}
-.loja-carrinho form .verde,
-.loja-enviado .verde,
-.mbway-espera.paga {
-  background: #1b7a3d;
-  color: #fff;
-}
-
-/* confirmação da versão anterior da loja: pode sair quando a loja nova estiver no site */
-.loja-sucesso {
-  background: var(--azul);
-  color: $color-1;
-  padding: 50px 15px;
-
-  >div {
-    max-width: 640px;
-    margin: auto;
-  }
-
-  h2 {
-    font: 2.8rem/1 Sportecs, Impact, sans-serif;
-    text-transform: uppercase;
-    text-align: left;
-    margin-bottom: 16px;
-  }
-
-  p {
-    text-align: left;
-    line-height: 1.5;
-    margin-bottom: 10px;
-    font-size: 1rem;
-  }
-
-  ul {
-    border-left: 3px solid var(--azul-claro);
-    padding-left: 14px;
-    margin: 14px 0;
-    line-height: 1.6;
-  }
-
-  strong {
-    font-family: $font-family-2;
-    overflow-wrap: anywhere;
-  }
-=======
->>>>>>> Stashed changes
 }
 
 /* estado do comprovativo: vermelho = falta, verde = enviado ou pago */
