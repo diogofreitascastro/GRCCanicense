@@ -8495,7 +8495,7 @@ body:has(dialog[open]) {
 }
 .section-wrapper.historia,
 .section-wrapper.about {
-  max-width: 850px;
+  max-width: 1000px;
   margin: auto;
 }
 .section-wrapper.historia .historia-wrapper,
@@ -8589,7 +8589,7 @@ body:has(dialog[open]) {
 
 /* Palmarés */
 .section-wrapper.palmares {
-  max-width: 850px;
+  max-width: 1000px;
   margin: auto;
 }
 .section-wrapper.palmares ul {
@@ -8660,7 +8660,7 @@ body:has(dialog[open]) {
 
 /* Institucional */
 .section-wrapper.institucional {
-  max-width: 850px;
+  max-width: 1000px;
   margin: auto;
 }
 
@@ -9399,7 +9399,7 @@ body:has(dialog[open]) {
 }
 
 .pr-largura {
-  max-width: 1240px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -9542,14 +9542,14 @@ body:has(dialog[open]) {
 }
 
 .pr-mensagem {
-  max-width: 720px;
+  /*max-width: 720px;*/
 }
 
 .pr-mensagem #pr-mensagem p {
   margin: 0 0 18px;
   font-size: 18px;
   line-height: 1.6;
-  text-align: left;
+  text-align: justify;
   color: #23283d;
 }
 
@@ -9830,11 +9830,11 @@ body:has(dialog[open]) {
 }
 
 #pr-numero {
-  max-width: 680px;
+  /*max-width: 680px;*/
   margin: 28px 0 0;
   font-size: 18px;
   line-height: 1.55;
-  text-align: left;
+  text-align: justify;
   color: #23283d;
 }
 
@@ -10690,7 +10690,7 @@ body:has(dialog[open]) {
   }
 }
 .section-wrapper.privacidade {
-  max-width: 850px;
+  max-width: 1000px;
   margin: auto;
 }
 .section-wrapper.privacidade .privacidade-wrapper {
@@ -10725,7 +10725,7 @@ body:has(dialog[open]) {
 }
 
 .section-wrapper.termos-e-condicoes {
-  max-width: 850px;
+  max-width: 1000px;
   margin: auto;
 }
 .section-wrapper.termos-e-condicoes .termos-e-condicoes-wrapper {

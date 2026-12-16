@@ -48,7 +48,7 @@
 }
 
 .pr-largura {
-    max-width: 1240px;
+    max-width: 1400px;
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -205,7 +205,7 @@
 }
 
 .pr-mensagem {
-    max-width: 720px;
+    /*max-width: 720px;*/
 }
 
 .pr-mensagem #pr-mensagem {
@@ -213,7 +213,7 @@
         margin: 0 0 18px;
         font-size: 18px;
         line-height: 1.6;
-        text-align: left;
+        text-align: justify;
         color: #23283d;
     }
 }
@@ -531,11 +531,11 @@
 }
 
 #pr-numero {
-    max-width: 680px;
+    /*max-width: 680px;*/
     margin: 28px 0 0;
     font-size: 18px;
     line-height: 1.55;
-    text-align: left;
+    text-align: justify;
     color: #23283d;
 }
 
