@@ -1,0 +1,10 @@
+{
+  "name": "Cartão de Sócio GRC Canicense",
+  "short_name": "Cartão GRCC",
+  "description": "Cartão digital de sócio do GRC Canicense, confirmado no clube ao abrir.",
+  "lang": "pt-PT",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1D2756",
+  "theme_color": "#1D2756"
+}

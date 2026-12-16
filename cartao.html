@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#1D2756">
+    <title>Cartão GRCC</title>
+    <!-- o manifesto é junto por js/cartao-app.js: no iPhone é outro, para o endereço com o código ir no ícone -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cartão GRCC">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/socios/app-classico-180.png">
+    <link rel="icon" type="image/png" href="images/socios/app-classico-64.png">
+
+    <link rel="stylesheet" href="css/foundation.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/cartao-app.css">
+</head>
+
+<body>
+    <main>
+        <h1>Cartão de sócio</h1>
+
+        <!-- aparece logo no início, e nunca dentro da aplicação já instalada -->
+        <section id="instalar" hidden>
+            <h2>Instala o cartão neste telemóvel</h2>
+            <p class="instalar-nota">Fica com um ícone no ecrã e abre sem navegador. Não usa cookies: guarda só o teu cartão neste telemóvel.</p>
+            <div data-caso="android" hidden>
+                <button type="button" class="botao" id="instalar-botao">Instalar</button>
+            </div>
+            <ol data-caso="ios" hidden>
+                <li>Toca em <strong>Partilhar</strong> <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>.</li>
+                <li>Escolhe <strong>Adicionar ao ecrã principal</strong>.</li>
+                <li>Toca em <strong>Adicionar</strong>.</li>
+            </ol>
+            <ol data-caso="menu" hidden>
+                <li>Abre o menu do navegador (<strong>⋮</strong>).</li>
+                <li>Escolhe <strong>Instalar aplicação</strong> ou <strong>Adicionar ao ecrã principal</strong>.</li>
+                <li>Se já a instalaste, abre-a pelo ícone <strong>Cartão GRCC</strong>.</li>
+            </ol>
+            <!-- dentro da aplicação do site não há menu do navegador: o cartão instala-se a partir do Chrome ou do Safari -->
+            <div data-caso="site-android" hidden>
+                <p>Estás na aplicação do clube. O cartão instala-se a partir do Chrome.</p>
+                <a class="botao" id="abrir-chrome">Abrir no Chrome e instalar</a>
+            </div>
+            <div data-caso="site-ios" hidden>
+                <p>Estás na aplicação do clube. Copia a ligação, abre o Safari e cola-a lá para instalares o cartão.</p>
+                <button type="button" class="botao" id="copiar-ligacao">Copiar ligação</button>
+            </div>
+            <p data-caso="computador" hidden>Abre a ligação do email no telemóvel para instalares lá o cartão.</p>
+        </section>
+
+        <section id="com-cartao" hidden>
+            <!-- validade: o sinal, o que o clube respondeu e a hora a andar -->
+            <div id="selo" data-estado="espera">
+                <svg class="selo-sinal" viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="22"/>
+                    <path class="certo" pathLength="1" d="M14.5 24.5l6.5 6.5 13-14"/>
+                    <path class="falta" d="M24 13.5v13M24 33v.5"/>
+                </svg>
+                <div role="status">
+                    <strong id="selo-titulo">A confirmar…</strong>
+                    <span id="selo-texto"></span>
+                </div>
+                <p id="selo-rodape"><span>Confirmado pelo clube</span><time id="selo-hora"></time></p>
+            </div>
+            <div id="cartao"></div>
+            <a class="botao" id="pagar" href="socios.html#quotas" target="_blank" hidden>Pagar quota</a>
+            <button type="button" class="botao claro" id="confirmar">Confirmar outra vez</button>
+        </section>
+
+        <section id="sem-cartao" hidden>
+            <h2>Abre o teu cartão</h2>
+            <p>Cola aqui a ligação que recebeste no email do clube.</p>
+            <form id="form-ligacao">
+                <label for="ligacao">Ligação do cartão</label>
+                <input id="ligacao" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+                <p class="erro" role="alert"></p>
+                <button class="botao">Abrir cartão</button>
+            </form>
+            <p>Não tens a ligação? <a href="socios.html#o-meu-cartao" target="_blank">Pede-a na zona de sócio</a>.</p>
+            <!-- só enquanto a Google Sheet não está ligada -->
+            <p id="ver-demo" hidden><button type="button" class="botao claro" id="demo-botao">Ver cartão de demonstração</button></p>
+        </section>
+
+        <section id="wifi" hidden>
+            <h2>Wi-Fi nos jogos em casa</h2>
+            <div id="wifi-dados" aria-live="polite"><p>O código é só teu e dá para um aparelho.</p></div>
+            <button type="button" class="botao" id="wifi-botao">Ver o meu código</button>
+            <p class="erro" id="wifi-erro" role="alert"></p>
+        </section>
+
+        <!-- só nos cartões que incluem notificações: folha Quotas, coluna notificacoes -->
+        <section id="avisos" hidden>
+            <h2>Notificações</h2>
+            <p id="avisos-texto"></p>
+            <button type="button" class="botao" id="avisos-botao"></button>
+            <p class="erro" id="avisos-erro" role="alert"></p>
+        </section>
+
+        <nav>
+            <a href="socios.html" target="_blank">Zona de sócio</a>
+            <button type="button" id="retirar" hidden>Retirar cartão</button>
+        </nav>
+    </main>
+
+    <script src="js/socios-endereco.js"></script>
+    <script src="js/cartao-socio.js"></script>
+    <script src="js/wifi.js"></script>
+    <script src="js/cartao-app.js"></script>
+</body>
+
+</html>

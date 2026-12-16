@@ -9,7 +9,7 @@
 
 // Endereço do programa da Google Sheet (folha "Instruções"): começa por https://script.google.com/ e acaba em /exec
 // Enquanto estiver vazio, a loja mostra os dados de exemplo da pasta dados/ e não aceita encomendas.
-const URL_LOJA = 'https://script.google.com/macros/s/AKfycby8-ZeZwq2tTuougzggwM1ronbLV4NkIx6fDwrFiRlsWuoKlGhpKF1Axc_aid3uyI0Efw/exec';
+const URL_LOJA = 'https://script.google.com/macros/s/AKfycbzRLS2iJFjJlaXwQTiOuVLUi-vo0Ilp3GVG6gX5aQGKLbB6cuR0EAnUSyCCovMw-Sig/exec';
 
 /* ---------- não é preciso mexer daqui para baixo ---------- */
 

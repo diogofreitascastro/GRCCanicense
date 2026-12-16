@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-PT">
 
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Torna-te sócio do Grupo Recreativo Cruzado Canicense e aproveita os benefícios exclusivos para membros.">
+        content="Zona de sócio do Grupo Recreativo Cruzado Canicense: inscrição, quotas, cartão digital e rede de parceiros.">
     <title>GRCC - Sócios</title>
     <!-- Social -->
     <meta property="og:title" content="G. R. C. Canicense">
     <meta property="og:description"
-        content="Torna-te sócio do Grupo Recreativo Cruzado Canicense e aproveita os benefícios exclusivos para membros.">
+        content="Torna-te sócio do Grupo Recreativo Cruzado Canicense, paga as quotas e guarda o teu cartão digital.">
     <meta property="og:image" content="https://diogofreitascastro.github.io/GRCCanicense/images/GRCC_thumb.jpg">
     <meta property="og:url" content="https://diogofreitascastro.github.io/GRCCanicense/">
     <!-- favicon -->
@@ -29,52 +29,326 @@
 <body>
     <header id="header"></header>
 
-    <main>
-        <div class="section-container">
-            <section class="section-wrapper socio-wrapper">
-                <div class="become-partner-wrapper">
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScXSW1on9cbpVxNOxwR5vbXFvWL-Ff2Ehdlf-qsjjncNDD4pA/viewform"
-                        title="Torna-te sócio" target="_blank">
-                        <h2 class="center-big">Torna-te sócio!</h2>
-                    </a>
+    <main class="loja socios">
+        <!-- título e texto: folha Configuração -->
+        <section class="socios-hero">
+            <!-- fundo do topo quando se fala da rede: os logótipos dos parceiros em fitas, a desvanecer para azul do lado do texto -->
+            <div class="hero-fitas" id="hero-fitas" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+            <div class="socios-hero-inner">
+                <div>
+                    <!-- os três textos ocupam o mesmo lugar: cartões, rede de parceiros e telemóvel -->
+                    <div class="hero-textos" id="hero-textos">
+                        <div class="ativo">
+                            <h1 class="hero-titulo" id="titulo-topo">Orgulhosamente<br>sócio</h1>
+                            <p id="texto-topo">Inscreve-te, paga as quotas e guarda o teu cartão de sócio no telemóvel.</p>
+                        </div>
+                        <!-- folha Configuração, "texto rede" -->
+                        <div>
+                            <h2 class="hero-titulo" id="rede-frase"></h2>
+                            <p id="rede-resto"></p>
+                        </div>
+                        <div>
+                            <h2 class="hero-titulo">O teu cartão<br>vai contigo</h2>
+                            <p>Instala-se no telemóvel como uma aplicação. Ao abrir, confirma no clube se está válido e mostra a senha da época.</p>
+                        </div>
+                    </div>
+                    <div class="socios-botoes">
+                        <a class="loja-btn loja-btn-claro" href="#torna-te-socio">Quero ser sócio</a>
+                        <a class="loja-btn socios-btn-linha" href="#o-meu-cartao">Já sou sócio</a>
+                    </div>
                 </div>
-                <h2 class="title-with-bar">Benefícios</h2>
-                <div class="beneficios-wrapper">
-                    <div class="beneficio-single">
-                        <h4>Participação na vida do clube</h4>
-                        <img src="images/GRCC_logo.png">
-                        <p>Possibilidade de acompanhar as atividades, iniciativas e eventos organizados.</p>
+                <div>
+                    <!-- o verso fica parado e as frentes passam, uma por tipo de sócio (folha Quotas). No fim, o telemóvel -->
+                    <div class="socios-hero-cartoes" id="hero-cartoes">
+                        <canvas id="hero-verso" width="900" height="1391"></canvas>
+                        <!-- a rede: um cartão e o número de parceiros da folha, passa depois dos cartões -->
+                        <div class="hero-frente hero-conta" id="hero-conta" aria-hidden="true">
+                            <canvas width="1340" height="868"></canvas>
+                            <p><span>1 cartão</span><strong>0</strong><span>parceiros</span></p>
+                        </div>
+                        <!-- telemóvel: escolhe a aplicação do cartão e abre-a (fases em js/socios.js) -->
+                        <div class="hero-telemovel" id="hero-telemovel" aria-hidden="true">
+                            <div class="tlm">
+                                <div class="tlm-casa">
+                                    <time id="tlm-hora"></time>
+                                    <span class="tlm-icone"><img id="tlm-icone" alt="">Cartão GRCC</span>
+                                </div>
+                                <div class="tlm-app">
+                                    <div class="tlm-selo">
+                                        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path pathLength="1" d="M14.5 24.5l6.5 6.5 13-14"/></svg>
+                                        <p><b>Cartão válido</b>Época <span data-epoca></span></p>
+                                    </div>
+                                    <div class="cartao-roda" id="tlm-cartao"><div class="cartao-toque"><div class="cartao-corpo">
+                                        <div class="cartao-face"><canvas id="tlm-frente" width="1340" height="868"></canvas></div>
+                                        <div class="cartao-face cartao-tras"><canvas id="tlm-verso" width="900" height="1391"></canvas></div>
+                                    </div></div></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="beneficio-single">
-                        <h4>Convívio</h4>
-                        <img src="images/GRCC_logo.png">
-                        <p>Acesso à comunidade de sócios e ao ambiente social do clube.</p>
+                    <div class="hero-tipos" id="hero-tipos" role="group" aria-label="Ver o cartão de cada tipo de sócio"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-container" id="zona">
+            <section class="section-wrapper socio-wrapper">
+                <div class="paineis__topo">
+                    <div class="section-dropdown no-plantel">
+                        <h2 class="title-with-bar">
+                            <button class="section-dropdown__toggle" type="button" aria-label="Opção seguinte da zona de sócio">
+                                <span class="section-dropdown__titulo"><span>Zona de sócio</span></span>
+                                <svg class="section-dropdown__arrow" viewBox="0 0 24 24" width="22" height="22"
+                                    aria-hidden="true">
+                                    <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                        </h2>
+                        <nav class="section-dropdown__menu" id="section-menu" aria-label="Zona de sócio">
+                            <a href="#torna-te-socio" data-texto="Torna-te sócio">Torna-te sócio</a>
+                            <a href="#quotas" data-texto="Pagar quota">Pagar quota</a>
+                            <a href="#o-meu-cartao" data-texto="O meu cartão">O meu cartão</a>
+                            <a href="#beneficios" data-texto="Benefícios">Benefícios</a>
+                            <span class="section-dropdown__barra" aria-hidden="true"></span>
+                        </nav>
                     </div>
-                    <div class="beneficio-single">
-                        <h4>Apoio ao desporto</h4>
-                        <img src="images/GRCC_logo.png">
-                        <p>Contribuis para o desenvolvimento das modalidades e dos escalões de formação.</p>
+                </div>
+
+                <p class="loja-estado" id="estado">A carregar a zona de sócio…</p>
+                <noscript>
+                    <p>Para te inscreveres, ativa o JavaScript ou escreve para
+                        <a href="mailto:geral@grccanicense.pt">geral@grccanicense.pt</a>.</p>
+                </noscript>
+
+                <div class="socios-paineis" id="paineis" hidden>
+                    <!-- TORNA-TE SÓCIO: quotas e direitos vêm da folha Quotas -->
+                    <div class="socios-painel" data-painel="torna-te-socio">
+                        <!-- um tipo de cada vez: escolhe-se em cima ou passa-se o cartão com o dedo -->
+                        <div class="niveis" id="lista-quotas" role="tablist" aria-label="Tipos de sócio">
+                            <span class="nivel-fundo" id="nivel-fundo" aria-hidden="true"></span>
+                        </div>
+                        <div class="nivel-painel">
+                            <div class="nivel-artes" id="nivel-artes"></div>
+                            <div class="nivel-infos" id="nivel-infos"></div>
+                        </div>
                     </div>
-                    <div class="beneficio-single">
-                        <h4>Participação associativa</h4>
-                        <img src="images/GRCC_logo.png">
-                        <p>Enquanto sócio, poderás ter direitos de participação nas assembleias gerais e eleições, de
-                            acordo
-                            com os estatutos e as condições de admissão.</p>
+
+                    <!-- PAGAR QUOTA -->
+                    <div class="socios-painel" data-painel="quotas" hidden>
+                        <form id="form-quota" class="socios-form estreito">
+                            <div class="form-campos">
+                                <h3 tabindex="-1">Pagar quota da época <span data-epoca></span></h3>
+                                <p class="largo intro">Quando o clube confirmar o pagamento, a senha da época aparece no
+                                    verso do teu cartão digital.</p>
+                                <fieldset class="opcoes">
+                                    <legend>Tipo de sócio</legend>
+                                    <div class="opcoes-lista" id="quo-quotas"></div>
+                                </fieldset>
+                                <label>Número de sócio
+                                    <input type="text" name="numero" inputmode="numeric" pattern="\d{1,8}" title="Só algarismos" required></label>
+                                <label>Nome do sócio
+                                    <input type="text" name="nome" autocomplete="off" maxlength="100" required></label>
+                                <label>E-mail
+                                    <input type="email" name="email" autocomplete="off" maxlength="120" required></label>
+                                <label>Contacto móvel
+                                    <input type="tel" name="contacto" autocomplete="off" data-telefone required></label>
+                                <div class="largo" data-pagamento></div>
+                                <div class="largo" data-enviar="Enviar pagamento"></div>
+                            </div>
+                        </form>
                     </div>
-                    <div class="beneficio-single">
-                        <h4>Descontos</h4>
-                        <img src="images/tacobell_discount.svg">
-                        <p>- Descontos no bar ou restaurante.<br>
-                            - Descontos em instalações desportivas ou ginásio.<br>
-                            - Protocolos com empresas e comércio local.<br>
-                            - Preços especiais em eventos.<br>
-                            - Descontos para familiares.<br>
-                            - Desconto no restaurante Tacobell.</p>
+
+                    <!-- O MEU CARTÃO -->
+                    <div class="socios-painel" data-painel="o-meu-cartao" hidden>
+                        <div id="cartao-aviso" class="cartao-aviso" role="status" tabindex="-1" hidden></div>
+                        <div id="cartao-meu" hidden>
+                            <div class="cartao-lados">
+                                <div id="cartao-roda"></div>
+                                <div class="cartao-info">
+                                    <h3 id="cartao-titulo"></h3>
+                                    <p id="cartao-estado"></p>
+                                    <div class="foto-escolha" data-foto id="cartao-sem-foto" hidden>
+                                        <p>Falta a tua fotografia.</p>
+                                        <div class="foto-botoes">
+                                            <button type="button" class="loja-btn" data-foto-tirar>Tirar fotografia</button>
+                                            <button type="button" class="loja-btn socios-btn-claro" data-foto-escolher>Escolher do telemóvel</button>
+                                        </div>
+                                        <p class="produto-erro" id="erro-foto-cartao" role="alert"></p>
+                                    </div>
+                                    <div class="cartao-botoes">
+                                        <a class="loja-btn" id="cartao-pagar" href="#quotas">Pagar quota</a>
+                                        <a class="loja-btn" id="cartao-wallet" target="_blank" rel="noopener" hidden>Adicionar à Google Wallet</a>
+                                        <a class="loja-btn" id="cartao-instalar">Instalar o cartão no telemóvel</a>
+                                    </div>
+                                    <p class="nota">Instalado, o cartão abre como uma aplicação e confirma no clube se está válido.</p>
+                                    <button type="button" class="socios-ligacao" id="cartao-sair">Retirar o cartão deste aparelho</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="cartao-pedir" class="cartao-pedir">
+                            <form id="form-recuperar" class="socios-form estreito">
+                                <div class="form-campos">
+                                    <h3 tabindex="-1">Abrir o meu cartão</h3>
+                                    <p class="largo intro">Escreve o número de sócio e o email que deste ao clube. Enviamos-te uma
+                                        ligação só tua para abrires o cartão.</p>
+                                    <label>Número de sócio
+                                        <input type="text" name="numero" inputmode="numeric" pattern="\d{1,8}" title="Só algarismos" required></label>
+                                    <label>E-mail
+                                        <input type="email" name="email" autocomplete="off" maxlength="120" required></label>
+                                    <div class="largo" data-enviar="Receber o cartão por email"></div>
+                                </div>
+                            </form>
+                            <form id="form-colar" class="socios-form estreito">
+                                <div class="form-campos">
+                                    <label class="largo">Já tens a ligação? Cola-a aqui
+                                        <input type="text" name="ligacao" autocomplete="off" required></label>
+                                    <div class="largo" data-enviar="Abrir cartão"></div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- BENEFÍCIOS: direitos na folha Quotas, descontos na folha Parceiros, o resto na folha Benefícios -->
+                    <div class="socios-painel" data-painel="beneficios" hidden>
+                        <section id="bloco-parceiros">
+                            <h3 class="socios-subtitulo">Rede de parceiros e patrocinadores</h3>
+                            <p class="nota">Apresenta o teu cartão de sócio físico ou digital, para teres acesso aos descontos, vantagens e promoções.</p>
+                            <div class="parceiros" id="lista-parceiros"></div>
+                        </section>
+                        <h3 class="socios-subtitulo">Mais vantagens de ser sócio</h3>
+                        <div class="vantagens" id="lista-beneficios"></div>
                     </div>
                 </div>
             </section>
         </div>
+        <!-- ADERIR: entra pela direita, por etapas, como o cesto da loja -->
+        <dialog class="loja-carrinho aderir" id="aderir" aria-labelledby="aderir-titulo">
+            <div class="carrinho-topo">
+                <h2 id="aderir-titulo">Novo sócio</h2>
+                <button type="button" class="carrinho-fechar" data-fechar aria-label="Fechar a inscrição">&times;</button>
+            </div>
+            <ol class="cesto-passos" data-passos aria-label="Etapas da inscrição">
+                <li><button type="button">1. Cartão</button></li>
+                <li><button type="button">2. Dados</button></li>
+                <li><button type="button">3. Morada</button></li>
+                <li><button type="button">4. Pagar</button></li>
+            </ol>
+            <form id="form-inscricao" class="socios-form" novalidate>
+                <div class="carrinho-corpo">
+                    <section class="form-campos" data-etapa aria-label="Cartão">
+                        <div class="aderir-cartao" id="previa-cartao"></div>
+                        <p class="oferta-faixa largo" id="oferta-faixa" hidden></p>
+                        <fieldset class="opcoes" id="escolha-quota">
+                            <legend>Tipo de sócio</legend>
+                            <div class="opcoes-lista" id="ins-quotas"></div>
+                        </fieldset>
+                        <label class="largo">Nome completo
+                            <input type="text" name="nome" autocomplete="off" maxlength="100" required></label>
+                        <label class="largo">Nome no cartão
+                            <input type="text" name="cartao" maxlength="34" autocomplete="off" required></label>
+                        <div class="foto-escolha largo" data-foto>
+                            <p class="foto-titulo">Fotografia</p>
+                            <div class="foto-botoes">
+                                <button type="button" class="loja-btn" data-foto-tirar>Tirar fotografia</button>
+                                <button type="button" class="loja-btn socios-btn-claro" data-foto-escolher>Escolher fotografia</button>
+                            </div>
+                            <p class="nota">De frente, com boa luz e sem óculos escuros. Aparece logo no cartão.</p>
+                            <p class="produto-erro" id="erro-foto" role="alert"></p>
+                        </div>
+                    </section>
+
+                    <section class="form-campos" data-etapa aria-label="Dados" hidden>
+                        <label class="largo">Data de nascimento
+                            <input type="date" name="nascimento" autocomplete="off" min="1900-01-01" required></label>
+                        <div class="so-menores largo" id="menores" hidden>
+                            <label>Encarregado de educação
+                                <input type="text" name="encarregado" maxlength="100"></label>
+                            <label>Contacto do encarregado
+                                <input type="tel" name="contactoEncarregado" data-telefone></label>
+                        </div>
+                        <label>Género <select name="genero" required></select></label>
+                        <label>Estado civil <select name="civil" required></select></label>
+                        <label>Nacionalidade
+                            <input type="text" name="nacionalidade" maxlength="50" required></label>
+                        <label>Profissão
+                            <input type="text" name="profissao" autocomplete="off" maxlength="80" required></label>
+                        <label class="largo">Habilitações literárias <select name="habilitacoes" required></select></label>
+                    </section>
+
+                    <section class="form-campos" data-etapa aria-label="Morada e contactos" hidden>
+                        <label class="largo">Morada
+                            <input type="text" name="morada" autocomplete="off" maxlength="140" required></label>
+                        <label>Código postal
+                            <input type="text" name="postal" autocomplete="off" inputmode="numeric" maxlength="8"
+                                pattern="\d{4}-\d{3}" title="Formato: 9125-020" placeholder="0000-000" required></label>
+                        <label>Freguesia e concelho
+                            <input type="text" name="freguesia" maxlength="80" required></label>
+                        <label class="largo">E-mail
+                            <input type="email" name="email" autocomplete="off" maxlength="120" required></label>
+                        <label class="largo">Contacto móvel
+                            <input type="tel" name="contacto" autocomplete="off" data-telefone required></label>
+                    </section>
+
+                    <section class="form-campos" data-etapa aria-label="Pagamento" hidden>
+                        <div class="largo" id="aderir-contas"></div>
+                        <div class="largo" data-pagamento></div>
+                        <label class="largo consentir"><input type="checkbox" name="consentimento" required>
+                            <span id="texto-consentimento"></span></label>
+                        <p class="nota largo">Ao enviar, recebes logo o teu número provisório. A direção confirma depois a
+                            inscrição e o cartão passa a efetivo.</p>
+                    </section>
+                </div>
+                <div class="cesto-rodape">
+                    <p class="carrinho-total"><span id="aderir-tipo"></span><strong id="aderir-total" aria-live="polite"></strong></p>
+                    <button type="button" class="loja-btn" data-continuar>Continuar</button>
+                    <div data-enviar="Enviar inscrição" hidden></div>
+                    <button type="button" class="cesto-continuar" data-voltar>Voltar</button>
+                </div>
+            </form>
+        </dialog>
+
+        <!-- OFERECER: que cartões se podem dar vem da folha Quotas, coluna oferecer -->
+        <dialog class="loja-carrinho aderir" id="oferecer" aria-labelledby="oferecer-titulo">
+            <div class="carrinho-topo">
+                <h2 id="oferecer-titulo">Oferecer um cartão</h2>
+                <button type="button" class="carrinho-fechar" data-fechar aria-label="Fechar">&times;</button>
+            </div>
+            <ol class="cesto-passos" data-passos aria-label="Etapas da oferta">
+                <li><button type="button">1. Presente</button></li>
+                <li><button type="button">2. Pagar</button></li>
+            </ol>
+            <form id="form-oferecer" class="socios-form" novalidate>
+                <div class="carrinho-corpo">
+                    <section class="form-campos" data-etapa aria-label="Presente">
+                        <div class="aderir-cartao" id="previa-oferta"></div>
+                        <div class="oferta-tipos largo" id="oferta-tipos" role="radiogroup" aria-label="Que cartão queres oferecer"></div>
+                        <div class="largo" id="oferta-contas"></div>
+                        <p class="nota largo" id="oferta-idade"></p>
+                        <p class="nota largo">Pagas tu e enviamos-te uma ligação para entregares. Quem a recebe junta a fotografia e os dados e fica logo com o cartão.</p>
+                        <label class="largo">Para quem é
+                            <input type="text" name="para" maxlength="100" autocomplete="off" required></label>
+                        <label class="largo">Quem oferece
+                            <input type="text" name="de" maxlength="60" autocomplete="off" required></label>
+                        <label class="largo">Mensagem (opcional)
+                            <input type="text" name="mensagem" maxlength="200" autocomplete="off"></label>
+                    </section>
+                    <section class="form-campos" data-etapa aria-label="Pagamento" hidden>
+                        <label class="largo">O teu e-mail
+                            <input type="email" name="email" autocomplete="off" maxlength="120" required></label>
+                        <label class="largo">O teu contacto móvel
+                            <input type="tel" name="contacto" autocomplete="off" data-telefone required></label>
+                        <div class="largo" data-pagamento></div>
+                    </section>
+                </div>
+                <div class="cesto-rodape">
+                    <p class="carrinho-total"><span id="oferecer-tipo"></span><strong id="oferecer-total"></strong></p>
+                    <button type="button" class="loja-btn" data-continuar>Continuar</button>
+                    <div data-enviar="Enviar oferta" hidden></div>
+                    <button type="button" class="cesto-continuar" data-voltar>Voltar</button>
+                </div>
+            </form>
+        </dialog>
     </main>
 
     <footer id="footer"></footer>
@@ -86,6 +360,11 @@
     <script src="js/app.js"></script>
     <script src="js/header.js"></script>
     <script src="js/footer.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="js/socios-endereco.js"></script>
+    <script src="js/cartao-socio.js"></script>
+    <script src="js/foto-socio.js"></script>
+    <script src="js/socios.js"></script>
 </body>
 
 </html>
