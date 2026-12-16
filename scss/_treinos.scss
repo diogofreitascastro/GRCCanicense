@@ -1,3 +1,5 @@
+@use "variables" as *;
+
 $font-family-1: Gilroy-Bold, sans-serif;
 $color-1: #fff;
 $box-shadow-color-1: #fff;
@@ -309,7 +311,11 @@ $border-color-2: #b9c0d2;
 
 .tr-corpo {
     padding-top: 24px;
-    padding-bottom: 50px;
+    padding-bottom: 170px;
+
+    @include mediumScreen {
+        padding-bottom: 180px
+    }
 }
 
 .tr-aviso {

@@ -135,12 +135,23 @@ const LINK_CORPORATE = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQhyzFPs
     const folga = () => document.querySelector('.co').style.setProperty('--rodape', (getComputedStyle(rodape).position === 'fixed' ? rodape.offsetHeight : 0) + 'px');
     if (rodape) { new ResizeObserver(folga).observe(rodape); folga(); }
 
+    // o brasão de carregamento sai quando os logótipos estão prontos, ou ao fim de 8 segundos
+    function abrir() {
+        const brasao = document.getElementById('loja-carrega');
+        if (!brasao || brasao.classList.contains('sai')) return;
+        brasao.classList.add('sai');
+        setTimeout(() => brasao.remove(), 600);
+    }
+    const pronto = img => new Promise(r => { if (img.complete) r(); else { img.addEventListener('load', r); img.addEventListener('error', r); } });
+    setTimeout(abrir, 8000);
+
     lerLista().then(lista => {
         lista.forEach(([grupo, nome, ficheiro, site, mostrar]) => {
             const g = qual(grupo);
             if (GRUPOS[g] && simples(mostrar) !== 'nao') juntar(g, cartao(g, (nome || '').trim(), ficheiro, (site || '').trim()));
         });
         Object.keys(GRUPOS).forEach(g => { lugar(g).closest('section').hidden = !lugar(g).querySelector('li:not(.co-convite)'); });
+        Promise.all([document.fonts.ready, ...[...document.querySelectorAll('.co img')].map(pronto)]).then(abrir);
         return porListar(lista);
-    });
+    }).catch(e => { abrir(); throw e; });
 })();
