@@ -1,15 +1,17 @@
-$color-1: #fff;
-$font-family-1: Gilroy-Bold, sans-serif;
-$background-color-1: #d3d6df;
-$color-2: #010101;
+@use "variables" as *;
+
+$color-1: $white;
+$font-family-1: $font-bold;
+$background-color-1: $line;
+$color-2: $text-color;
 $background-color-2: #3c4779;
 $border-color-1: #3c4779;
 $border-left-color-1: #3c4779;
 
 .co {
-    --bloo: #1D2756;
-    --light: #0f8fc6;
-    --escuro: #0b6f9b;
+    --bloo: #{$bloo};
+    --light: #{$lightbloo};
+    --escuro: #{$blue-dark};
     padding-bottom: calc(var(--rodape, 130px));
 
     *,
@@ -77,10 +79,10 @@ $border-left-color-1: #3c4779;
             max-height: 100%;
             height: auto;
             object-fit: contain;
-            transition: transform .25s;
+            transition: transform 0.25s;
         }
 
-        >a {
+        > a {
             &:is(:hover, :focus-visible) {
                 img {
                     transform: scale(1.06);
@@ -95,12 +97,12 @@ $border-left-color-1: #3c4779;
     }
 
     .co-convite {
-        >a {
+        > a {
             flex-direction: column;
             gap: 4px;
             text-align: center;
             color: var(--escuro);
-            transition: color .2s;
+            transition: color 0.2s;
 
             &:hover {
                 color: var(--bloo);
@@ -121,7 +123,7 @@ $border-left-color-1: #3c4779;
         }
 
         li {
-            >* {
+            > * {
                 padding: 20px;
                 background: var(--bloo);
             }
@@ -184,14 +186,14 @@ $border-left-color-1: #3c4779;
     width: 320px;
     max-width: none;
     height: auto;
-    opacity: .28;
+    opacity: 0.28;
     transform: translateY(-50%) rotate(-25deg);
 }
 
 .co-grupo {
     padding: 44px 0;
 
-    +.co-grupo {
+    + .co-grupo {
         &:not(.co-institucional) {
             .co-largura {
                 &::before {
@@ -237,7 +239,6 @@ $border-left-color-1: #3c4779;
 }
 
 @media (max-width: 639px) {
-
     .co-sponsor li:last-child:nth-child(odd),
     .co-parceiro li:last-child:nth-child(odd) {
         grid-column: 1 / -1;
@@ -263,7 +264,7 @@ $border-left-color-1: #3c4779;
             }
 
             li {
-                >* {
+                > * {
                     padding: 20px 10px;
                 }
             }
@@ -277,7 +278,7 @@ $border-left-color-1: #3c4779;
     }
 }
 
-@media (min-width: 992px) {
+@include largeScreen {
     .co-topo {
         .co-largura {
             padding-top: 50px;
@@ -304,7 +305,7 @@ $border-left-color-1: #3c4779;
             column-gap: 40px;
         }
 
-        +.co-grupo {
+        + .co-grupo {
             &:not(.co-institucional) {
                 .co-largura {
                     &::before {
@@ -347,7 +348,7 @@ $border-left-color-1: #3c4779;
             }
 
             li {
-                >* {
+                > * {
                     padding: 0 clamp(26px, 3vw, 38px);
                 }
             }
@@ -368,7 +369,7 @@ $border-left-color-1: #3c4779;
         li {
             height: 124px;
 
-            +li {
+            + li {
                 border-left: 1px solid $border-left-color-1;
             }
         }
@@ -377,7 +378,6 @@ $border-left-color-1: #3c4779;
 
 @media (prefers-reduced-motion: reduce) {
     .co {
-
         *,
         *::after {
             transition: none !important;

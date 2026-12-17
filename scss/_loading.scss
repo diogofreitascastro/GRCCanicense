@@ -1,11 +1,15 @@
+@use "variables" as *;
+
 .loja-carrega {
     position: fixed;
     inset: 0;
     z-index: 100000;
     display: grid;
     place-content: center;
-    background: #1D2756;
-    transition: opacity 0.5s, visibility 0s 0.5s;
+    background: $bloo;
+    transition:
+        opacity 0.5s,
+        visibility 0s 0.5s;
 }
 
 .loja-carrega.sai {
@@ -69,14 +73,13 @@
     }
 }
 
-@media (min-width: 768px) {
+@include mediumScreen {
     .carrega-brasao {
         width: 200px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .carrega-brasao,
     .carrega-brasao .carrega-cor {
         animation: none;

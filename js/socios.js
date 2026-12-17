@@ -18,9 +18,9 @@ function tirarEntrada() {
 
 async function carregarSocios() {
     const $id = id => document.getElementById(id);
-    const simples = t => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase();
+    const simples = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
     const escapar = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-    const euros = n => n.toLocaleString('pt-PT', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: false }) + ' €';
+    const euros = n => n.toLocaleString('pt-PT', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2, useGrouping: false }) + ' €';
     const lista = t => String(t ?? '').split('|').map(v => v.trim()).filter(Boolean);
     const hoje = new Date().toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit', year: 'numeric' });
     const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -244,7 +244,7 @@ async function carregarSocios() {
 
     /* ---------- menu: o mesmo da loja e dos Seniores ---------- */
 
-        const paineis = $id('paineis');
+    const paineis = $id('paineis');
     const telas = [...paineis.children];
     const menu = $id('section-menu');
     const dropdown = menu.closest('.section-dropdown');
@@ -484,7 +484,7 @@ async function carregarSocios() {
             bloco.querySelector('.pagar-total strong').textContent = t ? euros(t) : '–';
             const metodo = metodos.find(m => m.nome === form.elements.pagamento.value) || metodos[0];
             bloco.querySelector('dl').innerHTML = [...(metodo ? metodo.dados : []),
-                ...[['Titular', conf.titular], ['NIF', conf.nif]].filter(l => l[1]), ['Valor', t ? euros(t) : '–']]
+            ...[['Titular', conf.titular], ['NIF', conf.nif]].filter(l => l[1]), ['Valor', t ? euros(t) : '–']]
                 .map(([nome, valor, copiar]) => `<div><dt>${nome}</dt><dd><span>${escapar(valor)}</span>${copiar
                     ? `<button type="button" data-copiar="${escapar(valor)}" aria-label="Copiar ${nome}">Copiar</button>` : ''}</dd></div>`).join('');
             const copiar = bloco.querySelector('.referencia button');
@@ -915,8 +915,10 @@ async function carregarSocios() {
     try { cartao = JSON.parse(localStorage.getItem(GAVETA)); if (cartao?.demo) cartao = null; } catch { /* sem memória: pede-se outra vez */ }
 
     function guardarCartao(c) {
-        cartao = { codigo: c.codigo, numero: c.numero, estado: c.estado, cartao: c.cartao, quota: c.quota, data: c.data, quotaPaga: c.quotaPaga, foto: c.foto || '', wallet: c.wallet || '',
-            tema: temaDe(c.quota), epoca: conf.epoca, prefixo: conf['prefixo codigo de barras'] || '', valido: !!c.valido, visto: c.visto || 0 };
+        cartao = {
+            codigo: c.codigo, numero: c.numero, estado: c.estado, cartao: c.cartao, quota: c.quota, data: c.data, quotaPaga: c.quotaPaga, foto: c.foto || '', wallet: c.wallet || '',
+            tema: temaDe(c.quota), epoca: conf.epoca, prefixo: conf['prefixo codigo de barras'] || '', valido: !!c.valido, visto: c.visto || 0
+        };
         try { localStorage.setItem(GAVETA, JSON.stringify(cartao)); } catch { /* navegação privada: vale só para esta visita */ }
         mostrarCartao();
     }
@@ -1128,7 +1130,11 @@ async function carregarSocios() {
 
     $id('estado').hidden = true;
     paineis.hidden = false;
-    Promise.race([document.fonts.ready, new Promise(ok => setTimeout(ok, 3000))]).then(tirarEntrada);
+    Promise.race([document.fonts.ready, new Promise(ok => setTimeout(ok, 3000))]).then(() => {
+        tirarEntrada();
+        abrir();           // menu aberto por defeito
+        escolheu = true;   // o rato a sair do menu já não o recolhe
+    });
 
     // ligação do email: #cartao=código. O código sai logo do endereço, para não ficar à vista nem no histórico
     const recebido = codigoEm(location.hash);
